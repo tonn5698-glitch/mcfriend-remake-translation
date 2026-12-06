@@ -518,7 +518,9 @@ public final class Eyes {
             цель = отУказки;
             живая = EyeWand.alive();
         }
-        if (цель == null && FacePanel.watchPlayer() && (рядом = this.who.getWorld().getClosestPlayer((Entity)this.who, 32.0)) != null) {
+        if (цель == null && FacePanel.watchPlayer()
+                && (рядом = this.who instanceof net.donila.friend.entity.BoryaEntity б ? б.свойРядом(32.0)
+                        : this.who.getWorld().getClosestPlayer((Entity)this.who, 32.0)) != null) {
             цель = рядом.getEyePos();
             this.цельКто = рядом.getId();
             живая = true;

@@ -4,6 +4,7 @@
 package net.donila.friend.face;
 
 import net.donila.friend.McFriend;
+import net.donila.friend.entity.Атрибуты;
 import net.donila.friend.face.EyeWand;
 import net.donila.friend.face.FacePanel;
 import net.donila.friend.face.Peeper;
@@ -30,7 +31,7 @@ public final class Peepers {
     }
 
     public static void register() {
-        FabricDefaultAttributeRegistry.register(PEEPER, (DefaultAttributeContainer.Builder)Peeper.createAttributes());
+        Атрибуты.зарегистрировать(PEEPER, () -> (DefaultAttributeContainer.Builder)Peeper.createAttributes());
         ItemGroupEvents.modifyEntriesEvent(TOOLS).register(entries -> entries.add((ItemConvertible)GAZE));
         FacePanel.start();
     }

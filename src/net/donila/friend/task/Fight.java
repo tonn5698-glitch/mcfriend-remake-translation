@@ -1226,16 +1226,39 @@ implements Task {
         float было = м.getHealth();
         ItemStack меч = who.getMainHandStack();
         boolean мечом = Снаряжение.ступеньМеча(меч) > 0;
+        boolean булава = мечом && меч.getItem() instanceof net.minecraft.item.MaceItem;
         float сила = мечом ? Снаряжение.урон(меч, (Entity)м) : 2.0f;
-        boolean размах = мечом && Снаряжение.умеетРазмах(who);
+        boolean размах = мечом && !булава && Снаряжение.умеетРазмах(who);
+        float урон = сила;
+        boolean смэш = false;
+        if (булава) {
+            float падение = Math.max(who.fallDistance, вПрыжке ? 2.0f : 0.0f);
+            if (падение > 1.5f) {
+                float бонус;
+                if (падение <= 3.0f) {
+                    бонус = 4.0f * падение;
+                } else if (падение <= 8.0f) {
+                    бонус = 12.0f + 2.0f * (падение - 3.0f);
+                } else {
+                    бонус = 22.0f + (падение - 8.0f);
+                }
+                бонус += (float)net.donila.friend.item.Чары.уровень(меч, (net.minecraft.registry.RegistryKey<net.minecraft.enchantment.Enchantment>)net.minecraft.enchantment.Enchantments.DENSITY) * падение;
+                урон = сила + бонус;
+                смэш = true;
+            } else if (вПрыжке) {
+                урон = сила * 1.5f;
+            }
+        } else if (вПрыжке) {
+            урон = сила * 1.5f;
+        }
         БОРЯ_БИЛ.put(м.getUuid(), who);
         boolean крипер = м instanceof CreeperEntity;
         if (крипер) {
             this.отскокДо = сейчас + 30L;
         }
         PlayerEntity былНа = (livingEntity = Threat.наКого(м)) instanceof PlayerEntity ? (на = (PlayerEntity)livingEntity) : null;
-        boolean попал = м.damage(who.getDamageSources().mobAttack((LivingEntity)who), вПрыжке ? сила * 1.5f : сила);
-        ActionLog.бьёт(who, (Entity)м, попал, было, м.getHealth(), вПрыжке);
+        boolean попал = м.damage(who.getDamageSources().mobAttack((LivingEntity)who), урон);
+        ActionLog.бьёт(who, (Entity)м, попал, было, м.getHealth(), вПрыжке || смэш);
         if (попал) {
             Fight.големНаТебе(м, былНа);
         }
@@ -1245,7 +1268,12 @@ implements Task {
                 м.takeKnockback(0.5, who.getX() - м.getX(), who.getZ() - м.getZ());
             }
             who.onAttacking((Entity)м);
-            if (вПрыжке && (world = who.getWorld()) instanceof ServerWorld) {
+            if (смэш && (world = who.getWorld()) instanceof ServerWorld) {
+                ServerWorld мир = (ServerWorld)world;
+                мир.getChunkManager().sendToOtherNearbyPlayers((Entity)who, (Packet)new EntityAnimationS2CPacket((Entity)м, 4));
+                who.playSound(SoundEvents.ITEM_MACE_SMASH_GROUND_HEAVY, 1.0f, 1.0f);
+                this.порывВетра(who, меч);
+            } else if (вПрыжке && (world = who.getWorld()) instanceof ServerWorld) {
                 ServerWorld мир = (ServerWorld)world;
                 мир.getChunkManager().sendToOtherNearbyPlayers((Entity)who, (Packet)new EntityAnimationS2CPacket((Entity)м, 4));
                 who.playSound(SoundEvents.ENTITY_PLAYER_ATTACK_CRIT, 1.0f, 1.0f);
@@ -1263,11 +1291,50 @@ implements Task {
                 меч.damage(1, (LivingEntity)who, EquipmentSlot.MAINHAND);
                 if (who.getMainHandStack().isEmpty()) {
                     McFriend.LOGGER.info("Боря: меч сломался");
-                    Remark.сказать(who, Lines.БОЙ_СЛОМАЛОСЬ, this, Set.of("меч"));
+                    java.util.HashSet<String> метки = new java.util.HashSet<String>();
+                    метки.add("меч");
+                    if (булава) {
+                        метки.add("булава");
+                    }
+                    Remark.сказать(who, Lines.БОЙ_СЛОМАЛОСЬ, this, метки);
                     who.снаряжение().достатьМеч(who, (Entity)м);
                 }
             }
         }
+    }
+
+    /**
+     * «Порыв ветра» на булаве: после удара сверху Борю подбрасывает, и он может
+     * ударить ещё раз с высоты. Раньше чары просто лежали на предмете и ничего
+     * не делали — игрок жаловался, что булава «не работает».
+     */
+    private void порывВетра(BoryaEntity who, ItemStack меч) {
+        int уровень = net.donila.friend.item.Чары.уровень(меч,
+            (net.minecraft.registry.RegistryKey<net.minecraft.enchantment.Enchantment>)net.minecraft.enchantment.Enchantments.WIND_BURST);
+        if (уровень <= 0 || !(who.getWorld() instanceof ServerWorld)) {
+            return;
+        }
+        ServerWorld мир = (ServerWorld)who.getWorld();
+        BlockPos под = who.getBlockPos();
+        // Не подбрасываем над пустотой и в низком потолке: иначе Боря
+        // шлёпнется с высоты, и это будет уже не приём, а членовредительство.
+        if (who.getY() - мир.getBottomY() < 8
+            || !мир.getBlockState(под.down()).isSolidBlock(мир, под.down())) {
+            return;
+        }
+        for (int вверх = 1; вверх <= 2; ++вверх) {
+            if (!мир.getBlockState(под.up(вверх)).isAir()) {
+                return;
+            }
+        }
+        who.setVelocity(who.getVelocity().x, 0.35 + 0.18 * уровень, who.getVelocity().z);
+        who.velocityModified = true;
+        who.fallDistance = 0.0f;
+        who.playSound(SoundEvents.ITEM_MACE_SMASH_AIR, 1.0f, 1.0f);
+        мир.spawnParticles(ParticleTypes.GUST, who.getX(), who.getY(), who.getZ(), 12, 0.4, 0.2, 0.4, 0.1);
+        // Маршрут, построенный по земле, после подброса неактуален.
+        who.пересчитатьПуть();
+        McFriend.LOGGER.info("Боря: порыв ветра {} — подбросило", уровень);
     }
 
     private void размах(BoryaEntity who, MobEntity м, float сила) {

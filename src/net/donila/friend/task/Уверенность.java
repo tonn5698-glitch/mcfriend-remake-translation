@@ -55,7 +55,12 @@ final class Уверенность {
         if (т == EntityType.SPIDER || т == EntityType.WOLF) {
             return 4.0;
         }
-        if (т == EntityType.SKELETON || т == EntityType.STRAY || т == EntityType.BOGGED || т == EntityType.PILLAGER) {
+        if (т == EntityType.SKELETON || т == EntityType.STRAY || т == EntityType.BOGGED) {
+            // Скелетов Боря не боится до дрожи: без навыка идёт в драку, с навыком
+            // уклонения считает их заметно легче. Раньше без навыка он всегда убегал.
+            return Снаряжение.навыкСкелетов() ? 6.0 : 8.0;
+        }
+        if (т == EntityType.PILLAGER) {
             return Снаряжение.навыкСкелетов() ? 15.0 : 1000.0;
         }
         if (т == EntityType.DROWNED && м.getMainHandStack().isOf(Items.TRIDENT)) {

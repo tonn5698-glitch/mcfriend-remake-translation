@@ -276,6 +276,10 @@ extends PathAwareEntity {
     private static final int БЕРЕГ_БЛОКОВ = 40;
     private static final int БЕРЕГ_КЛЕТОК = 6000;
     private long берегИскатьВ;
+    // Если берега в радиусе поиска нет (океан), нельзя просто стоять на воде:
+    // плывём к игроку или вперёд, пока берег не найдётся.
+    protected boolean плытьПоневоле;
+    private long уплытьИскатьВ;
     // Сколько тиков подряд Боря стоит в воде почти без движения. Нужно, чтобы
     // вылезать на берег, даже когда у него есть активный маршрут (issue #5).
     private long вВодеС = -1L;
@@ -993,6 +997,14 @@ extends PathAwareEntity {
 
     public static boolean walkFits(Route route, double straight, Moves.Body walking) {
         return route != null && route.reached() && route.cost() <= straight * walking.walkCost() * 2.0;
+    }
+
+    /**
+     * Пересчитать путь к текущей цели. Нужно, когда Борю сдвинуло не по
+     * маршруту — например, подбросило «порывом ветра» после удара булавой.
+     */
+    public void пересчитатьПуть() {
+        this.replan();
     }
 
     private boolean replan() {
@@ -3113,7 +3125,21 @@ extends PathAwareEntity {
     }
 
     protected boolean плывётПоДелу() {
-        return false;
+        return this.плытьПоневоле;
+    }
+
+    /**
+     * Ближайший «свой» игрок. У Бори это только хозяин: в мультиплеере
+     * другие игроки не должны уводить его с задания.
+     */
+    public PlayerEntity свойРядом(double радиус) {
+        return this.getWorld().getClosestPlayer(this.getX(), this.getY(), this.getZ(), радиус,
+            кто -> !кто.isSpectator() && кто.isAlive());
+    }
+
+    /** Плывём потому, что берега рядом нет, а не по задаче. */
+    protected final boolean плывуПоневоле() {
+        return this.плытьПоневоле;
     }
 
     public boolean fleeing() {
@@ -3468,14 +3494,47 @@ extends PathAwareEntity {
             }
             if (!(отошёл = this.flee(берег, "в воде — выбираюсь на сушу"))) {
                 this.берегИскатьВ = сейчас + 20L;
+                // Берега в радиусе 40 блоков нет — это океан. Раньше Боря
+                // просто висел на воде и ждал игрока. Теперь плывём сами:
+                // к ближайшему игроку или вперёд по курсу.
+                if (берег.moves().isEmpty() && сейчас >= this.уплытьИскатьВ) {
+                    this.уплытьИскатьВ = сейчас + 40L;
+                    BlockPos куда = this.кудаПлыть();
+                    this.плытьПоневоле = true;
+                    if (куда != null && this.WalkTo(куда)) {
+                        McFriend.LOGGER.info(this.ярлык() + "Ходок: берега нет — плыву к {}", куда.toShortString());
+                        return true;
+                    }
+                    this.плытьПоневоле = false;
+                }
             }
             return отошёл;
         }
+        this.плытьПоневоле = false;
+        this.уплытьИскатьВ = 0L;
+        this.берегИскатьВ = 0L;
         this.refreshFlood();
         if (this.flood.flowing() && this.flood.body(this.getBlockPos()) <= 1) {
             return this.flee(this.flood, 3, "рядом разливается вода");
         }
         return false;
+    }
+
+    /** Куда плыть, если берега рядом нет: к игроку, иначе вперёд по курсу. */
+    private BlockPos кудаПлыть() {
+        PlayerEntity ты = this.свойРядом(128.0);
+        if (ты != null) {
+            return ты.getBlockPos();
+        }
+        Vec3d v = this.getVelocity();
+        double dx = -Math.sin(Math.toRadians(this.bodyYaw));
+        double dz = Math.cos(Math.toRadians(this.bodyYaw));
+        if (v.x * v.x + v.z * v.z > 0.0025) {
+            double длина = Math.sqrt(v.x * v.x + v.z * v.z);
+            dx = v.x / длина;
+            dz = v.z / длина;
+        }
+        return BlockPos.ofFloored(this.getX() + dx * 48.0, this.getY(), this.getZ() + dz * 48.0);
     }
 
     private boolean flooded() {

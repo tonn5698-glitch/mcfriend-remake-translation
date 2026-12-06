@@ -64,6 +64,9 @@ public final class SkillBranches {
 
     @Environment(value=EnvType.CLIENT)
     public record Ветка(String id, String название, int цвет, int угол, int уровень, float опыт, int очки, List<Ступень> ступени) {
+        public String название() {
+            return net.donila.friend.talk.Язык.т(this.название);
+        }
     }
 }
 

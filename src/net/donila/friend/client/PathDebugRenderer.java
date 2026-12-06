@@ -151,13 +151,13 @@ public final class PathDebugRenderer {
 
     private static void labels(MatrixStack stack, VertexConsumerProvider consumers, PathReport report) {
         if (report.target() != null) {
-            PathDebugRenderer.text(stack, consumers, "ЦЕЛЬ", report.target(), -13369515);
+            PathDebugRenderer.text(stack, consumers, net.donila.friend.talk.Язык.т("ЦЕЛЬ"), report.target(), -13369515);
         }
         for (BlockPos pos : report.rejected()) {
-            PathDebugRenderer.text(stack, consumers, "НЕТ ПУТИ", pos, -48060);
+            PathDebugRenderer.text(stack, consumers, net.donila.friend.talk.Язык.т("НЕТ ПУТИ"), pos, -48060);
         }
         for (BlockPos pos : report.queued()) {
-            PathDebugRenderer.text(stack, consumers, "в очереди", pos, -8909);
+            PathDebugRenderer.text(stack, consumers, net.donila.friend.talk.Язык.т("в очереди"), pos, -8909);
         }
     }
 

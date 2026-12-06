@@ -21,9 +21,9 @@ public class ModEntities {
     public static final EntityType<BoryaEntity> BORYA = (EntityType)Registry.register((Registry)Registries.ENTITY_TYPE, (Identifier)McFriend.id("borya"), EntityType.Builder.create(BoryaEntity::new, (SpawnGroup)SpawnGroup.CREATURE).dimensions(0.6f, 1.8f).maxTrackingRange(10).build("borya"));
 
     public static void register() {
-        FabricDefaultAttributeRegistry.register(FRIEND, (DefaultAttributeContainer.Builder)FriendEntity.createAttributes());
-        FabricDefaultAttributeRegistry.register(WALKER, (DefaultAttributeContainer.Builder)WalkerEntity.createAttributes());
-        FabricDefaultAttributeRegistry.register(BORYA, (DefaultAttributeContainer.Builder)WalkerEntity.createAttributes());
+        Атрибуты.зарегистрировать(FRIEND, () -> (DefaultAttributeContainer.Builder)FriendEntity.createAttributes());
+        Атрибуты.зарегистрировать(WALKER, () -> (DefaultAttributeContainer.Builder)WalkerEntity.createAttributes());
+        Атрибуты.зарегистрировать(BORYA, () -> (DefaultAttributeContainer.Builder)WalkerEntity.createAttributes());
     }
 }
 

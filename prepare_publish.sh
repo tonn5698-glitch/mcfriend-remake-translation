@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VERSION=1.5.6
+VERSION=1.5.17
 FABRIC=build/libs/mcfriend-$VERSION.jar
 NEOFORGE=neoforge/build/libs/mcfriend-neoforge-$VERSION.jar
 FORGE=forge/build/libs/mcfriend-forge-$VERSION.jar
@@ -37,6 +37,14 @@ SHA256.txt — хэши всех трёх файлов. Прикрепи его 
 
 Важно: JAR из разных папок/версий не смешивать. Под 1.21.11 отдельные
 сборки пока не собираются — см. PORT_PLAN.md.
+
+Borya $VERSION — Minecraft 1.21.1.
+
+The folder has three JARs, one per loader. Install only yours.
+SHA256.txt contains the hashes of all three files.
+Do not mix JARs from different folders or versions.
+English README: README.en.md. English UI and dialogue are selected
+automatically by the game client language.
 EOF
 cp ../assets/LICENSE_mcfriend LICENSE.txt
 
@@ -53,6 +61,10 @@ for loader in fabric neoforge forge; do
 1. Положи $jar в папку mods.
 2. Убедись, что установлен $loader под 1.21.1.
 3. Запусти игру. Проверь хэш командой из SHA256.txt.
+
+1. Put $jar into the mods folder.
+2. Make sure $loader for 1.21.1 is installed.
+3. Launch the game. Verify the hash with the command from SHA256.txt.
 EOF
     (cd "$d" && zip -q -r "../../mcfriend-${loader}-1.21.1-publish.zip" .)
 done

@@ -89,6 +89,12 @@ implements Task {
     static final int RANK = 11;
     public static final double ЕСТ_НИЖЕ = 7.0;
     public static final double ДОБЫВАЕТ_НИЖЕ = 5.0;
+    /**
+     * Сам Боря садится есть только когда действительно голоден (3 полоски из
+     * 10). Раньше хватало «меньше 7», и он перекусывал на 5–6 полосках —
+     * игроки жаловались, что он ест постоянно и зря переводит еду.
+     */
+    static final double САМ_ЕСТ_НИЖЕ = 3.0;
     static final double ЗАПАС = 10.0;
     static final int ДОМ_ДАЛЬ = 64;
     static final int ДОМ_ДАЛЬ_С_КНОПКОЙ = 32;
@@ -305,7 +311,7 @@ implements Task {
         if (who.найдиЕды() != null && (сыт >= 7.0 || сыт >= 5.0 && Поесть.выбрать(who, сыт).isEmpty())) {
             return this.заказ(who, мир);
         }
-        if (сыт >= 7.0) {
+        if (who.найдиЕды() == null && сыт >= САМ_ЕСТ_НИЖЕ) {
             return false;
         }
         if (!Поесть.выбрать(who, сыт).isEmpty()) {
@@ -817,6 +823,17 @@ implements Task {
      */
     static boolean можноДать(ItemStack s) {
         return s.contains(DataComponentTypes.FOOD) && !Поесть.сырое(s)
+            && !s.isOf(Items.GOLDEN_APPLE) && !s.isOf(Items.ENCHANTED_GOLDEN_APPLE);
+    }
+
+    /**
+     * Что отдаём по заказу «Найди еды». Сырое мясо и рыбу тоже: для этого
+     * в репликах есть отдельная метка «сырое» («вот, сырое, но еда»).
+     * Раньше заказ считал только готовое, поэтому Боря после охоты до
+     * таймаута бегал за новым мясом и ничего не отдавал.
+     */
+    static boolean можноОтдать(ItemStack s) {
+        return (Поесть.можноДать(s) || Поесть.сырое(s))
             && !s.isOf(Items.GOLDEN_APPLE) && !s.isOf(Items.ENCHANTED_GOLDEN_APPLE);
     }
 
@@ -1942,7 +1959,7 @@ implements Task {
         }
         for (int i = 0; i < who.bag().size() && this.отложено != 0; ++i) {
             ItemStack s = who.bag().getStack(i);
-            if (!Поесть.можноДать(s)) continue;
+            if (!Поесть.можноОтдать(s)) continue;
             int сколько = this.отложено < 0 ? s.getCount() : Math.min(this.отложено, s.getCount());
             Toss.подНоги((LivingEntity)who, s.split(сколько), this.отложеноКому.getPos());
             if (this.отложено <= 0) continue;
@@ -2045,7 +2062,7 @@ implements Task {
         int всего = 0;
         for (int i = 0; i < who.bag().size(); ++i) {
             ItemStack s = who.bag().getStack(i);
-            if (!Поесть.можноДать(s)) continue;
+            if (!Поесть.можноОтдать(s)) continue;
             всего += s.getCount();
         }
         return всего;

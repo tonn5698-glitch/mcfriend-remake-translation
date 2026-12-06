@@ -88,7 +88,7 @@ extends Screen {
     private static final Identifier ТЕНЬ_КРУЖКА = McFriend.id("skills/branch_shadow");
     private static final Identifier ОПЫТ_ФОН = Identifier.ofVanilla((String)"hud/experience_bar_background");
     private static final Identifier ОПЫТ = Identifier.ofVanilla((String)"hud/experience_bar_progress");
-    static final List<Узел> УЗЛЫ = List.of(FightScreen.меч("м1", 1, "wooden_sword", List.of(), "Kiếm gỗ", "Borya đã là một chú mèo trưởng thành! Đã đến lúc học cách dùng kiếm. Dù chỉ là kiếm gỗ, nó vẫn đủ sức đánh bật kẻ địch!", "Borya học cách sử dụng kiếm gỗ."), FightScreen.меч("м2", 2, "stone_sword", List.of(), "Kiếm đá", "Kiếm gỗ chỉ để luyện tập. Kiếm đá nặng hơn và gây sát thương mạnh hơn. Đã đến lúc chiến đấu thật sự!", "Borya học cách sử dụng kiếm đá."), FightScreen.меч("м3", 3, "iron_sword", List.of(new Веер("golden_sword", -32.0f)), "Kiếm sắt và vàng", "Vũ khí thực thụ! Kiếm sắt bền bỉ, kiếm vàng đẹp mắt nhưng nhanh hỏng. Borya sẽ dùng thanh nào tìm được.", "Borya học cách sử dụng kiếm sắt và kiếm vàng."), FightScreen.меч("м4", 4, "diamond_sword", List.of(), "Kiếm kim cương", "Sắc bén, bền chắc và rất đắt! Borya sẽ đánh bóng nó mỗi tối để luôn sáng loáng.", "Borya học cách sử dụng kiếm kim cương."), FightScreen.меч("м5", 5, "netherite_sword", List.of(), "Kiếm Netherite", "Thanh kiếm bền nhất thế giới, ngay cả dung nham cũng không thể phá hủy! Borya không thể tự chế tạo nó, trừ khi bạn tặng.", "Borya học cách sử dụng kiếm Netherite."), FightScreen.броня("б1", 1, "leather_chestplate", List.of(new Веер("chainmail_chestplate", 30.0f)), "Giáp da và giáp xích", "Bộ giáp đầu tiên của Borya! Giáp da mềm và ấm, giáp xích kêu leng keng theo từng bước chân. Đỡ đáng sợ hơn rồi!", "Borya học cách mặc giáp da và giáp xích."), FightScreen.броня("б2", 2, "iron_chestplate", List.of(new Веер("golden_chestplate", 30.0f)), "Giáp sắt và giáp vàng", "Bộ giáp của một chiến binh thực thụ! Dù giáp vàng có vẻ thiên về trang trí hơn.", "Borya học cách mặc giáp sắt và giáp vàng."), FightScreen.броня("б3", 3, "diamond_chestplate", List.of(), "Giáp kim cương", "Vừa chắc chắn vừa đẹp mắt! Quái vật sẽ phải cố gắng rất nhiều mới có thể làm Borya bị thương.", "Borya học cách mặc giáp kim cương."), FightScreen.броня("б4", 4, "netherite_chestplate", List.of(), "Giáp Netherite", "Bộ giáp bền nhất thế giới! Borya không thể tự chế tạo nó, trừ khi bạn tặng.", "Borya học cách mặc giáp Netherite."), new Узел("лук", 2, 2, "bow", false, -1, -1, 0.0f, 13.0f, List.of(), 32, null, "Cung", "Có thể tấn công kẻ địch từ xa mà không cần đến gần! Đây đúng là ước mơ của Borya.", "Borya học cách bắn cung."), new Узел("скелеты", 2, 3, "skeleton", true, 0, 0, 0.0f, 13.0f, List.of(), 32, null, "Bộ xương", "Bọn bộ xương ngắm bắn suốt đêm mà chẳng trúng phát nào. Borya thậm chí còn thấy hơi tội nghiệp chúng.", "Borya học cách né tên."), new Узел("крипер", 2, 4, "creeper", true, 0, 0, 0.0f, 13.0f, List.of(), 32, null, "Creeper", "Borya vẫn còn sợ Creeper. Nhưng cậu ấy đã nghĩ ra cách đánh bại nó mà không bị nổ tung! Hoặc học lỏm từ ai đó.", "Borya học cách đánh bại Creeper."), new Узел("арбалет", 2, 5, "bow", false, -1, -1, 0.0f, 13.0f, List.of(), 32, "лук", "Nỏ", "Borya và cây nỏ ư? Nó gần giống cây cung, chỉ khác tiếng bật lẫy! Đưa nỏ cho cậu ấy, cậu ấy sẽ tự tìm hiểu.", "Borya học cách bắn nỏ."), new Узел("меткость", 3, 5, "bow", false, -1, -1, 0.0f, 13.0f, List.of(), 32, "лук", "Độ chính xác", "Borya ngắm bắn lâu hơn và gần như không trượt. Mũi tên bay xa hơn và gây sát thương lớn hơn.", "Borya gây nhiều sát thương hơn bằng cung và nỏ."), new Узел("размах", 3, 2, "sword_sweep", false, 0, 0, -11.0f, 13.0f, List.of(), 32, "м1", "Đòn quét rộng", "Tại sao phải đánh từng kẻ khi có thể đánh tất cả cùng lúc? Đám zombie kéo đến sẽ phải hối hận!", "Borya học cách tung đòn quét trúng mọi quái vật ở gần."), new Узел("щит", 3, 3, "shield", false, 0, 0, 0.0f, 13.0f, List.of(), 32, null, "Khiên", "Tên và đòn đánh của zombie giờ sẽ trúng vào khiên! Borya được bảo vệ an toàn phía sau.", "Borya học cách dùng khiên để phòng thủ."), new Узел("прыжок", 3, 4, "sword_jump", false, 0, 0, 0.0f, 13.0f, List.of(), 48, null, "Đòn đánh trên không", "Kỹ thuật bí mật của Borya! Nhảy lên, vung kiếm và đánh từ trên xuống. Đừng kể cho ai nhé!", "Borya học cách tấn công khi nhảy. Đòn đánh này mạnh hơn bình thường."));
+    static final List<Узел> УЗЛЫ = List.of(FightScreen.меч("м1", 1, "wooden_sword", List.of(), "Деревянный меч", "Боря уже взрослый кот! Пора бы ему научиться пользоваться мечом! Пока игрушечным, но и им можно неплохо так отпинать врага!", "Боря научится пользоваться деревянным мечом."), FightScreen.меч("м2", 2, "stone_sword", List.of(), "Каменный меч", "Деревянный был для тренировки. Каменный тяжелее и бьёт больнее. Пора драться по-взрослому!", "Боря научится пользоваться каменным мечом."), FightScreen.меч("м3", 3, "iron_sword", List.of(new Веер("golden_sword", -32.0f)), "Железный и золотой меч", "Настоящее оружие! Железный надёжный, золотой красивый, но быстро ломается. Боря возьмёт тот, что найдётся.", "Боря научится пользоваться железным и золотым мечом."), FightScreen.меч("м4", 4, "diamond_sword", List.of(), "Алмазный меч", "Острый, прочный и очень дорогой! Боря будет начищать его каждый вечер, чтобы блестел.", "Боря научится пользоваться алмазным мечом."), FightScreen.меч("м5", 5, "netherite_sword", List.of(), "Незеритовый меч", "Самый крепкий меч на свете, его не берёт даже лава! Сам Боря такой никогда не скрафтит. Только если ты подаришь.", "Боря научится пользоваться незеритовым мечом."), FightScreen.броня("б1", 1, "leather_chestplate", List.of(new Веер("chainmail_chestplate", 30.0f)), "Кожаная и кольчужная броня", "Первая броня Бори! Кожаная мягкая и тёплая, кольчужная звенит при каждом шаге. Уже не так страшно!", "Боря научится носить кожаную и кольчужную броню."), FightScreen.броня("б2", 2, "iron_chestplate", List.of(new Веер("golden_chestplate", 30.0f)), "Железная и золотая броня", "Броня как у настоящего воина! Золотая, правда, больше для красоты.", "Боря научится носить железную и золотую броню."), FightScreen.броня("б3", 3, "diamond_chestplate", List.of(), "Алмазная броня", "Крепкая и красивая! Мобам теперь придётся очень постараться, чтобы Боре было больно.", "Боря научится носить алмазную броню."), FightScreen.броня("б4", 4, "netherite_chestplate", List.of(), "Незеритовая броня", "Самая прочная броня на свете! Сам Боря такую никогда не скрафтит. Только если ты подаришь.", "Боря научится носить незеритовую броню."), new Узел("лук", 2, 2, "bow", false, -1, -1, 0.0f, 13.0f, List.of(), 32, null, "Лук", "Врага можно бить издалека и не подходить близко! Для Бори это просто мечта.", "Боря научится стрелять из лука."), new Узел("скелеты", 2, 3, "skeleton", true, 0, 0, 0.0f, 13.0f, List.of(), 32, null, "Скелеты", "Скелеты целятся всю ночь, а попасть не могут. Боре их даже немного жалко.", "Боря научится уворачиваться от стрел."), new Узел("крипер", 2, 4, "creeper", true, 0, 0, 0.0f, 13.0f, List.of(), 32, null, "Крипер", "Крипера Боря всё ещё боится. Зато придумал свою собственную технику, как победить его и не взорваться! Ну, или подсмотрел у кое-кого.", "Боря научится побеждать криперов."), new Узел("арбалет", 2, 5, "bow", false, -1, -1, 0.0f, 13.0f, List.of(), 32, "лук", "Арбалет", "Боря и арбалет? Это же почти лук, только щёлкает! Дай ему арбалет — он разберётся.", "Боря научится стрелять из арбалета."), new Узел("меткость", 3, 5, "bow", false, -1, -1, 0.0f, 13.0f, List.of(), 32, "лук", "Меткость", "Боря долго целится и почти не промахивается. Стрелы летят дальше и больнее.", "Боря будет наносить больше урона из лука и арбалета."), new Узел("размах", 3, 2, "sword_sweep", false, 0, 0, -11.0f, 13.0f, List.of(), 32, "м1", "Размашистый удар", "Зачем бить по одному, если можно всех сразу? Зомби, которые пришли толпой, сильно пожалеют!", "Боря научится бить с размаху, задевая всех мобов рядом."), new Узел("щит", 3, 3, "shield", false, 0, 0, 0.0f, 13.0f, List.of(), 32, null, "Щит", "Стрелы и удары зомби теперь достаются щиту! А Боря за ним цел и невредим.", "Боря научится закрываться щитом."), new Узел("прыжок", 3, 4, "sword_jump", false, 0, 0, 0.0f, 13.0f, List.of(), 48, null, "Удар в прыжке", "Секретная техника Бори! Подпрыгнуть, замахнуться и ударить сверху. Только никому не рассказывай!", "Боря научится бить в прыжке. Такой удар сильнее обычного."), new Узел("булава", 1, 5, "mace", false, 0, 0, -11.0f, 13.0f, List.of(), 32, "м5", "Булава", "Молот, кувалда — называй как хочешь. Боря раскрутит её над головой и обрушит сверху: чем выше залез, тем больнее прилетит.", "Боря научится бить булавой. Удар с высоты бьёт сильнее."));
     private static final Set<Integer> БЕЗ_СВЯЗЕЙ = Set.of(Integer.valueOf(2), Integer.valueOf(3));
     private final Set<Integer> показСтенки = new HashSet<Integer>();
     private final Set<String> показУзлы = new HashSet<String>();
@@ -379,7 +379,7 @@ extends Screen {
     }
 
     public FightScreen(SkillsScreen родитель) {
-        super((Text)Text.literal((String)"Chiến đấu"));
+        super((Text)Text.literal((String)net.donila.friend.talk.Язык.т("Бой")));
         this.родитель = родитель;
         List<Integer> с = FightProgress.показСтенки();
         List<String> у = FightProgress.показУзлы();
@@ -1052,7 +1052,7 @@ extends Screen {
         this.обвести(g, ур, ox - this.textRenderer.getWidth(ур) / 2 + 1, oy - 9, -8323296, а);
         int очки = FightProgress.очки();
         if (очки > 0) {
-            String тк = "Điểm: " + очки;
+            String тк = net.donila.friend.talk.Язык.т("Очки: ") + очки;
             this.текст(g, тк, 353 - this.textRenderer.getWidth(тк), oy - 2, FightScreen.сАльфой(-8323296, а), true);
         }
     }
@@ -1093,6 +1093,7 @@ extends Screen {
             for (int k = 1; k < ряд.size(); ++k) {
                 Узел a = (Узел)ряд.get(k - 1);
                 Узел b = (Узел)ряд.get(k);
+                if (b.нужен() != null) continue;
                 все.add(new Связь(a, b, FightScreen.точкиПути(new int[][]{{(int)a.cx(), (int)a.cy()}, {(int)b.cx(), (int)b.cy()}})));
             }
         }
@@ -1103,10 +1104,14 @@ extends Screen {
             int ay = (int)a.cy();
             int bx = (int)n.cx();
             int by = (int)n.cy();
-            int d = 4;
-            int x = ax - 26;
-            int вн = by == ay ? 1 : Integer.signum(by - ay);
-            все.add(new Связь(a, n, FightScreen.точкиПути(new int[][]{{ax, ay}, {x + d, ay}, {x, ay + вн * d}, {x, by - вн * d}, {x + d, by}, {bx, by}})));
+            if (ax == bx) {
+                все.add(new Связь(a, n, FightScreen.точкиПути(new int[][]{{ax, ay}, {bx, by}})));
+            } else {
+                int d = 4;
+                int x = ax - 26;
+                int вн = by == ay ? 1 : Integer.signum(by - ay);
+                все.add(new Связь(a, n, FightScreen.точкиПути(new int[][]{{ax, ay}, {x + d, ay}, {x, ay + вн * d}, {x, by - вн * d}, {x + d, by}, {bx, by}})));
+            }
         }
         связиВсе = все;
         return связиВсе;
@@ -1488,19 +1493,19 @@ extends Screen {
         }
         Вид в = this.вид(n);
         if (в == Вид.ЕСТЬ || this.взятие != null && this.взятие.n == n) {
-            стр.add(new Строка("Đã mở", 0x55FF55));
+            стр.add(new Строка("Взято", 0x55FF55));
         } else if (в == Вид.МОЖНО) {
-            Строка строка = new Строка("Có thể mở — cần một điểm kỹ năng", 0xFFAA00);
-            строка.хвост = ПАСХАЛКА;
-            строка.хвост2 = ПАСХАЛКА2;
+            Строка строка = new Строка("Можно взять — нужно очко", 0xFFAA00);
+            строка.хвост = net.donila.friend.talk.Язык.т(ПАСХАЛКА);
+            строка.хвост2 = net.donila.friend.talk.Язык.т(ПАСХАЛКА2);
             стр.add(строка);
         } else {
             Узел узел;
             if (this.заСтенкой(n.ст())) {
-                стр.add(new Строка("Sẽ mở sau", 0x8A8A8A));
+                стр.add(new Строка("Откроется позже", 0x8A8A8A));
             }
             if ((узел = FightScreen.предыдущий(n)) != null && !FightProgress.взят(узел.id())) {
-                стр.add(new Строка("Yêu cầu kỹ năng: «" + узел.имя() + "»", 0x8A8A8A));
+                стр.add(new Строка(net.donila.friend.talk.Язык.т("Требуется навык: «") + узел.имя() + net.donila.friend.talk.Язык.т("»"), 0x8A8A8A));
             }
         }
         return стр;
@@ -1581,6 +1586,18 @@ extends Screen {
 
     @Environment(value=EnvType.CLIENT)
     record Узел(String id, int ряд, int ст, String значок, boolean объём, int sx, int sy, float рукX, float рукY, List<Веер> веер, int поле, String нужен, String имя, String шутка, String даёт) {
+        public String имя() {
+            return net.donila.friend.talk.Язык.т(this.имя);
+        }
+
+        public String шутка() {
+            return net.donila.friend.talk.Язык.т(this.шутка);
+        }
+
+        public String даёт() {
+            return net.donila.friend.talk.Язык.т(this.даёт);
+        }
+
         float cx() {
             return (float)(10 + this.ст * 70) - 35.0f;
         }
@@ -1684,7 +1701,7 @@ extends Screen {
         double хвост2А;
 
         Строка(String t, int c) {
-            this.t = t;
+            this.t = net.donila.friend.talk.Язык.т(t);
             this.c = c;
         }
     }

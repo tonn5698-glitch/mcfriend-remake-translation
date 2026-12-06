@@ -122,10 +122,10 @@ implements Task {
             return false;
         }
         BlockPos своя = this.печка;
-        if (своя != null && Печка.свободна(мир, своя)) {
+        if (своя != null && Печка.свободнаЕда(мир, своя)) {
             return true;
         }
-        BlockPos рядом = Печка.свободнаяРядом(мир, who.getBlockPos(), null);
+        BlockPos рядом = Печка.свободнаяРядомЕда(мир, who.getBlockPos(), null);
         if (рядом == null) {
             this.печка = null;
             this.искалВ = сейчас + (long)ИСКАТЬ_КАЖДЫЕ * 9L;
@@ -157,7 +157,7 @@ implements Task {
         }
         ServerWorld мир = (ServerWorld)world;
         long сейчас = мир.getTime();
-        AbstractFurnaceBlockEntity печь = Печка.тут(мир, this.печка);
+        AbstractFurnaceBlockEntity печь = Печка.тутЕда(мир, this.печка);
         if (печь == null) {
             McFriend.LOGGER.info("Боря: печка {} пропала — еду не жарю", this.печка.toShortString());
             this.кончил = true;
@@ -328,7 +328,7 @@ implements Task {
      * готовое забираем, а непрожаренное сырьё возвращаем в мешок.
      */
     private void собрать(BoryaEntity who, ServerWorld мир) {
-        AbstractFurnaceBlockEntity печь = Печка.тут(мир, this.печка);
+        AbstractFurnaceBlockEntity печь = Печка.тутЕда(мир, this.печка);
         if (печь == null) {
             return;
         }

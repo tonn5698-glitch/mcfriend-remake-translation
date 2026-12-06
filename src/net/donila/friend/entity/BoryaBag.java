@@ -64,7 +64,7 @@ extends ScreenHandler {
             if (!миромКлиент(мир)) {
                 игрок.openHandledScreen(new net.minecraft.screen.SimpleNamedScreenHandlerFactory(
                     (id, твой, игрок2) -> new ЗаказДобычиМеню(id, твой, (BoryaEntity)кто),
-                    Text.literal("Заказ добычи Боре")));
+                    Text.literal(net.donila.friend.talk.Язык.т("Заказ добычи Боре"))));
             }
             return ActionResult.SUCCESS;
         });

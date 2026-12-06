@@ -52,7 +52,7 @@ public final class ChiselRenderer {
             return;
         }
         double ticks = Breaking.ticks((BlockView)client.world, pos, state, (LivingEntity)client.player);
-        String line = ticks >= 1000000.0 ? "не сломать" : String.format("%.1f тика · %.2f сек", ticks, ticks / 20.0);
+        String line = ticks >= 1000000.0 ? net.donila.friend.talk.Язык.т("не сломать") : String.format(net.donila.friend.talk.Язык.т("%.1f тика · %.2f сек"), ticks, ticks / 20.0);
         double top = state.getOutlineShape((BlockView)client.world, pos).isEmpty() ? 1.0 : state.getOutlineShape((BlockView)client.world, pos).getMax(Direction.Axis.Y);
         DebugRenderer.drawString((MatrixStack)context.matrixStack(), (VertexConsumerProvider)context.consumers(), (String)line, (double)((double)pos.getX() + 0.5), (double)((double)pos.getY() + top + 0.55), (double)((double)pos.getZ() + 0.5), (int)-1, (float)0.012f);
     }

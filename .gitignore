@@ -33,3 +33,13 @@ launcher-backup/
 # Python
 __pycache__/
 *.pyc
+
+# Порт 1.16.5
+mc1165/build/
+mc1165/.gradle/
+
+# Тестовые серверы Gradle (мир, конфиги, логи)
+/run/
+neoforge/run/
+forge/run/
+mc1165/run/

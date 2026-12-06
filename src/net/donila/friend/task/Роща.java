@@ -78,6 +78,11 @@ public final class Роща {
     static final int СУНДУКИ_ДО = 24;
     static final long ВТОРОЙ_НЕ_ПОЗЖЕ = 4800L;
     static final long ДЕРЖИТ = 60L;
+    // Место, до которого дойти не вышло. Держим его в памяти, чтобы Боря не
+    // выбирал ту же рощу снова и снова: иначе он бесконечно ходит к воде,
+    // стоит там и возвращается.
+    static final long ЗАБЫТЬ_ПЛОХОЕ = 24000L;
+    static final int ПЛОХОЕ_РЯДОМ = 48;
     public static boolean наСтенде = Boolean.getBoolean("mcfriend.grove.stand");
     private static final boolean СТЕНД = System.getProperty("fabric-api.gametest") != null;
     private BlockPos угол;
@@ -87,6 +92,7 @@ public final class Роща {
     private final List<Срубленное> срубленные = new ArrayList<Срубленное>();
     private long держитДо = -4611686018427387904L;
     private long искалВ = -4611686018427387904L;
+    private final List<Плохое> плохие = new ArrayList<Плохое>();
     private Object ответилНа;
 
     public static boolean выключена() {
@@ -332,6 +338,38 @@ public final class Роща {
         return взял;
     }
 
+    /**
+     * До выбранного места не дойти. Забываем его и запоминаем, чтобы поиск
+     * не предложил то же самое снова.
+     */
+    void неДойти(ServerWorld мир) {
+        if (this.угол == null) {
+            return;
+        }
+        long сейчас = мир.getTime();
+        this.плохие.removeIf(п -> сейчас - п.когда() >= ЗАБЫТЬ_ПЛОХОЕ);
+        this.плохие.add(new Плохое(this.угол.toImmutable(), сейчас));
+        while (this.плохие.size() > 6) {
+            this.плохие.remove(0);
+        }
+        McFriend.LOGGER.info("Боря: роща — до {} не дойти, место больше не беру", this.угол.toShortString());
+        this.угол = null;
+        this.верх = null;
+        this.сажал = false;
+        this.досадить = false;
+    }
+
+    private boolean плохое(BlockPos к, long сейчас) {
+        for (Плохое п : this.плохие) {
+            if (сейчас - п.когда() >= ЗАБЫТЬ_ПЛОХОЕ) continue;
+            if (Math.abs(к.getX() - п.место().getX()) < ПЛОХОЕ_РЯДОМ
+                    && Math.abs(к.getZ() - п.место().getZ()) < ПЛОХОЕ_РЯДОМ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     boolean место(ServerWorld мир, BoryaEntity who) {
         long сейчас;
         HomeMemory.Дом дом = who.дом().дом();
@@ -379,12 +417,14 @@ public final class Роща {
         }
         кандидаты.sort((a, b) -> Double.compare(a[2], b[2]));
         ЗапасБлоков.Яма яма = who.запасБлоков().место();
+        long сейчас = мир.getTime();
         int проверено = 0;
         for (double[] к : кандидаты) {
             int[] высоты;
             if (проверено++ >= 400) break;
             int x = (int)к[0];
             int z = (int)к[1];
+            if (this.плохое(new BlockPos(x, 0, z), сейчас)) continue;
             if (яма != null && яма.центр.getX() > x - 12 && яма.центр.getX() < x + 20 + 12 && яма.центр.getZ() > z - 12 && яма.центр.getZ() < z + 20 + 12 || (высоты = Роща.снять(мир, x, z)) == null) continue;
             this.угол = new BlockPos(x, высоты[0], z);
             this.верх = высоты;
@@ -685,6 +725,14 @@ public final class Роща {
         }
         tag.putBoolean("РощаСажал", this.сажал);
         tag.putBoolean("РощаДосадить", this.досадить);
+        NbtList плохие = new NbtList();
+        for (Плохое п : this.плохие) {
+            NbtCompound t = new NbtCompound();
+            t.putLong("Место", п.место().asLong());
+            t.putLong("Когда", п.когда());
+            плохие.add(t);
+        }
+        tag.put("РощаПлохие", (NbtElement)плохие);
         NbtList список = new NbtList();
         for (Срубленное с : this.срубленные) {
             NbtCompound t = new NbtCompound();
@@ -714,6 +762,12 @@ public final class Роща {
         }
         this.сажал = tag.getBoolean("РощаСажал");
         this.досадить = tag.getBoolean("РощаДосадить");
+        this.плохие.clear();
+        NbtList плохие = tag.getList("РощаПлохие", 10);
+        for (int i = 0; i < плохие.size(); ++i) {
+            NbtCompound t = плохие.getCompound(i);
+            this.плохие.add(new Плохое(BlockPos.fromLong((long)t.getLong("Место")), Math.min(t.getLong("Когда"), сейчас)));
+        }
         this.срубленные.clear();
         NbtList список = tag.getList("РощаСрубленные", 10);
         for (int i = 0; i < список.size(); ++i) {
@@ -766,7 +820,14 @@ public final class Роща {
         HomeMemory.Дом дом = who.дом().дом();
         long искал = мир.getTime() - this.искалВ;
         String поиск = this.угол != null ? "" : (this.искалВ <= -2305843009213693952L ? ", место ещё не искал" : ", места нет (искал " + искал / 20L + " с назад)");
-        return this.кратко() + поиск + "; саженцев в сундуках дома " + String.valueOf(дом == null ? "— (дома нет)" : Integer.valueOf(Роща.вСундуках(мир, дом))) + ", с собой " + Роща.вМешке(who) + (Роща.выключена() ? "; роща выключена (стенд)" : "");
+        String неДойти = "";
+        long сейчас = мир.getTime();
+        for (Плохое п : this.плохие) {
+            if (сейчас - п.когда() >= ЗАБЫТЬ_ПЛОХОЕ) continue;
+            неДойти = "; не дойти до " + п.место().toShortString() + " (" + (сейчас - п.когда()) / 20L + " с назад)";
+            break;
+        }
+        return this.кратко() + поиск + неДойти + "; саженцев в сундуках дома " + String.valueOf(дом == null ? "— (дома нет)" : Integer.valueOf(Роща.вСундуках(мир, дом))) + ", с собой " + Роща.вМешке(who) + (Роща.выключена() ? "; роща выключена (стенд)" : "");
     }
 
     public String кратко() {
@@ -774,6 +835,9 @@ public final class Роща {
     }
 
     record Срубленное(BlockPos низ, Box рамка, long когда, boolean вРоще, int заходов) {
+    }
+
+    record Плохое(BlockPos место, long когда) {
     }
 
     static enum Клетка {

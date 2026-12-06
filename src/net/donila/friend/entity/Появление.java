@@ -15,6 +15,7 @@ import net.donila.friend.entity.МирЗагружен;
 import net.donila.friend.item.КиркаХозяйки;
 import net.donila.friend.talk.Lines;
 import net.donila.friend.talk.Remark;
+import net.donila.friend.talk.Язык;
 import net.donila.friend.task.ДругойМир;
 import net.donila.friend.task.Spots;
 import net.donila.friend.task.Teleport;
@@ -97,8 +98,19 @@ extends PersistentState {
     }
 
     public static void register() {
-        ServerPlayConnectionEvents.JOIN.register((связь, отправитель, сервер) -> Появление.вошёл(связь.getPlayer(), сервер));
-        ServerPlayConnectionEvents.DISCONNECT.register((связь, сервер) -> ЗАГРУЖЕНЫ.remove(связь.getPlayer().getUuid()));
+        ServerPlayConnectionEvents.JOIN.register((связь, отправитель, сервер) -> {
+            boolean былАнглийский = Язык.английский();
+            Язык.установить(связь.getPlayer().getClientOptions().language());
+            if (былАнглийский != Язык.английский()) {
+                Lines.load();
+            }
+            Появление.вошёл(связь.getPlayer(), сервер);
+            Появление.обновитьИмена(сервер);
+        });
+        ServerPlayConnectionEvents.DISCONNECT.register((связь, сервер) -> {
+            ЗАГРУЖЕНЫ.remove(связь.getPlayer().getUuid());
+            Появление.обновитьИмена(сервер);
+        });
         // Яйцо — обычный предмет и при смерти выпадает. Если игрок умер до
         // призыва Бори (особенно в лаве), он оставался без яйца до перезахода.
         // На респавне возвращаем яйцо, если Бори у игрока так и нет.
@@ -126,7 +138,7 @@ extends PersistentState {
         ItemStack яйцо = new ItemStack((ItemConvertible)net.donila.friend.item.ModItems.BORYA_EGG);
         if (!игрок.getInventory().contains(яйцо)) {
             игрок.getInventory().insertStack(яйцо);
-            игрок.sendMessage((net.minecraft.text.Text)net.minecraft.text.Text.literal("Боря: яйцо снова у тебя — можешь позвать меня."), false);
+            игрок.sendMessage((net.minecraft.text.Text)net.minecraft.text.Text.literal(net.donila.friend.talk.Язык.т("Боря: яйцо снова у тебя — можешь позвать меня.")), false);
             McFriend.LOGGER.info("Боря: яйцо возвращено после смерти игроку {}", игрок.getName().getString());
         }
     }
@@ -277,7 +289,7 @@ extends PersistentState {
         ItemStack яйцо = new ItemStack((ItemConvertible)net.donila.friend.item.ModItems.BORYA_EGG);
         if (!игрок.getInventory().contains(яйцо)) {
             игрок.getInventory().insertStack(яйцо);
-            игрок.sendMessage((net.minecraft.text.Text)net.minecraft.text.Text.literal("Боря: решишь позвать меня — используй яйцо Бори."), false);
+            игрок.sendMessage((net.minecraft.text.Text)net.minecraft.text.Text.literal(net.donila.friend.talk.Язык.т("Боря: решишь позвать меня — используй яйцо Бори.")), false);
             McFriend.LOGGER.info("Боря: выдано яйцо игроку {}", игрок.getName().getString());
         }
     }
@@ -309,6 +321,7 @@ extends PersistentState {
         if (изменено) {
             память.markDirty();
             McFriend.LOGGER.info("Боря: погиб по-настоящему, запись хозяина снята ({})", uuid);
+            Появление.обновитьИмена(сервер);
         }
     }
 
@@ -319,20 +332,60 @@ extends PersistentState {
         память.ждалБорю.remove(игрок.getUuid().toString());
         память.markDirty();
         Появление.назвать(боря, игрок);
+        // Появился ещё один Боря — у остальных тоже может включиться ник.
+        Появление.обновитьИмена(игрок.getServer());
     }
 
     static void назвать(BoryaEntity боря, ServerPlayerEntity игрок) {
+        // В одиночке и на сервере с одним Борей ник хозяина не нужен:
+        // надпись «Боря · ник» висит над котом без смысла (issue #7).
+        if (!Появление.показыватьХозяина(игрок.getServer())) {
+            боря.setCustomName(null);
+            боря.setCustomNameVisible(false);
+            return;
+        }
         net.minecraft.util.Formatting[] цвета = new net.minecraft.util.Formatting[]{
             net.minecraft.util.Formatting.GOLD, net.minecraft.util.Formatting.YELLOW,
             net.minecraft.util.Formatting.GREEN, net.minecraft.util.Formatting.AQUA,
             net.minecraft.util.Formatting.LIGHT_PURPLE, net.minecraft.util.Formatting.RED,
             net.minecraft.util.Formatting.BLUE, net.minecraft.util.Formatting.DARK_GREEN};
         net.minecraft.util.Formatting цвет = цвета[Math.abs(игрок.getUuid().hashCode()) % цвета.length];
-        net.minecraft.text.Text имя = net.minecraft.text.Text.literal("Боря · " + игрок.getName().getString())
+        net.minecraft.text.Text имя = net.minecraft.text.Text.literal(net.donila.friend.talk.Язык.т("Боря") + " · " + игрок.getName().getString())
             .copy().withColor(цвет.getColorValue().intValue());
         боря.setCustomName(имя);
         боря.setCustomNameVisible(true);
         McFriend.LOGGER.info("Боря: закреплён за {} ({})", игрок.getName().getString(), имя.getString());
+    }
+
+    private static boolean показыватьХозяина(MinecraftServer сервер) {
+        if (сервер == null) {
+            return false;
+        }
+        // На выделенном сервере Борь несколько и хозяин в надписи полезен.
+        if (сервер.isDedicated()) {
+            return true;
+        }
+        // В одиночке/на LAN — только если Боря не один.
+        return Появление.память(сервер).владельцы.size() > 1;
+    }
+
+    /** Пересчитать надписи, когда игрок зашёл/вышел или появился ещё один Боря. */
+    public static void обновитьИмена(MinecraftServer сервер) {
+        if (сервер == null) {
+            return;
+        }
+        for (ServerWorld мир : сервер.getWorlds()) {
+            for (BoryaEntity боря : мир.getEntitiesByType(ModEntities.BORYA, б -> б.isAlive())) {
+                UUID хозяин = боря.хозяин();
+                if (хозяин == null) {
+                    continue;
+                }
+                ServerPlayerEntity игрок = сервер.getPlayerManager().getPlayer(хозяин);
+                if (игрок != null) {
+                    Появление.назвать(боря, игрок);
+                }
+            }
+        }
     }
 
     public static BoryaEntity появиться(ServerPlayerEntity игрок) {

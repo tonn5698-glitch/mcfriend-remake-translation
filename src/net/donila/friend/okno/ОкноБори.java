@@ -5,8 +5,10 @@ package net.donila.friend.okno;
 
 import net.donila.friend.McFriend;
 import net.donila.friend.entity.BoryaEntity;
+import net.donila.friend.drop.Toss;
 import net.donila.friend.entity.МешокБори;
 import net.donila.friend.okno.МирВокругБори;
+import net.donila.friend.task.Снаряжение;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
@@ -113,14 +115,25 @@ extends ScreenHandler {
         public void setStack(int slot, ItemStack stack) {
             if (this.боря == null) {
                 this.у_клиента.set(slot, stack);
-            } else {
-                this.боря.equipStack(БРОНЯ[slot], stack);
+                return;
             }
+            // Раньше слоты брони в окне надевали что угодно: подарок
+            // проверял навык, а ручная вставка — нет. Не даём обойти
+            // дерево «Бой» через инвентарь.
+            if (!stack.isEmpty() && !Снаряжение.умеетБроню(stack)) {
+                Toss.подНоги((net.minecraft.entity.LivingEntity)this.боря, stack, this.боря.getPos());
+                return;
+            }
+            this.боря.equipStack(БРОНЯ[slot], stack);
         }
 
         public boolean isValid(int slot, ItemStack stack) {
             Equipment в = Equipment.fromStack((ItemStack)stack);
-            return в != null && в.getSlotType() == БРОНЯ[slot];
+            if (в == null || в.getSlotType() != БРОНЯ[slot]) {
+                return false;
+            }
+            // На клиенте навыки может ещё не синхронизировать — решает сервер.
+            return this.боря == null || Снаряжение.умеетБроню(stack);
         }
 
         public int getMaxCountPerStack() {

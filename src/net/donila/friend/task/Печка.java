@@ -67,6 +67,60 @@ public final class Печка {
         return be instanceof AbstractFurnaceBlockEntity ? (печь = (AbstractFurnaceBlockEntity)be) : null;
     }
 
+    /** Для еды годится и печка, и коптильня: в коптильне мясо жарится вдвое быстрее. */
+    static boolean дляЕды(BlockState s) {
+        return s.isOf(Blocks.FURNACE) || s.isOf(Blocks.SMOKER);
+    }
+
+    static AbstractFurnaceBlockEntity тутЕда(ServerWorld мир, BlockPos p) {
+        if (p == null || !Печка.дляЕды(мир.getBlockState(p))) {
+            return null;
+        }
+        BlockEntity be = мир.getBlockEntity(p);
+        return be instanceof AbstractFurnaceBlockEntity ? (AbstractFurnaceBlockEntity)be : null;
+    }
+
+    static boolean свободнаЕда(ServerWorld мир, BlockPos p) {
+        AbstractFurnaceBlockEntity печь = Печка.тутЕда(мир, p);
+        if (печь == null || !печь.getStack(0).isEmpty() || !печь.getStack(2).isEmpty()) {
+            return false;
+        }
+        for (Direction d : Direction.values()) {
+            if (!мир.getBlockState(p.offset(d)).isOf(Blocks.HOPPER)) continue;
+            return false;
+        }
+        return true;
+    }
+
+    static BlockPos свободнаяРядомЕда(ServerWorld мир, BlockPos где, BlockPos кроме) {
+        BlockPos лучшая = null;
+        double ближе = 1024.0;
+        for (int кx = ChunkSectionPos.getSectionCoord((int)(где.getX() - 32)); кx <= ChunkSectionPos.getSectionCoord((int)(где.getX() + 32)); ++кx) {
+            for (int кz = ChunkSectionPos.getSectionCoord((int)(где.getZ() - 32)); кz <= ChunkSectionPos.getSectionCoord((int)(где.getZ() + 32)); ++кz) {
+                WorldChunk кусок = мир.getChunkManager().getWorldChunk(кx, кz);
+                if (кусок == null) continue;
+                ChunkSection[] части = кусок.getSectionArray();
+                for (int ч = 0; ч < части.length; ++ч) {
+                    ChunkSection часть = части[ч];
+                    int низЧасти = ChunkSectionPos.getBlockCoord((int)(кусок.getBottomSectionCoord() + ч));
+                    if (часть == null || часть.isEmpty() || Math.abs(низЧасти + 8 - где.getY()) > 24 || !часть.hasAny(Печка::дляЕды)) continue;
+                    for (int x = 0; x < 16; ++x) {
+                        for (int y = 0; y < 16; ++y) {
+                            for (int z = 0; z < 16; ++z) {
+                                BlockPos p;
+                                double д;
+                                if (!Печка.дляЕды(часть.getBlockState(x, y, z)) || !((д = (p = new BlockPos(ChunkSectionPos.getBlockCoord((int)кx) + x, низЧасти + y, ChunkSectionPos.getBlockCoord((int)кz) + z)).getSquaredDistance((Vec3i)где)) <= ближе) || p.equals(кроме) || !Печка.свободнаЕда(мир, p)) continue;
+                                ближе = д;
+                                лучшая = p;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return лучшая;
+    }
+
     static int руды(AbstractFurnaceBlockEntity печь) {
         ItemStack s = печь.getStack(0);
         return ЖелезныеВещи.сырьё(s) ? s.getCount() : 0;
@@ -240,13 +294,22 @@ public final class Печка {
         if (надо <= 0) {
             return true;
         }
-        if (топка.isEmpty() || ДеревянныеВещи.доска(топка)) {
+        if (надо > 0 && (топка.isEmpty() || ДеревянныеВещи.доска(топка))) {
             Item доска;
             int досок = (надо + 300 - 1) / 300;
             ДеревянныеВещи.вДоски(who, мир, досок);
             Item item = доска = топка.isEmpty() ? Печка.чегоБольше(мешок, ДеревянныеВещи::доска) : топка.getItem();
             if (доска != null) {
                 надо -= Печка.доложить(who, мир, печь, доска, досок) * 300;
+            }
+        }
+        // Палки тоже горят (по 100 тиков): раньше без угля и досок Боря
+        // отказывался жарить мясо, хотя палок у него полный мешок.
+        if (надо > 0 && (топка.isEmpty() || топка.isOf(Items.STICK))) {
+            int палок = (надо + 100 - 1) / 100;
+            Item палка = топка.isEmpty() ? Печка.чегоБольше(мешок, s -> s.isOf(Items.STICK)) : топка.getItem();
+            if (палка != null) {
+                надо -= Печка.доложить(who, мир, печь, палка, палок) * 100;
             }
         }
         return надо <= 0;
@@ -274,7 +337,9 @@ public final class Печка {
     }
 
     static boolean естьЧемТопить(BoryaEntity who) {
-        return ЖелезныеВещи.угляУНего(who) > 0 || ДеревянныеВещи.вМешке(who).вДосках() > 0;
+        return ЖелезныеВещи.угляУНего(who) > 0
+            || ДеревянныеВещи.вМешке(who).вДосках() > 0
+            || net.donila.friend.box.Box.count(who.bag(), s -> s.isOf(Items.STICK)) > 0;
     }
 
     static int взятьСлитки(BoryaEntity who, AbstractFurnaceBlockEntity печь, int сколько) {

@@ -17,13 +17,8 @@ import net.minecraft.util.Identifier;
 public final class BoryaBagScreen
 extends HandledScreen<BoryaBag> {
     private static final Identifier СУНДУК = Identifier.ofVanilla((String)"textures/gui/container/generic_54.png");
-    private static String подпись() {
-        return net.donila.friend.client.GuiLanguage.inHand();
-    }
-
-    private static String броня() {
-        return net.donila.friend.client.GuiLanguage.armorLabel();
-    }
+    private static final String ПОДПИСЬ = "в руке";
+    private static final String БРОНЯ = "броня";
     private static final int ВЛЕВО = 12;
     private static final int ВВЕРХ = 18;
     private static final int ВПРАВО = 28;
@@ -67,10 +62,10 @@ extends HandledScreen<BoryaBag> {
 
     protected void drawForeground(DrawContext context, int mouseX, int mouseY) {
         super.drawForeground(context, mouseX, mouseY);
-        int ширина = this.textRenderer.getWidth(подпись());
-        context.drawText(this.textRenderer, подпись(), -22 - ширина / 2, 7, -12566464, false);
-        ширина = this.textRenderer.getWidth(броня());
-        context.drawText(this.textRenderer, броня(), -22 - ширина / 2, 38, -12566464, false);
+        int ширина = this.textRenderer.getWidth(net.donila.friend.talk.Язык.т(ПОДПИСЬ));
+        context.drawText(this.textRenderer, net.donila.friend.talk.Язык.т(ПОДПИСЬ), -22 - ширина / 2, 7, -12566464, false);
+        ширина = this.textRenderer.getWidth(net.donila.friend.talk.Язык.т(БРОНЯ));
+        context.drawText(this.textRenderer, net.donila.friend.talk.Язык.т(БРОНЯ), -22 - ширина / 2, 38, -12566464, false);
     }
 
     protected boolean isClickOutsideBounds(double mouseX, double mouseY, int left, int top, int button) {

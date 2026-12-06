@@ -952,8 +952,11 @@ implements Task {
                 this.player = null;
             }
         }
-        if (this.player == null && !who.былРядом()) {
-            this.player = who.getWorld().getClosestPlayer(who.getX(), who.getY(), who.getZ(), -1.0, entity -> EntityPredicates.EXCEPT_SPECTATOR.test(entity) && entity.isAlive());
+        // Если хозяин есть, но далеко, идти за чужим игроком нельзя: раньше
+        // Боря цеплялся за первого, кто окажется рядом, и «строил маршрут»
+        // к нему вместо хозяина (issue #10).
+        if (this.player == null && who.хозяин() == null && !who.былРядом()) {
+            this.player = who.свойРядом(-1.0);
         }
         this.тыНаВоде = this.player != null && this.водаНадТобой(who) != null;
         boolean bl = this.подЗемлёй = this.player != null && Теснота.подЗемлёй(who.getWorld(), this.player.getBlockPos());

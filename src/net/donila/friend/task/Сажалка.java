@@ -23,6 +23,7 @@ final class Сажалка {
     private int пауза;
     private int начал;
     private int посадил;
+    private int запланировано;
     private final Посылка посылка = new Посылка();
 
     Сажалка() {
@@ -31,7 +32,13 @@ final class Сажалка {
     void начать(ServerWorld мир, BoryaEntity who, Роща роща) {
         this.сброс();
         this.план.addAll(роща.план(мир, who, who.getRandom()));
+        this.запланировано = this.план.size();
         McFriend.LOGGER.info("Боря: роща — сажать {} лунок, саженцев с собой {}", this.план.size(), Роща.вМешке(who));
+    }
+
+    /** Сколько лунок было в плане — чтобы отличить «нечего сажать» от «не дошёл». */
+    int запланировано() {
+        return this.запланировано;
     }
 
     boolean пусто() {
@@ -47,6 +54,7 @@ final class Сажалка {
         this.сейчас = null;
         this.пауза = 0;
         this.посадил = 0;
+        this.запланировано = 0;
         this.посылка.сброс();
     }
 

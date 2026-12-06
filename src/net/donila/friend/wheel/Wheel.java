@@ -498,7 +498,7 @@ public final class Wheel {
     public static void открыть(ServerPlayerEntity игрок, WheelAsk просьба) {
         BoryaEntity боря = Wheel.ближний(игрок);
         if (боря == null) {
-            игрок.sendMessage((Text)Text.literal((String)"Бори рядом нет"), true);
+            игрок.sendMessage((Text)Text.literal((String)net.donila.friend.talk.Язык.т("Бори рядом нет")), true);
             return;
         }
         BlockPos кровать = Wheel.кровать(игрок, просьба.смотрю());

@@ -21,8 +21,8 @@ public final class ServerPlayNetworking {
         public IPayloadContext delegate() { return delegate; }
     }
 
-    public static <T extends CustomPacketPayload> void registerGlobalReceiver(CustomPacketPayload.Type<T> type, PlayPayloadHandler<T> handler) {
-        Bridge.registerHandler(type, h -> handler.receive(h.payload, new Context(h.context)), false);
+    public static <T extends CustomPacketPayload> boolean registerGlobalReceiver(CustomPacketPayload.Type<T> type, PlayPayloadHandler<T> handler) {
+        return Bridge.registerHandler(type, h -> handler.receive(h.payload, new Context(h.context)), false);
     }
 
     public static void send(ServerPlayer player, CustomPacketPayload payload) {

@@ -3,9 +3,6 @@
  */
 package net.donila.friend.client.skills;
 
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.donila.friend.talk.LangPick;
-import net.donila.friend.client.GuiLanguage;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.systems.VertexSorter;
@@ -65,7 +62,6 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
-import net.minecraft.network.packet.CustomPayload;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.screen.ScreenTexts;
 import net.minecraft.sound.SoundEvents;
@@ -100,11 +96,6 @@ extends Screen {
     public static KeyBinding клавиша;
     private static boolean ждётОтпускания;
     private boolean клавишаОтпущена;
-    private boolean langOpen;
-    private long langOpenedAt = -1L;
-    private static final String[][] ЯЗЫКИ = new String[][]{{"vi", "Tiếng Việt"}, {"ru", "Русский"}};
-    private static final int ЯЗЫК_ФЕЙД = 220;
-    private static final int ЯЗЫК_ШАГ = 60;
     public static volatile boolean шахтуСразу;
     private SkillArt арт;
     private SkillClip клип;
@@ -150,7 +141,7 @@ extends Screen {
     private boolean позади;
 
     public SkillsScreen() {
-        super((Text)Text.literal(GuiLanguage.skillsTitle()));
+        super((Text)Text.translatable((String)"screen.mcfriend.skills"));
         this.клавишаОтпущена = клавиша == null || !клавиша.isPressed();
     }
 
@@ -179,10 +170,6 @@ extends Screen {
     }
 
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (this.langOpen && keyCode == 256) {
-            this.langOpen = false;
-            return true;
-        }
         if (клавиша != null && клавиша.matchesKey(keyCode, scanCode)) {
             if (this.клавишаОтпущена && !this.заперто()) {
                 ждётОтпускания = true;
@@ -309,68 +296,6 @@ extends Screen {
         this.f = (double)s / окно.getScaleFactor();
     }
 
-    private boolean нажатьЯзык() {
-        this.масштаб();
-        double[] м = this.мышь();
-        int bx = (this.W - 200) / 2;
-        int by = this.H - 51;
-        if (м[0] >= (double)bx && м[0] < (double)(bx + 200) && м[1] >= (double)by && м[1] < (double)(by + 20)) {
-            this.client.getSoundManager().play((SoundInstance)PositionedSoundInstance.master((RegistryEntry)SoundEvents.UI_BUTTON_CLICK, (float)1.0f));
-            this.langOpen = true;
-            this.langOpenedAt = Util.getMeasuringTimeMs();
-            return true;
-        }
-        return false;
-    }
-
-    private boolean щелчокЯзыка(double mouseX, double mouseY, int button) {
-        if (button != 0) {
-            return true;
-        }
-        for (int i = 0; i < ЯЗЫКИ.length; ++i) {
-            int x = this.width / 2 - 100;
-            int y = this.height / 2 - 30 + i * 28;
-            if (mouseX >= (double)x && mouseX < (double)(x + 200) && mouseY >= (double)y && mouseY < (double)(y + 20)) {
-                this.client.getSoundManager().play((SoundInstance)PositionedSoundInstance.master((RegistryEntry)SoundEvents.UI_BUTTON_CLICK, (float)1.0f));
-                GuiLanguage.set(ЯЗЫКИ[i][0]);
-                ClientPlayNetworking.send((CustomPayload)new LangPick(ЯЗЫКИ[i][0]));
-                this.langOpen = false;
-                this.close();
-                return true;
-            }
-        }
-        this.langOpen = false;
-        return true;
-    }
-
-    private void рисоватьЯзык(DrawContext g, int mouseX, int mouseY, long now) {
-        if (!this.langOpen) {
-            return;
-        }
-        // The 3D character render can leave depth testing enabled. The language
-        // dialog is a 2D overlay and must always render above the character.
-        RenderSystem.disableDepthTest();
-        float p = Math.min(1.0f, Math.max(0.0f, (float)(now - this.langOpenedAt) / (float)ЯЗЫК_ФЕЙД));
-        int фон = (int)(160.0f * p) << 24;
-        g.fill(0, 0, this.width, this.height, фон);
-        int startY2 = this.height - 60;
-        for (int i = 0; i < ЯЗЫКИ.length; ++i) {
-            float q = Math.min(1.0f, Math.max(0.0f, (float)(now - this.langOpenedAt - (long)(i * ЯЗЫК_ШАГ)) / (float)ЯЗЫК_ФЕЙД));
-            float r = 1.0f - q;
-            float e = 1.0f - r * r * r;
-            int x = this.width / 2 - 100;
-            int targetY = this.height / 2 - 30 + i * 28;
-            int y = (int)Math.round((double)startY2 + (double)(targetY - startY2) * (double)e);
-            boolean над = (double)mouseX >= (double)x && (double)mouseX < (double)(x + 200) && (double)mouseY >= (double)y && (double)mouseY < (double)(y + 20);
-            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, e);
-            g.drawGuiTexture(над ? КНОПКА_НАД : КНОПКА, x, y, 200, 20);
-            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
-            int альфа = (int)(255.0f * e);
-            g.drawCenteredTextWithShadow(this.textRenderer, ЯЗЫКИ[i][1], this.width / 2, y + 6, (альфа << 24) | 0xFFFFFF);
-        }
-        RenderSystem.enableDepthTest();
-    }
-
     private double[] мышь() {
         if (this.позади) {
             return new double[]{-10000.0, -10000.0};
@@ -406,7 +331,7 @@ extends Screen {
 
     private boolean надВеткой(Место м, SkillHover h, double мx, double мy) {
         int з = h.былНад ? 3 : 0;
-        double пол = Math.max((double)this.textRenderer.getWidth(GuiLanguage.branchName(м.ветка().id())) / 2.0 + 2.0, 10.5) + (double)з;
+        double пол = Math.max((double)this.textRenderer.getWidth(м.ветка().название()) / 2.0 + 2.0, 10.5) + (double)з;
         return Math.hypot(мx - (double)м.x(), мy - (double)м.y()) <= (double)(19 + з) || Math.abs(мx - (double)м.x()) <= пол && мy >= (double)м.y() && мy <= (double)(м.y() + 15 + 16 + з);
     }
 
@@ -547,32 +472,21 @@ extends Screen {
         for (Место м : L.места()) {
             this.надписи(context, м, now);
         }
-        context.drawCenteredTextWithShadow(this.textRenderer, GuiLanguage.skillsTitle(), this.W / 2, 6, 0xFFFFFF);
+        context.drawCenteredTextWithShadow(this.textRenderer, this.title, this.W / 2, 6, 0xFFFFFF);
         int bx = (this.W - 200) / 2;
         int by = this.H - 27;
         boolean наКнопке = мышь[0] >= (double)bx && мышь[0] < (double)(bx + 200) && мышь[1] >= (double)by && мышь[1] < (double)(by + 20);
         boolean заперто = this.заперто();
         context.drawGuiTexture(заперто ? КНОПКА_НЕЛЬЗЯ : (наКнопке ? КНОПКА_НАД : КНОПКА), bx, by, 200, 20);
-        context.drawCenteredTextWithShadow(this.textRenderer, GuiLanguage.done(), bx + 100, by + 6, заперто ? 0xA0A0A0 : 0xFFFFFF);
-        int lby = this.H - 51;
-        boolean наЯзыке = мышь[0] >= (double)bx && мышь[0] < (double)(bx + 200) && мышь[1] >= (double)lby && мышь[1] < (double)(lby + 20);
-        context.drawGuiTexture(наЯзыке ? КНОПКА_НАД : КНОПКА, bx, lby, 200, 20);
-        context.drawCenteredTextWithShadow(this.textRenderer, GuiLanguage.languageButton(), bx + 100, lby + 6, 0xFFFFFF);
+        context.drawCenteredTextWithShadow(this.textRenderer, ScreenTexts.DONE, bx + 100, by + 6, заперто ? 0xA0A0A0 : 0xFFFFFF);
         pose.pop();
         pose.pop();
         this.боря(context, L, ростБори);
-        this.рисоватьЯзык(context, mouseX, mouseY, now);
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableBlend();
     }
 
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (this.langOpen) {
-            return this.щелчокЯзыка(mouseX, mouseY, button);
-        }
-        if (button == 0 && this.нажатьЯзык()) {
-            return true;
-        }
         if (button == 0) {
             this.масштаб();
             double[] мышь = this.мышь();
@@ -668,9 +582,9 @@ extends Screen {
         if (h.пов != null && !h.пов.разбит && now - h.пов.t0 < 690L && (тр = this.трещиныКруга(в.id(), h.пов.старая, рост, SkillsScreen.стадияТрещин(now - h.пов.t0))) != null) {
             SkillArt.квадУмножить(g.getMatrices().peek().getPositionMatrix(), тр, x0, y0, x0 + 48, y0 + 48);
         }
-        g.drawCenteredTextWithShadow(this.textRenderer, GuiLanguage.branchName(в.id()), м.x(), м.y() + 15 + 7, над ? 0xFFFF55 : (тёмный ? 0x8A8A8A : 0xFFFFFF));
+        g.drawCenteredTextWithShadow(this.textRenderer, в.название(), м.x(), м.y() + 15 + 7, над ? 0xFFFF55 : (тёмный ? 0x8A8A8A : 0xFFFFFF));
         if (SkillsScreen.заперта(в.id()) && Boolean.TRUE.equals(this.надЗапертой.get(в.id()))) {
-            g.drawCenteredTextWithShadow(this.textRenderer, "Sẽ mở sau", м.x(), м.y() + 15 + 18, 0xAAAAAA);
+            g.drawCenteredTextWithShadow(this.textRenderer, net.donila.friend.talk.Язык.т("Откроется позже"), м.x(), м.y() + 15 + 18, 0xAAAAAA);
         }
     }
 
@@ -706,7 +620,10 @@ extends Screen {
 
     static boolean заперта(String id) {
         return switch (id) {
-            case "mine" -> !OpenSkills.шахта();
+            // Шахта, как и бой, открывается всегда: раньше на вкладке висел
+            // замок, клик по нему ничего не делал, и игроки решали, что шахта
+            // сломана. Внутри всё равно видно, что куплено, а что нет.
+            case "mine" -> false;
             // Бой открывается только после покупки навыка «Бой». Раньше клик
             // по запертой вкладке проваливался в общий BranchScreen и показывал
             // пять ступеней с пустым незеритовым мечом.
@@ -742,36 +659,36 @@ extends Screen {
             String что = "build".equals(в.id()) ? SkillsScreen.описСтройки(ст) : SkillsScreen.описШага(в.id(), ид, ст, с);
             узлы.add(new Branches.Узел(ид, 0, ст, Branches.Вид.МОЖНО, значок, 0.0f, 0.0f, -11.0f, 13.0f, List.of(), true, Branches.Знак.НИЧЕГО, имя, что, иконка));
         }
-        return new Branches.Ветка(в.id(), в.название(), McFriend.id("textures/gui/skills/branch_borya.png"), List.copyOf(узлы), List.of(в.название(), "Cấp 1", "Cấp 2", "Cấp 3"), Set.of());
+        return new Branches.Ветка(в.id(), в.название(), McFriend.id("textures/gui/skills/branch_borya.png"), List.copyOf(узлы), List.of(в.название(), net.donila.friend.talk.Язык.т("Ступень 1"), net.donila.friend.talk.Язык.т("Ступень 2"), net.donila.friend.talk.Язык.т("Ступень 3")), Set.of());
     }
 
     private static String имяСтройки(int ст) {
-        return switch (ст) {
-            case 1 -> "Thợ xây";
-            case 2 -> "Tốc độ";
-            case 3 -> "Tự khai thác";
-            case 4 -> "Kho chứa";
-            default -> "Thương nhân";
-        };
+        return net.donila.friend.talk.Язык.т(switch (ст) {
+            case 1 -> "Строитель";
+            case 2 -> "Скорость";
+            case 3 -> "Сам добывает";
+            case 4 -> "Склад";
+            default -> "Торговец";
+        });
     }
 
     private static String описСтройки(int ст) {
-        return switch (ст) {
-            case 1 -> "Borya bắt đầu xây trang trại, nhà cửa và khu buôn bán. Nhận một điểm cho mỗi công trình hoàn thành.";
-            case 2 -> "Borya đặt khối nhanh gấp đôi.";
-            case 3 -> "Khi thiếu vật liệu, Borya tự khai thác khối và tìm chúng trong các rương gần đó.";
-            case 4 -> "Borya tìm vật liệu trong những chiếc rương xa công trường hơn.";
-            default -> "Khu buôn bán hoàn thành sẽ có một dân làng.";
-        };
+        return net.donila.friend.talk.Язык.т(switch (ст) {
+            case 1 -> "Боря берётся строить фармы, дома и торговые зоны. Очко даётся за каждую готовую постройку.";
+            case 2 -> "Боря ставит блоки вдвое быстрее.";
+            case 3 -> "Не хватает материалов — Боря добывает блоки и ищет их в ближних сундуках сам.";
+            case 4 -> "Боря ищет материалы в сундуках подальше от стройки.";
+            default -> "Готовая торговая зона обзаводится жителем.";
+        });
     }
 
     private static String имяШага(String ид, int ст) {
         if (ид.startsWith("heart")) {
             String[] рим = new String[]{"I", "II", "III", "IV", "V"};
-            return "Trái tim " + рим[Math.min(ст - 1, 4)];
+            return net.donila.friend.talk.Язык.т("Сердце ") + рим[Math.min(ст - 1, 4)];
         }
         if (ид.startsWith("face")) {
-            return "Khuôn mặt Borya " + ст;
+            return net.donila.friend.talk.Язык.т("Лицо Бори ") + ст;
         }
         Identifier вещь = Identifier.tryParse(ид);
         return вещь == null ? ид : new ItemStack((net.minecraft.item.ItemConvertible)Registries.ITEM.get(вещь)).getName().getString();
@@ -780,11 +697,11 @@ extends Screen {
     private static String описШага(String ветка, String ид, int ст, SkillBranches.Ступень с) {
         if (с.лут().isEmpty()) {
             if ("friend".equals(ветка)) {
-                return "Borya ngày càng gắn bó với bạn: hãy tặng hoa để tình bạn phát triển. Cấp " + ст + ".";
+                return net.donila.friend.talk.Язык.т("Боря всё сильнее привязывается к тебе: дари ему цветы, и дружба растёт. Уровень ") + ст + ".";
             }
-            return "Nâng cấp Borya. Cấp " + ст + ".";
+            return net.donila.friend.talk.Язык.т("Прокачка Бори. Уровень ") + ст + ".";
         }
-        StringBuilder б = new StringBuilder("Borya mang về: ");
+        StringBuilder б = new StringBuilder(net.donila.friend.talk.Язык.т("Боря приносит: "));
         int n = Math.min(4, с.лут().size());
         for (int i = 0; i < n; ++i) {
             if (i > 0) {
@@ -795,7 +712,7 @@ extends Screen {
             б.append(вещь == null ? что : new ItemStack((net.minecraft.item.ItemConvertible)Registries.ITEM.get(вещь)).getName().getString());
         }
         if (с.лут().size() > n) {
-            б.append(" và các thứ khác");
+            б.append(net.donila.friend.talk.Язык.т(" и др."));
         }
         return б.toString();
     }
@@ -1403,15 +1320,6 @@ extends Screen {
     /*
      * WARNING - Removed try catching itself - possible behaviour change.
      */
-    /** Сдвиг Бори вниз (в логических px), пока открыто меню языка. Плавно за ЯЗЫК_ФЕЙД мс. */
-    private double боряСдвиг() {
-        if (!this.langOpen) {
-            return 0.0;
-        }
-        float p = Math.min(1.0f, Math.max(0.0f, (float)(Util.getMeasuringTimeMs() - this.langOpenedAt) / (float)ЯЗЫК_ФЕЙД));
-        return 34.0 * (double)p;
-    }
-
     private void боря(DrawContext g, Раскладка L, double рост) {
         BoryaEntity боря = this.свойБоря();
         if (боря == null || L.K() * рост * (double)this.s < 0.05) {
@@ -1420,9 +1328,8 @@ extends Screen {
         float K = (float)L.K();
         float x0 = (float)((double)((float)L.cx() - 13.0f * K) * this.f);
         float x1 = (float)((double)((float)L.cx() + 13.0f * K) * this.f);
-        double сдвиг = this.боряСдвиг();
-        float y0 = (float)((double)((float)L.footY() + сдвиг - 37.0f * K) * this.f);
-        float y1 = (float)((double)((float)L.footY() + сдвиг + 3.0f * K) * this.f);
+        float y0 = (float)((double)((float)L.footY() - 37.0f * K) * this.f);
+        float y1 = (float)((double)((float)L.footY() + 3.0f * K) * this.f);
         double масштабИгры = this.client.getWindow().getScaleFactor();
         int tw = Math.max(1, (int)Math.ceil((double)(x1 - x0) * масштабИгры * 3.0));
         int th = Math.max(1, (int)Math.ceil((double)(y1 - y0) * масштабИгры * 3.0));
@@ -1443,7 +1350,7 @@ extends Screen {
         try {
             g.getMatrices().push();
             g.getMatrices().scale((float)this.f, (float)this.f, 1.0f);
-            InventoryScreen.drawEntity((DrawContext)g, (float)L.cx(), (float)((double)L.footY() + сдвиг), (float)((float)((double)(16.0f * K) * рост)), (Vector3f)new Vector3f(), (Quaternionf)new Quaternionf().rotateZ((float)Math.PI), (Quaternionf)new Quaternionf(), (LivingEntity)боря);
+            InventoryScreen.drawEntity((DrawContext)g, (float)L.cx(), (float)L.footY(), (float)((float)((double)(16.0f * K) * рост)), (Vector3f)new Vector3f(), (Quaternionf)new Quaternionf().rotateZ((float)Math.PI), (Quaternionf)new Quaternionf(), (LivingEntity)боря);
             g.getMatrices().pop();
         }
         finally {

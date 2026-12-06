@@ -26,10 +26,11 @@ import java.util.function.Consumer;
 public final class ClientBridge {
     private ClientBridge() {}
 
-    public static final List<Consumer<Minecraft>> CLIENT_TICK_POST = new ArrayList<>();
-    public static final List<BiConsumer<GuiGraphics, DeltaTracker>> HUD_RENDER = new ArrayList<>();
-    public static final List<Consumer<net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext>> WORLD_RENDER = new ArrayList<>();
-    public static final List<BiConsumer<ClientPacketListener, Minecraft>> CLIENT_DISCONNECT = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.StartTick> CLIENT_TICK_PRE = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.EndTick> CLIENT_TICK_POST = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback> HUD_RENDER = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.AfterEntities> WORLD_RENDER = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.Disconnect> CLIENT_DISCONNECT = new ArrayList<>();
     public static final List<KeyMapping> KEY_MAPPINGS = new ArrayList<>();
     public static final List<RendererRegistration> RENDERERS = new ArrayList<>();
 
@@ -39,15 +40,21 @@ public final class ClientBridge {
 
     public static void init() {
         var bus = NeoForge.EVENT_BUS;
+        bus.addListener(ClientTickEvent.Pre.class, e -> {
+            for (var c : CLIENT_TICK_PRE) {
+                try { c.onStartTick(Minecraft.getInstance()); }
+                catch (Throwable t) { McFriendNeoForge.LOGGER.error("mcfriend client tick failed", t); }
+            }
+        });
         bus.addListener(ClientTickEvent.Post.class, e -> {
             for (var c : CLIENT_TICK_POST) {
-                try { c.accept(Minecraft.getInstance()); }
+                try { c.onEndTick(Minecraft.getInstance()); }
                 catch (Throwable t) { McFriendNeoForge.LOGGER.error("mcfriend client tick failed", t); }
             }
         });
         bus.addListener(RenderGuiEvent.Post.class, e -> {
             for (var c : HUD_RENDER) {
-                try { c.accept(e.getGuiGraphics(), e.getPartialTick()); }
+                try { c.onHudRender(e.getGuiGraphics(), e.getPartialTick()); }
                 catch (Throwable t) { McFriendNeoForge.LOGGER.error("mcfriend hud render failed", t); }
             }
         });
@@ -57,14 +64,14 @@ public final class ClientBridge {
                     e.getPoseStack(), e.getCamera(), Minecraft.getInstance().level,
                     Minecraft.getInstance().renderBuffers().bufferSource(), 0.0f);
             for (var c : WORLD_RENDER) {
-                try { c.accept(ctx); }
+                try { c.afterEntities(ctx); }
                 catch (Throwable t) { McFriendNeoForge.LOGGER.error("mcfriend world render failed", t); }
             }
         });
         bus.addListener(ClientPlayerNetworkEvent.LoggingOut.class, e -> {
             ClientPacketListener connection = Minecraft.getInstance().getConnection();
             for (var c : CLIENT_DISCONNECT) {
-                try { c.accept(connection, Minecraft.getInstance()); }
+                try { c.onPlayDisconnect(connection, Minecraft.getInstance()); }
                 catch (Throwable t) { McFriendNeoForge.LOGGER.error("mcfriend client disconnect failed", t); }
             }
         });

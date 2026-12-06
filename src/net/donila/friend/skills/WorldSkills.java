@@ -3,8 +3,12 @@
  */
 package net.donila.friend.skills;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import net.donila.friend.skills.BoryaProgress;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -19,13 +23,33 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.PersistentState;
 import net.minecraft.world.World;
 
+/**
+ * Прогресс навыков Бори.
+ *
+ * <p>Раньше на весь мир был один набор очков: прокачал дружбу — её
+ * получили все Бори на сервере. Теперь у каждого хозяина свой профиль
+ * (issue #11): очки дружбы, боя, шахты, сада, стада и строительства, а
+ * также купленные узлы лежат отдельно. Профили хранятся в одном
+ * сохранении мира, но читаются и пишутся только для выбранного хозяина.
+ *
+ * <p>Выбор профиля — {@link #под(UUID)} / {@link #назад()}. Он нужен там,
+ * где код работает с конкретной Борей: тик сущности, команды, экраны
+ * навыков. Вне выбора {@link #get()} отдаёт общий профиль (дикая Боря,
+ * консоль, старые миры).
+ */
 public final class WorldSkills
 extends PersistentState {
     private static final String ИМЯ = "mcfriend_skills";
     private static final boolean СТЕНД = System.getProperty("fabric-api.gametest") != null;
     private static final List<String> ИНСТРУМЕНТЫ_НА_СТЕНДЕ = List.of("borya.и1", "borya.и2", "borya.и3", "borya.и4", "borya.и5");
     private static final PersistentState.Type<WorldSkills> FACTORY = new PersistentState.Type<>(WorldSkills::новая, WorldSkills::load, null);
-    private static volatile WorldSkills сейчас = new WorldSkills();
+    /** Загруженное сохранение мира. У профилей это поле null. */
+    private static volatile WorldSkills КОРЕНЬ = new WorldSkills();
+    private static volatile WorldSkills сейчас = КОРЕНЬ;
+    /** Выбранный на этом потоке профиль: сервер и клиент друг другу не мешают. */
+    private static final ThreadLocal<WorldSkills> ВЫБРАН = new ThreadLocal<WorldSkills>();
+    private static final ThreadLocal<ArrayDeque<WorldSkills>> СТЕК = ThreadLocal.withInitial(ArrayDeque::new);
+
     volatile List<String> открытые = List.of();
     volatile int очкиБоя;
     volatile int уровеньБоя;
@@ -70,6 +94,15 @@ extends PersistentState {
     volatile int очкиСтада;
     volatile int очкиДружбы;
 
+    /** Профили по хозяину. Заполнено только у корня. */
+    private final Map<UUID, WorldSkills> профили = new LinkedHashMap<UUID, WorldSkills>();
+    /** У профиля — корень, у корня — null. */
+    private WorldSkills мойКорень;
+    /** Хозяин профиля; у общего профиля null. */
+    private UUID чей;
+    /** Старый мир: данные лежат в корне и ещё не отданы первому хозяину. */
+    private boolean наследие;
+
     private WorldSkills() {
     }
 
@@ -98,7 +131,121 @@ extends PersistentState {
     }
 
     public static WorldSkills get() {
-        return сейчас;
+        WorldSkills выбран = ВЫБРАН.get();
+        return выбран != null ? выбран : сейчас;
+    }
+
+    /**
+     * Дальше работать с профилем хозяина {@code чей}. Парная к {@link #назад()}.
+     * null — общий профиль (дикая Боря, консоль).
+     */
+    public static void под(UUID чей) {
+        СТЕК.get().push(WorldSkills.get());
+        ВЫБРАН.set(КОРЕНЬ.профиль(чей));
+    }
+
+    /** Вернуться к профилю, который был до последнего {@link #под(UUID)}. */
+    public static void назад() {
+        ArrayDeque<WorldSkills> стек = СТЕК.get();
+        WorldSkills прежний = стек.isEmpty() ? сейчас : стек.pop();
+        if (прежний == сейчас) {
+            ВЫБРАН.remove();
+        } else {
+            ВЫБРАН.set(прежний);
+        }
+    }
+
+    /** Держать профиль хозяина на этом потоке, не трогая стек (клиентские экраны). */
+    public static void держать(UUID чей) {
+        ВЫБРАН.set(КОРЕНЬ.профиль(чей));
+    }
+
+    /** Хозяин выбранного профиля; null — общий. */
+    public static UUID чей() {
+        return WorldSkills.get().чей;
+    }
+
+    /** Все профили (включая общий) — для начисления прожитого времени. */
+    public static List<WorldSkills> все() {
+        WorldSkills к = КОРЕНЬ;
+        ArrayList<WorldSkills> с = new ArrayList<WorldSkills>();
+        с.add(к);
+        synchronized (к) {
+            с.addAll(к.профили.values());
+        }
+        return с;
+    }
+
+    private synchronized WorldSkills профиль(UUID чей) {
+        if (чей == null) {
+            return this;
+        }
+        WorldSkills п = this.профили.get(чей);
+        if (п != null) {
+            return п;
+        }
+        п = new WorldSkills();
+        п.мойКорень = this;
+        п.чей = чей;
+        if (this.наследие) {
+            // Старый мир хранил один общий прогресс: отдаём его первому,
+            // кто зашёл, и дальше у всех свои очки.
+            this.скопироватьВ(п);
+            this.наследие = false;
+            this.статьПустым();
+        }
+        this.профили.put(чей, п);
+        п.стартовые();
+        this.markDirty();
+        return п;
+    }
+
+    private void статьПустым() {
+        WorldSkills свежий = new WorldSkills();
+        свежий.стартовые();
+        свежий.скопироватьВ(this);
+        this.наследие = false;
+    }
+
+    private void скопироватьВ(WorldSkills к) {
+        к.открытые = this.открытые;
+        к.очкиБоя = this.очкиБоя;
+        к.уровеньБоя = this.уровеньБоя;
+        к.опытБоя = this.опытБоя;
+        к.стенкиПоказаны = this.стенкиПоказаны;
+        к.узлыПоказаны = this.узлыПоказаны;
+        к.ступеньБояПоказана = this.ступеньБояПоказана;
+        к.замокБояСломан = this.замокБояСломан;
+        к.прожито = this.прожито;
+        к.часыБыли = this.часыБыли;
+        к.очкиБориВзято = this.очкиБориВзято;
+        к.очкиБориПоказано = this.очкиБориПоказано;
+        к.ступеньБориПоказана = this.ступеньБориПоказана;
+        к.очкиШахты = this.очкиШахты;
+        к.уровеньШахты = this.уровеньШахты;
+        к.опытШахты = this.опытШахты;
+        к.стенкиШахтыПоказаны = this.стенкиШахтыПоказаны;
+        к.узлыШахтыПоказаны = this.узлыШахтыПоказаны;
+        к.ступеньШахтыПоказана = this.ступеньШахтыПоказана;
+        к.киркаШахтыПоказана = this.киркаШахтыПоказана;
+        к.вместеВШахте = this.вместеВШахте;
+        к.рудыУчёбы = this.рудыУчёбы;
+        к.первыйУголь = this.первыйУголь;
+        к.первоеЖелезо = this.первоеЖелезо;
+        к.первыйЛазурит = this.первыйЛазурит;
+        к.первыеРуды = this.первыеРуды;
+        к.первоеКопаниеЖдёт = this.первоеКопаниеЖдёт;
+        к.окноШахтыОткрылосьМс = this.окноШахтыОткрылосьМс;
+        к.вернулсяВИгру = this.вернулсяВИгру;
+        к.первоеКопаниеЖдётСМс = this.первоеКопаниеЖдётСМс;
+        к.ступеньСада = this.ступеньСада;
+        к.ступеньСтада = this.ступеньСтада;
+        к.ступеньСтройки = this.ступеньСтройки;
+        к.очкиСтройки = this.очкиСтройки;
+        к.ступеньДружбы = this.ступеньДружбы;
+        к.очкиСада = this.очкиСада;
+        к.очкиСтада = this.очкиСтада;
+        к.очкиДружбы = this.очкиДружбы;
     }
 
     public static void register() {
@@ -108,61 +255,111 @@ extends PersistentState {
             }
         });
         ServerLifecycleEvents.SERVER_STOPPED.register(сервер -> {
-            сейчас = new WorldSkills();
+            КОРЕНЬ = new WorldSkills();
+            сейчас = КОРЕНЬ;
+            ВЫБРАН.remove();
+            СТЕК.get().clear();
         });
         ServerTickEvents.END_SERVER_TICK.register(сервер -> BoryaProgress.тик(сервер.getOverworld()));
     }
 
     private static void открыт(ServerWorld мир) {
-        сейчас = (WorldSkills)мир.getPersistentStateManager().getOrCreate(FACTORY, ИМЯ);
-        сейчас.стартовые();
+        КОРЕНЬ = (WorldSkills)мир.getPersistentStateManager().getOrCreate(FACTORY, ИМЯ);
+        сейчас = КОРЕНЬ;
+        ВЫБРАН.remove();
+        СТЕК.get().clear();
+        КОРЕНЬ.стартовые();
     }
 
     void изменено() {
-        this.markDirty();
+        if (this.мойКорень != null) {
+            this.мойКорень.markDirty();
+        } else if (this == КОРЕНЬ) {
+            this.markDirty();
+        }
     }
 
     private static WorldSkills load(NbtCompound тег, RegistryWrapper.WrapperLookup реестры) {
         WorldSkills п = new WorldSkills();
-        п.открытые = WorldSkills.строки(тег, "открытые");
-        п.очкиБоя = тег.getInt("очкиБоя");
-        п.уровеньБоя = тег.getInt("уровеньБоя");
-        п.опытБоя = тег.getInt("опытБоя");
-        п.стенкиПоказаны = тег.contains("стенкиПоказаны") ? WorldSkills.числа(тег, "стенкиПоказаны") : null;
-        п.узлыПоказаны = тег.contains("узлыПоказаны") ? WorldSkills.строки(тег, "узлыПоказаны") : null;
-        п.ступеньБояПоказана = тег.contains("ступеньБояПоказана") ? Integer.valueOf(тег.getInt("ступеньБояПоказана")) : null;
-        п.замокБояСломан = тег.getBoolean("замокБояСломан");
-        п.прожито = тег.contains("прожито") ? тег.getLong("прожито") : -1L;
-        п.часыБыли = тег.contains("часыБыли") ? тег.getLong("часыБыли") : -1L;
-        п.очкиБориВзято = тег.getInt("очкиБориВзято");
-        п.очкиБориПоказано = тег.getInt("очкиБориПоказано");
-        п.ступеньБориПоказана = тег.contains("ступеньБориПоказана") ? Integer.valueOf(тег.getInt("ступеньБориПоказана")) : null;
-        п.очкиШахты = тег.getInt("очкиШахты");
-        п.уровеньШахты = тег.getInt("уровеньШахты");
-        п.опытШахты = тег.getInt("опытШахты");
-        п.стенкиШахтыПоказаны = тег.contains("стенкиШахтыПоказаны") ? WorldSkills.числа(тег, "стенкиШахтыПоказаны") : null;
-        п.узлыШахтыПоказаны = тег.contains("узлыШахтыПоказаны") ? WorldSkills.строки(тег, "узлыШахтыПоказаны") : null;
-        п.ступеньШахтыПоказана = тег.contains("ступеньШахтыПоказана") ? Integer.valueOf(тег.getInt("ступеньШахтыПоказана")) : null;
-        п.киркаШахтыПоказана = тег.getBoolean("киркаШахтыПоказана");
-        п.вместеВШахте = тег.getLong("вместеВШахте");
-        п.рудыУчёбы = тег.contains("рудыУчёбы") ? WorldSkills.строки(тег, "рудыУчёбы") : List.of();
-        п.первыйУголь = тег.getBoolean("первыйУголь");
-        п.первоеЖелезо = тег.getBoolean("первоеЖелезо");
-        п.первыйЛазурит = тег.getBoolean("первыйЛазурит");
-        п.первыеРуды = тег.contains("первыеРуды") ? WorldSkills.строки(тег, "первыеРуды") : List.of();
-        п.первоеКопаниеЖдёт = тег.getBoolean("первоеКопаниеЖдёт");
-        п.ступеньСада = Math.max(0, тег.getInt("ступеньСада"));
-        п.ступеньСтада = Math.max(0, тег.getInt("ступеньСтада"));
-        п.ступеньДружбы = Math.max(0, тег.getInt("ступеньДружбы"));
-        п.ступеньСтройки = Math.max(0, тег.getInt("ступеньСтройки"));
-        п.очкиСтройки = Math.max(0, тег.getInt("очкиСтройки"));
-        п.очкиСада = Math.max(0, тег.getInt("очкиСада"));
-        п.очкиСтада = Math.max(0, тег.getInt("очкиСтада"));
-        п.очкиДружбы = Math.max(0, тег.getInt("очкиДружбы"));
+        п.прочитать(тег);
+        if (тег.contains("профили")) {
+            NbtCompound все = тег.getCompound("профили");
+            for (String ключ : все.getKeys()) {
+                WorldSkills профиль;
+                try {
+                    UUID чей = UUID.fromString(ключ);
+                    профиль = new WorldSkills();
+                    профиль.прочитать(все.getCompound(ключ));
+                    профиль.мойКорень = п;
+                    профиль.чей = чей;
+                    п.профили.put(чей, профиль);
+                }
+                catch (IllegalArgumentException illegalArgumentException) {
+                    // мусорный ключ в сохранении — просто пропускаем
+                }
+            }
+        } else {
+            // Мир до разделения очков: прогресс один, отдадим первому хозяину.
+            п.наследие = true;
+        }
         return п;
     }
 
+    private void прочитать(NbtCompound тег) {
+        this.открытые = WorldSkills.строки(тег, "открытые");
+        this.очкиБоя = тег.getInt("очкиБоя");
+        this.уровеньБоя = тег.getInt("уровеньБоя");
+        this.опытБоя = тег.getInt("опытБоя");
+        this.стенкиПоказаны = тег.contains("стенкиПоказаны") ? WorldSkills.числа(тег, "стенкиПоказаны") : null;
+        this.узлыПоказаны = тег.contains("узлыПоказаны") ? WorldSkills.строки(тег, "узлыПоказаны") : null;
+        this.ступеньБояПоказана = тег.contains("ступеньБояПоказана") ? Integer.valueOf(тег.getInt("ступеньБояПоказана")) : null;
+        this.замокБояСломан = тег.getBoolean("замокБояСломан");
+        this.прожито = тег.contains("прожито") ? тег.getLong("прожито") : -1L;
+        this.часыБыли = тег.contains("часыБыли") ? тег.getLong("часыБыли") : -1L;
+        this.очкиБориВзято = тег.getInt("очкиБориВзято");
+        this.очкиБориПоказано = тег.getInt("очкиБориПоказано");
+        this.ступеньБориПоказана = тег.contains("ступеньБориПоказана") ? Integer.valueOf(тег.getInt("ступеньБориПоказана")) : null;
+        this.очкиШахты = тег.getInt("очкиШахты");
+        this.уровеньШахты = тег.getInt("уровеньШахты");
+        this.опытШахты = тег.getInt("опытШахты");
+        this.стенкиШахтыПоказаны = тег.contains("стенкиШахтыПоказаны") ? WorldSkills.числа(тег, "стенкиШахтыПоказаны") : null;
+        this.узлыШахтыПоказаны = тег.contains("узлыШахтыПоказаны") ? WorldSkills.строки(тег, "узлыШахтыПоказаны") : null;
+        this.ступеньШахтыПоказана = тег.contains("ступеньШахтыПоказана") ? Integer.valueOf(тег.getInt("ступеньШахтыПоказана")) : null;
+        this.киркаШахтыПоказана = тег.getBoolean("киркаШахтыПоказана");
+        this.вместеВШахте = тег.getLong("вместеВШахте");
+        this.рудыУчёбы = тег.contains("рудыУчёбы") ? WorldSkills.строки(тег, "рудыУчёбы") : List.of();
+        this.первыйУголь = тег.getBoolean("первыйУголь");
+        this.первоеЖелезо = тег.getBoolean("первоеЖелезо");
+        this.первыйЛазурит = тег.getBoolean("первыйЛазурит");
+        this.первыеРуды = тег.contains("первыеРуды") ? WorldSkills.строки(тег, "первыеРуды") : List.of();
+        this.первоеКопаниеЖдёт = тег.getBoolean("первоеКопаниеЖдёт");
+        this.ступеньСада = Math.max(0, тег.getInt("ступеньСада"));
+        this.ступеньСтада = Math.max(0, тег.getInt("ступеньСтада"));
+        this.ступеньДружбы = Math.max(0, тег.getInt("ступеньДружбы"));
+        this.ступеньСтройки = Math.max(0, тег.getInt("ступеньСтройки"));
+        this.очкиСтройки = Math.max(0, тег.getInt("очкиСтройки"));
+        this.очкиСада = Math.max(0, тег.getInt("очкиСада"));
+        this.очкиСтада = Math.max(0, тег.getInt("очкиСтада"));
+        this.очкиДружбы = Math.max(0, тег.getInt("очкиДружбы"));
+    }
+
     public NbtCompound writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registryLookup) {
+        this.тело(nbt);
+        if (!this.профили.isEmpty()) {
+            NbtCompound все = new NbtCompound();
+            synchronized (this) {
+                for (Map.Entry<UUID, WorldSkills> пара : this.профили.entrySet()) {
+                    NbtCompound под = new NbtCompound();
+                    пара.getValue().тело(под);
+                    все.put(пара.getKey().toString(), под);
+                }
+            }
+            nbt.put("профили", все);
+        }
+        return nbt;
+    }
+
+    private void тело(NbtCompound nbt) {
         NbtList открытые = new NbtList();
         this.открытые.forEach(s -> открытые.add(NbtString.of((String)s)));
         nbt.put("открытые", (NbtElement)открытые);
@@ -226,7 +423,6 @@ extends PersistentState {
         nbt.putInt("очкиСада", this.очкиСада);
         nbt.putInt("очкиСтада", this.очкиСтада);
         nbt.putInt("очкиДружбы", this.очкиДружбы);
-        return nbt;
     }
 
     private static List<String> строки(NbtCompound тег, String ключ) {
@@ -247,4 +443,3 @@ extends PersistentState {
         return List.copyOf(с);
     }
 }
-

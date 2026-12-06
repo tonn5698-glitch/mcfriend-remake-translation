@@ -16,7 +16,6 @@ import net.minecraft.inventory.Inventory;
 import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.predicate.entity.EntityPredicates;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
@@ -59,7 +58,8 @@ public final class Инвентарь {
     }
 
     public static PlayerEntity ты(BoryaEntity who) {
-        return who.getWorld().getClosestPlayer(who.getX(), who.getY(), who.getZ(), 10.0, кто -> EntityPredicates.EXCEPT_SPECTATOR.test(кто) && кто.isAlive());
+        // Только хозяин: чужой игрок рядом не должен разгружать Борю «себе».
+        return who.свойРядом(10.0);
     }
 
     public void подбор(BoryaEntity who, Box коробка, Predicate<ItemEntity> берёт) {

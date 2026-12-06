@@ -49,7 +49,7 @@ public final class СтройкаКоманда {
         ServerWorld мир = источник.getWorld();
         PlayerEntity игрок = источник.getPlayer();
         if (игрок == null) {
-            источник.sendMessage(Text.literal("Команду можно вызвать только в игре."));
+            источник.sendMessage(Text.literal(net.donila.friend.talk.Язык.т("Команду можно вызвать только в игре.")));
             return 0;
         }
         if ("стоп".equalsIgnoreCase(слово)) {
@@ -57,27 +57,27 @@ public final class СтройкаКоманда {
                 боря.стройки().clear();
                 боря.stop();
             }
-            источник.sendMessage(Text.literal("Боря больше не строит."));
+            источник.sendMessage(Text.literal(net.donila.friend.talk.Язык.т("Боря больше не строит.")));
             return 1;
         }
         Чертёж.Вид вид = Чертёж.Вид.из(слово);
         if (вид == null) {
-            источник.sendMessage(Text.literal("Такого чертежа нет: ферма (фарма), дом или торг."));
+            источник.sendMessage(Text.literal(net.donila.friend.talk.Язык.т("Такого чертежа нет: ферма (фарма), дом или торг.")));
             return 0;
         }
         BoryaEntity боря = СтройкаКоманда.свой(мир, игрок.getUuid());
         if (боря == null) {
-            источник.sendMessage(Text.literal("Рядом нет твоего Бори."));
+            источник.sendMessage(Text.literal(net.donila.friend.talk.Язык.т("Рядом нет твоего Бори.")));
             return 0;
         }
         if (боря.стройки().первый() != null) {
-            источник.sendMessage(Text.literal("Боря ещё достраивает прошлую постройку. '/строй стоп' — отменить."));
+            источник.sendMessage(Text.literal(net.donila.friend.talk.Язык.т("Боря ещё достраивает прошлую постройку. '/строй стоп' — отменить.")));
             return 0;
         }
         Чертёж чертёж = Чертёж.of(вид);
         BlockPos сундук = СтройкаКоманда.сундук(мир, игрок.getBlockPos(), чертёж);
         if (сундук == null) {
-            источник.sendMessage(Text.literal("Положи рядом сундук с материалами (в радиусе 10 блоков). Нужно для «" + вид.ключ + "»: " + СтройкаКоманда.материалы(чертёж)));
+            источник.sendMessage(Text.literal(net.donila.friend.talk.Язык.т("Положи рядом сундук с материалами (в радиусе 10 блоков). Нужно для «") + net.donila.friend.talk.Язык.т(вид.ключ) + net.donila.friend.talk.Язык.т("»: ") + СтройкаКоманда.материалы(чертёж)));
             return 0;
         }
         // Без .up(): чертёж начинается с уровня ног игрока. Раньше вся
@@ -87,14 +87,14 @@ public final class СтройкаКоманда {
         // занято» даже посреди чистого поля (issue #5).
         BlockPos место = СтройкаКоманда.площадка(мир, игрок, чертёж);
         if (место == null) {
-            источник.sendMessage(Text.literal("Место занято — выбери площадку почище."));
+            источник.sendMessage(Text.literal(net.donila.friend.talk.Язык.т("Место занято — выбери площадку почище.")));
             return 0;
         }
         // Снимаем прежний приказ «встань туда»: иначе Боря остаётся ordered
         // и вообще не берётся за задачи, пока приказ не закончится.
         боря.stop();
         боря.стройки().заказать(new Проект(вид, место, сундук, игрок.getUuid()));
-        источник.sendMessage(Text.literal("Боря начал строить: " + вид.ключ + ". Нужно: " + СтройкаКоманда.материалы(чертёж) + ". Материалы берёт из сундука."));
+        источник.sendMessage(Text.literal(net.donila.friend.talk.Язык.т("Боря начал строить: ") + net.donila.friend.talk.Язык.т(вид.ключ) + net.donila.friend.talk.Язык.т(". Нужно: ") + СтройкаКоманда.материалы(чертёж) + net.donila.friend.talk.Язык.т(". Материалы берёт из сундука.")));
         return 1;
     }
 
@@ -107,7 +107,7 @@ public final class СтройкаКоманда {
             }
             список.append(пара.getKey().getName().getString()).append(" ×").append(пара.getValue());
         }
-        return список.length() == 0 ? "ничего" : список.toString();
+        return список.length() == 0 ? net.donila.friend.talk.Язык.т("ничего") : список.toString();
     }
 
     /** Ищет рядом с игроком площадку, где чертёж не заденет дом или сундук. */

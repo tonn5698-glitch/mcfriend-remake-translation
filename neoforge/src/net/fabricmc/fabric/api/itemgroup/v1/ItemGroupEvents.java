@@ -5,15 +5,14 @@ import net.fabricmc.fabric.api.event.Event;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import java.util.List;
-import java.util.function.Consumer;
 
 public final class ItemGroupEvents {
     public static Event<ModifyEntries> modifyEntriesEvent(ResourceKey<CreativeModeTab> group) {
-        List<Consumer<FabricItemGroupEntries>> list = Bridge.TAB_ENTRIES.computeIfAbsent(group, k -> new java.util.ArrayList<>());
+        List<ModifyEntries> list = Bridge.TAB_ENTRIES.computeIfAbsent(group, k -> new java.util.ArrayList<>());
         @SuppressWarnings({"unchecked", "rawtypes"})
         Event<ModifyEntries> event = Event.of((List) list);
         return event;
     }
 
-    public interface ModifyEntries extends Consumer<FabricItemGroupEntries> {}
+    public interface ModifyEntries { void modifyEntries(FabricItemGroupEntries entries); }
 }

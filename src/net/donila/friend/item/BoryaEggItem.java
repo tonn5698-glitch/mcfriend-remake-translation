@@ -35,7 +35,7 @@ public final class BoryaEggItem extends Item {
         // измерения и сохранение мира: Боря мог остаться в верхнем мире, пока
         // игрок в аду или Крае, и его чанк может быть не загружен.
         if (Появление.ужеЕсть(игрок)) {
-            игрок.sendMessage((Text)Text.literal("Боря уже с тобой."), false);
+            игрок.sendMessage((Text)Text.literal(net.donila.friend.talk.Язык.т("Боря уже с тобой.")), false);
             return TypedActionResult.fail(egg);
         }
 
@@ -48,7 +48,7 @@ public final class BoryaEggItem extends Item {
         egg.decrement(1);
         world.playSound(null, user.getX(), user.getY(), user.getZ(),
             SoundEvents.ENTITY_PLAYER_LEVELUP, SoundCategory.NEUTRAL, 0.5f, 1.0f);
-        игрок.sendMessage((Text)Text.literal("Боря: ну всё, я здесь!"), false);
+        игрок.sendMessage((Text)Text.literal(net.donila.friend.talk.Язык.т("Боря: ну всё, я здесь!")), false);
         return TypedActionResult.success(egg);
     }
 }

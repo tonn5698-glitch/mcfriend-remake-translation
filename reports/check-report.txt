@@ -1,5 +1,5 @@
 === Проверка кода mcfriend ===
-Исходников: 423
+Исходников: 425
 
 === Паттерны после декомпиляции ===
 [инфо] raw ArrayList: 10
@@ -19,14 +19,14 @@
   src/net/donila/friend/task/Bunker.java:175: Iterator iterator = мир.getEntitiesByClass(MobEntity.class, new Box(где), кто -> кто.isAlive() && Enemies.злой(кто)).iterator();
   src/net/donila/friend/task/ЗлойВШахте.java:280: Iterator iterator = лучшая.iterator();
   src/net/donila/friend/task/Лишнее.java:67: Iterator iterator = еда.iterator();
-  src/net/donila/friend/task/Поесть.java:1073: Iterator iterator = места.iterator();
+  src/net/donila/friend/task/Поесть.java:1090: Iterator iterator = места.iterator();
   src/net/donila/friend/wood/Trees.java:117: Iterator iterator = брёвна.iterator();
 [инфо] raw List: 15
   src/net/donila/friend/client/Bubbles.java:62: List строки = шрифт.wrapLines((StringVisitable)Text.literal((String)текст), 140);
   src/net/donila/friend/client/okno/КамераБори.java:346: List слои = RenderLayer.getBlockLayers();
   src/net/donila/friend/client/okno/КамераБори.java:431: List слои = RenderLayer.getBlockLayers();
   src/net/donila/friend/client/okno/КамераБори.java:528: List слои = RenderLayer.getBlockLayers();
-  src/net/donila/friend/client/okno/ОкноБориScreen.java:571: List строки = this.textRenderer.wrapLines((StringVisitable)Text.literal((String)с.дело()), 348 - тx);
+  src/net/donila/friend/client/okno/ОкноБориScreen.java:577: List строки = this.textRenderer.wrapLines((StringVisitable)Text.literal((String)net.donila.friend.talk.Язык.т(с.дело())), 348 - тx);
   src/net/donila/friend/debug/JumpTest.java:95: List near = this.player.getServerWorld().getNonSpectatingEntities(WalkerEntity.class, this.player.getBoundingBox().expand(64.0));
   src/net/donila/friend/debug/SpeedTest.java:342: List found = ((ServerWorld)this.player.getWorld()).getNonSpectatingEntities(WalkerEntity.class, around);
   src/net/donila/friend/item/Marker.java:52: List points = POINTS.computeIfAbsent(player.getUuid(), id -> new ArrayList());

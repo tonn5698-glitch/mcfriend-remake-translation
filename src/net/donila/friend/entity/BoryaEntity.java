@@ -52,6 +52,7 @@ import net.donila.friend.perception.Ears;
 import net.donila.friend.perception.Weather;
 import net.donila.friend.skills.BoryaProgress;
 import net.donila.friend.skills.FightProgress;
+import net.donila.friend.skills.WorldSkills;
 import net.donila.friend.talk.Bubble;
 import net.donila.friend.talk.Lines;
 import net.donila.friend.talk.Met;
@@ -757,7 +758,7 @@ Speaks {
         if (this.задумался() || this.isSleeping() || this.вОбмороке()) {
             return;
         }
-        PlayerEntity ты = (PlayerEntity)this.getWorld().getClosestPlayer(this, 12.0);
+        PlayerEntity ты = this.свойРядом(12.0);
         if (ты == null || ты.isSpectator()) {
             this.скука = Math.max(0.0f, this.скука - 0.05f);
             return;
@@ -891,11 +892,22 @@ Speaks {
 
     @Override
     public void tick() {
+        // Навыки у каждого хозяина свои: весь тик Бори читает и пишет только
+        // его профиль (issue #11). У дикой Бори профиль общий.
+        boolean сервер = !this.getWorld().isClient;
+        if (сервер) {
+            WorldSkills.под(this.хозяин);
+        }
         try {
             this.tickSelf();
         }
         catch (RuntimeException fault) {
             this.сбойВТике(fault);
+        }
+        finally {
+            if (сервер) {
+                WorldSkills.назад();
+            }
         }
     }
 
@@ -1514,7 +1526,7 @@ Speaks {
         if (фраза.наВещи() || фраза.прячется() || фраза.храбрится() || фраза.подКровать() || фраза.пятится()) {
             return;
         }
-        PlayerEntity ты = this.getWorld().getClosestPlayer((Entity)this, 12.0);
+        PlayerEntity ты = this.свойРядом(12.0);
         if (ты == null || ты.isSpectator()) {
             return;
         }
@@ -1543,7 +1555,7 @@ Speaks {
         if (this.tasks.current() instanceof Замурован) {
             return false;
         }
-        PlayerEntity ты = this.getWorld().getClosestPlayer((Entity)this, 64.0);
+        PlayerEntity ты = this.свойРядом(64.0);
         return ты != null && !ты.isSpectator() && !Sights.видитТебя((Entity)this, (Entity)ты);
     }
 
@@ -2128,7 +2140,7 @@ Speaks {
         if (!(ждёт || (FightProgress.естьНаЧтоПотратить() || BoryaProgress.естьНаЧтоПотратить()) && this.age >= this.уровеньПоказанДо)) {
             return;
         }
-        PlayerEntity ты = this.getWorld().getClosestPlayer(this.getX(), this.getY(), this.getZ(), 32.0, кто -> EntityPredicates.EXCEPT_SPECTATOR.test(кто) && кто.isAlive());
+        PlayerEntity ты = this.свойРядом(32.0);
         if (ты instanceof ServerPlayerEntity) {
             ServerPlayerEntity игрок = (ServerPlayerEntity)ты;
             игрок.sendMessage((Text)(ждёт ? Text.translatable((String)"mcfriend.wheel.waiting", (Object[])new Object[]{Text.keybind((String)"key.mcfriend.wheel")}) : Text.translatable((String)"mcfriend.fight.points")), true);
@@ -2356,7 +2368,7 @@ Speaks {
     }
 
     private void тыБылЗаписать() {
-        PlayerEntity ты = this.getWorld().getClosestPlayer(this.getX(), this.getY(), this.getZ(), -1.0, кто -> EntityPredicates.EXCEPT_SPECTATOR.test(кто) && кто.isAlive());
+        PlayerEntity ты = this.свойРядом(-1.0);
         if (ты == null) {
             this.тыБыл.clear();
             this.тыБылКто = null;
@@ -2389,7 +2401,7 @@ Speaks {
         ServerWorld мир = (ServerWorld)world;
         HomeMemory.Дом дом = this.дом.дом();
         boolean кнопка = this.switched(ЗА_МНОЙ) || this.дрова != null && this.дрова.заМной || this.найдиЕды != null && this.найдиЕдыЗаМной;
-        PlayerEntity ты = мир.getClosestPlayer(this.getX(), this.getY(), this.getZ(), -1.0, кто -> EntityPredicates.EXCEPT_SPECTATOR.test(кто) && кто.isAlive());
+        PlayerEntity ты = this.свойРядом(-1.0);
         if (дом == null || !кнопка || ты == null) {
             if (this.заМнойДалеко) {
                 this.заМнойДалеко = false;
@@ -2657,7 +2669,7 @@ Speaks {
     private void уДомаПроверить() {
         Task сейчас = this.tasks.current();
         boolean занят = сейчас != null && !(сейчас instanceof NothingToDo) && !"ходить за мной".equals(сейчас.name()) && !(сейчас instanceof HomeIdle) && !(сейчас instanceof УВхода);
-        PlayerEntity ты = this.getWorld().getClosestPlayer(this.getX(), this.getY(), this.getZ(), -1.0, кто -> EntityPredicates.EXCEPT_SPECTATOR.test(кто) && кто.isAlive());
+        PlayerEntity ты = this.свойРядом(-1.0);
         boolean вШахте = this.шахта.нельзяЗаТобой();
         boolean рядом = ты != null && (double)this.distanceTo((Entity)ты) <= 60.0 && !вШахте;
         boolean домЕсть = this.дом.дом() != null;
@@ -2711,7 +2723,7 @@ Speaks {
             return;
         }
         ServerWorld мир = (ServerWorld)world;
-        PlayerEntity ты = мир.getClosestPlayer(this.getX(), this.getY(), this.getZ(), -1.0, кто -> EntityPredicates.EXCEPT_SPECTATOR.test(кто) && кто.isAlive());
+        PlayerEntity ты = this.свойРядом(-1.0);
         if (!(ты instanceof ServerPlayerEntity)) {
             return;
         }
@@ -2747,7 +2759,7 @@ Speaks {
             }
             return;
         }
-        if (!this.былРядом && (ты = this.getWorld().getClosestPlayer(this.getX(), this.getY(), this.getZ(), -1.0, кто -> EntityPredicates.EXCEPT_SPECTATOR.test(кто) && кто.isAlive())) != null && (double)this.distanceTo((Entity)ты) <= 60.0) {
+        if (!this.былРядом && (ты = this.свойРядом(-1.0)) != null && (double)this.distanceTo((Entity)ты) <= 60.0) {
             this.былРядом = true;
             McFriend.LOGGER.info("Боря: рядом с тобой — отстану, догоню телепортом");
         }
@@ -3163,7 +3175,7 @@ Speaks {
                 копать2 = копать2.чужое(this.твоёРядом());
             }
             Moves.Body последняя = body.digging(копать2.lastResort()).laying(Moves.Laying.NO);
-            return this.ordered || this.вплавь ? последняя : последняя.afraidOfWater();
+            return this.ordered || this.вплавь || this.плывуПоневоле() ? последняя : последняя.afraidOfWater();
         }
         if (this.ordered) {
             return body;
@@ -3175,7 +3187,7 @@ Speaks {
             копать = копать.чужое(this.твоёРядом());
         }
         Moves.Body сам = body.digging(this.digging || вШахте || this.выбираетсяНаружу() ? копать : копать.underfootOnly()).laying(стелет);
-        Moves.Body итог = this.вплавь ? сам : сам.afraidOfWater();
+        Moves.Body итог = this.вплавь || this.плывуПоневоле() ? сам : сам.afraidOfWater();
         return итог.danger(this.злыеРядом());
     }
 
@@ -3254,7 +3266,36 @@ Speaks {
 
     @Override
     protected boolean плывётПоДелу() {
+        if (this.плывуПоневоле()) {
+            // Плывём через океан только пока есть куда: кончился маршрут —
+            // снова ищем берег, а не висим на воде.
+            return this.getRoute() != null && !this.getRoute().moves().isEmpty();
+        }
         return this.getWorld().getTime() < this.вплавьДо;
+    }
+
+    /**
+     * В мультиплеере Боря слушается только хозяина: чужие игроки не должны
+     * сбивать его с задания и уводить маршрут на себя. Если хозяина нет
+     * (дикий кот), подходит любой — как раньше.
+     */
+    @Override
+    public PlayerEntity свойРядом(double радиус) {
+        if (!Settings.get().ownerOnly) {
+            return super.свойРядом(радиус);
+        }
+        PlayerEntity лучший = null;
+        double ближе = Double.MAX_VALUE;
+        for (PlayerEntity кто : this.getWorld().getPlayers()) {
+            if (кто.isSpectator() || !кто.isAlive() || !this.мой(кто)) continue;
+            double д = this.squaredDistanceTo(кто);
+            if (радиус >= 0.0 && д > радиус * радиус) continue;
+            if (д < ближе) {
+                ближе = д;
+                лучший = кто;
+            }
+        }
+        return лучший;
     }
 
     public void безЛопаты(boolean нельзя) {
@@ -3284,7 +3325,11 @@ Speaks {
             return false;
         }
         BlockPos цель = this.цельХода();
-        return цель != null && this.getWorld().getClosestPlayer((double)цель.getX() + 0.5, (double)цель.getY(), (double)цель.getZ() + 0.5, 8.0, кто -> !кто.isSpectator() && кто.isAlive()) != null;
+        if (цель == null) {
+            return false;
+        }
+        PlayerEntity ты = this.свойРядом(-1.0);
+        return ты != null && ты.getBlockPos().getSquaredDistance(цель) <= 64.0;
     }
 
     @Override

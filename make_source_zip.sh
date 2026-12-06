@@ -15,7 +15,7 @@ include_dirs = ['src', 'src-intermediary', 'assets', 'tools', 'gradle', '.openco
 include_files = [
     'build.gradle', 'settings.gradle', 'gradle.properties', 'gradlew', 'remap.sh',
     'make_release.sh', 'make_source_zip.sh', 'make_universal_release.sh', 'prepare_publish.sh',
-    'README.md', 'FIXES.md', 'DESLOP.md',
+    'README.md', 'README.en.md', 'FIXES.md', 'DESLOP.md',
     'LORE.md', 'SERVER.md', 'PORT_PLAN.md', 'LAUNCHER_SETUP.md',
     'jvm-args.txt', 'jvm-args-zgc.txt',
 ]

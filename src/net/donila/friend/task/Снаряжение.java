@@ -125,8 +125,15 @@ public final class Снаряжение {
         return ступень > 0 && (умеетНаСтенде >= ступень || OpenSkills.открыт("fight", "м" + ступень));
     }
 
+    public static boolean умеетОружие(ItemStack оружие) {
+        if (оружие.getItem() instanceof net.minecraft.item.MaceItem) {
+            return умеетНаСтенде >= 5 || OpenSkills.открыт("fight", "булава");
+        }
+        return Снаряжение.умеетМеч(Снаряжение.ступеньМеча(оружие));
+    }
+
     static boolean умеетМечом(ItemStack меч) {
-        return Снаряжение.умеетМеч(Снаряжение.ступеньМеча(меч));
+        return Снаряжение.умеетОружие(меч);
     }
 
     static boolean умеетРазмах(BoryaEntity who) {
@@ -271,6 +278,12 @@ public final class Снаряжение {
         return ступень > 0 && (умеетНаСтенде >= ступень || OpenSkills.открыт("fight", "б" + ступень));
     }
 
+    /** Проверка по предмету — нужна слотам инвентаря, где броню кладут руками. */
+    public static boolean умеетБроню(ItemStack что) {
+        int ступень = Снаряжение.ступеньБрони(что);
+        return ступень > 0 && Снаряжение.умеетБроню(ступень);
+    }
+
     static boolean умеетЖелезнуюБроню() {
         return Снаряжение.умеетБроню(2);
     }
@@ -336,11 +349,11 @@ public final class Снаряжение {
 
     static ItemStack лучшийМеч(BoryaEntity who, Entity цель) {
         ItemStack вРуке = who.getMainHandStack();
-        ItemStack лучший = Снаряжение.умеетМеч(Снаряжение.ступеньМеча(вРуке)) ? вРуке : ItemStack.EMPTY;
+        ItemStack лучший = Снаряжение.умеетОружие(вРуке) ? вРуке : ItemStack.EMPTY;
         float сила = лучший.isEmpty() ? 0.0f : Снаряжение.урон(лучший, цель);
         for (int i = 0; i < who.bag().size(); ++i) {
             ItemStack s = who.bag().getStack(i);
-            if (!Снаряжение.умеетМеч(Снаряжение.ступеньМеча(s))) continue;
+            if (!Снаряжение.умеетОружие(s)) continue;
             float с = Снаряжение.урон(s, цель);
             if (!лучший.isEmpty() && !(с > сила)) continue;
             лучший = s;
@@ -368,11 +381,12 @@ public final class Снаряжение {
         if (!Снаряжение.умеетМеч(ступень)) {
             return false;
         }
-        if (Снаряжение.ступеньМеча(who.getMainHandStack()) == ступень) {
+        if (Снаряжение.умеетОружие(who.getMainHandStack()) && Снаряжение.ступеньМеча(who.getMainHandStack()) == ступень) {
             return true;
         }
         for (int i = 0; i < who.bag().size(); ++i) {
-            if (Снаряжение.ступеньМеча(who.bag().getStack(i)) != ступень) continue;
+            ItemStack s = who.bag().getStack(i);
+            if (!Снаряжение.умеетОружие(s) || Снаряжение.ступеньМеча(s) != ступень) continue;
             return true;
         }
         return false;
@@ -552,10 +566,11 @@ public final class Снаряжение {
         if (Снаряжение.умеетМеч(4)) {
             метки.add("умеет алмазный");
         }
-        boolean bl = умеет = меч > 0 ? Снаряжение.умеетМеч(меч) : Снаряжение.умеетБроню(броня);
+        boolean bl = умеет = меч > 0 ? Снаряжение.умеетОружие(что) : Снаряжение.умеетБроню(броня);
         if (!умеет) {
             this.отдатьОбратно(who, что, от, метки);
-            от.sendMessage((Text)Text.translatable((String)(меч > 0 ? "mcfriend.gear.no_sword" : "mcfriend.gear.no_armor")).formatted(Formatting.GRAY), false);
+            String ключ = броня > 0 ? "mcfriend.gear.no_armor" : (что.getItem() instanceof net.minecraft.item.MaceItem ? "mcfriend.gear.no_mace" : "mcfriend.gear.no_sword");
+            от.sendMessage((Text)Text.translatable(ключ).formatted(Formatting.GRAY), false);
             McFriend.LOGGER.info("Боря: снаряжение — {}, таким не умею, вернул", что.getItem());
             return;
         }
@@ -590,6 +605,9 @@ public final class Снаряжение {
 
     private static String видМеча(ItemStack чем) {
         Item item = чем.getItem();
+        if (item instanceof net.minecraft.item.MaceItem) {
+            return "булава";
+        }
         if (!(item instanceof ToolItem)) {
             return "";
         }

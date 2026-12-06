@@ -39,6 +39,12 @@ public class Settings {
     public int talkPause = 30;
     public double pickupReach = 1.5;
     public boolean panelOpen = true;
+    /**
+     * Боря слушается только хозяина: чужие игроки не уводят его с задания,
+     * не «крадут» взгляд и не разгружают его мешок (issue #10, #11).
+     * Выключи — и он снова будет отзываться на любого игрока рядом.
+     */
+    public boolean ownerOnly = true;
     // Лёгкая графика для слабых ПК: без blur/framebuffer и тяжёлого шейдера окна.
     public boolean lowGraphics = false;
     // Язык реплик Бори: "ru" (по умолчанию) или "vi". Задаёт владелец сервера.

@@ -464,10 +464,13 @@ implements ScreenHandlerProvider<ОкноБори> {
     static String далью(double блоков) {
         long n = Math.round(блоков);
         if (блоков < 1.0) {
-            return "рядом с тобой";
+            return net.donila.friend.talk.Язык.т("рядом с тобой");
+        }
+        if (net.donila.friend.talk.Язык.английский()) {
+            return "in " + n + (n == 1L ? " block" : " blocks") + " from you";
         }
         boolean одном = n % 10L == 1L && n % 100L != 11L;
-        return net.donila.friend.client.GuiLanguage.blocksAway((int)n, одном);
+        return "в " + n + (одном ? " блоке" : " блоках") + " от тебя";
     }
 
     private void ящик(DrawContext g, int x1, int y1, int x2, int y2) {
@@ -548,12 +551,15 @@ implements ScreenHandlerProvider<ОкноБори> {
     private void справа(DrawContext g, ОкноБориСостояние с) {
         int x = 208;
         this.ящик(g, 203, 30, 353, 58);
-        g.drawText(this.textRenderer, net.donila.friend.client.GuiLanguage.whereHe(), x, 35, -4934476, true);
+        String где = net.donila.friend.talk.Язык.т("Где он:");
+        String что = net.donila.friend.talk.Язык.т("Что делает:");
+        String нужно = net.donila.friend.talk.Язык.т("Ему нужно:");
+        g.drawText(this.textRenderer, где, x, 35, -4934476, true);
         this.ящик(g, 203, 62, 353, 104);
-        g.drawText(this.textRenderer, net.donila.friend.client.GuiLanguage.whatDoes(), x, 67, -4934476, true);
+        g.drawText(this.textRenderer, что, x, 67, -4934476, true);
         this.ящик(g, 203, 108, 353, 170);
         this.ящик(g, 203, 174, 353, 206);
-        g.drawText(this.textRenderer, net.donila.friend.client.GuiLanguage.needs(), x, 179, -4934476, true);
+        g.drawText(this.textRenderer, нужно, x, 179, -4934476, true);
         if (с == null) {
             return;
         }
@@ -563,12 +569,12 @@ implements ScreenHandlerProvider<ОкноБори> {
             g.drawText(this.textRenderer, "X: " + с.x() + "   Y: " + с.y() + "   Z: " + с.z(), x, 47, -1, true);
         }
         if (!this.вДругомМире()) {
-            this.даль(g, с, x + this.textRenderer.getWidth((net.donila.friend.client.GuiLanguage.whereHe() + " ")), 35);
+            this.даль(g, с, x + this.textRenderer.getWidth(где + " "), 35);
         }
         int ty = 80;
         int тx = x + 20;
         this.значокДела(g, с, x, ty);
-        List строки = this.textRenderer.wrapLines((StringVisitable)Text.literal((String)с.дело()), 348 - тx);
+        List строки = this.textRenderer.wrapLines((StringVisitable)Text.literal((String)net.donila.friend.talk.Язык.т(с.дело())), 348 - тx);
         if (строки.size() == 1) {
             g.drawText(this.textRenderer, (OrderedText)строки.get(0), тx, ty + 4, -1, true);
         } else {
@@ -585,9 +591,9 @@ implements ScreenHandlerProvider<ОкноБори> {
         if (с.блоки() >= 0.0f) {
             int ny = 188;
             this.вещь(g, new ItemStack((ItemConvertible)Items.DIRT), x, ny, 1.0f);
-            g.drawText(this.textRenderer, net.donila.friend.client.GuiLanguage.blocksLabel(), x + 20, ny + 4, -1, true);
+            g.drawText(this.textRenderer, net.donila.friend.talk.Язык.т("Блоки"), x + 20, ny + 4, -1, true);
             int полных = с.блоки() <= 0.0f ? 0 : Math.max(1, Math.round(с.блоки() * 10.0f));
-            int px = x + 22 + this.textRenderer.getWidth(net.donila.friend.client.GuiLanguage.blocksLabel()) + 6;
+            int px = x + 22 + this.textRenderer.getWidth(net.donila.friend.talk.Язык.т("Блоки")) + 6;
             int py = ny + 3;
             int часть = Math.max(4, Math.min(12, (348 - px) / 10));
             for (int i = 0; i < 10; ++i) {
@@ -607,7 +613,7 @@ implements ScreenHandlerProvider<ОкноБори> {
             boolean мелко = с.блоки() >= 0.0f;
             float мас = мелко ? 0.75f : 1.0f;
             int шаг = мелко ? 13 : 18;
-            int vx = мелко ? x + this.textRenderer.getWidth(net.donila.friend.client.GuiLanguage.needs()) + 6 : x;
+            int vx = мелко ? x + this.textRenderer.getWidth(нужно) + 6 : x;
             int vy = мелко ? 176 : 188;
             for (ДеревянныеВещи.Вещь вещь : ДеревянныеВещи.Вещь.values()) {
                 for (ДеревянныеВещи.Ступень ст : ДеревянныеВещи.Ступень.values()) {

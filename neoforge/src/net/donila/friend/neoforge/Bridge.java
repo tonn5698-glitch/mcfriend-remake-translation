@@ -63,44 +63,37 @@ import java.util.function.Consumer;
 public final class Bridge {
     private Bridge() {}
 
-    public static final List<Consumer<MinecraftServer>> SERVER_STARTED = new ArrayList<>();
-    public static final List<Consumer<MinecraftServer>> SERVER_STOPPING = new ArrayList<>();
-    public static final List<Consumer<MinecraftServer>> SERVER_STOPPED = new ArrayList<>();
-    public static final List<Consumer<MinecraftServer>> SERVER_TICK_PRE = new ArrayList<>();
-    public static final List<Consumer<MinecraftServer>> SERVER_TICK_POST = new ArrayList<>();
-    public static final List<Consumer<Level>> WORLD_TICK_POST = new ArrayList<>();
-    public static final List<BiConsumer<MinecraftServer, ServerLevel>> WORLD_LOAD = new ArrayList<>();
-    public static final List<BiConsumer<Entity, Level>> ENTITY_LOAD = new ArrayList<>();
-    public static final List<BiConsumer<Entity, Level>> ENTITY_UNLOAD = new ArrayList<>();
-    public static final List<Command> COMMANDS = new ArrayList<>();
-    public static final List<UseBlock> USE_BLOCK = new ArrayList<>();
-    public static final List<AttackBlock> ATTACK_BLOCK = new ArrayList<>();
-    public static final List<UseEntity> USE_ENTITY = new ArrayList<>();
-    public static final List<AttackEntity> ATTACK_ENTITY = new ArrayList<>();
-    public static final List<UseItem> USE_ITEM = new ArrayList<>();
-    public static final List<BreakBlock> BREAK_BLOCK = new ArrayList<>();
-    public static final List<Tri<LivingEntity, net.minecraft.world.damagesource.DamageSource, Float>> AFTER_DAMAGE = new ArrayList<>();
-    public static final List<BiConsumer<LivingEntity, net.minecraft.world.damagesource.DamageSource>> AFTER_DEATH = new ArrayList<>();
-    public static final List<BiConsumer<ServerGamePacketListenerImpl, MinecraftServer>> PLAYER_JOIN = new ArrayList<>();
-    public static final List<PlayerJoin3> PLAYER_JOIN3 = new ArrayList<>();
-    public static final List<BiConsumer<ServerGamePacketListenerImpl, MinecraftServer>> PLAYER_QUIT = new ArrayList<>();
-    public static final List<PlayerChangedWorld> PLAYER_CHANGED_WORLD = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.ServerStarted> SERVER_STARTED = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.ServerStopping> SERVER_STOPPING = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.ServerStopped> SERVER_STOPPED = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.StartTick> SERVER_TICK_PRE = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.EndTick> SERVER_TICK_POST = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.EndWorldTick> WORLD_TICK_POST = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents.Load> WORLD_LOAD = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.Load> ENTITY_LOAD = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.Unload> ENTITY_UNLOAD = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback> COMMANDS = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.event.player.UseBlockCallback> USE_BLOCK = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.event.player.AttackBlockCallback> ATTACK_BLOCK = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.event.player.UseEntityCallback> USE_ENTITY = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.event.player.AttackEntityCallback> ATTACK_ENTITY = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.event.player.UseItemCallback> USE_ITEM = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.After> BREAK_BLOCK = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AfterDamage> AFTER_DAMAGE = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AfterDeath> AFTER_DEATH = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.Join> PLAYER_JOIN = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.Disconnect> PLAYER_QUIT = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents.AfterPlayerChange> PLAYER_CHANGED_WORLD = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.message.v1.ServerMessageEvents.ChatMessage> CHAT_MESSAGE = new ArrayList<>();
+    public static final List<net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.AfterRespawn> PLAYER_RESPAWN = new ArrayList<>();
 
     public static final Map<ResourceLocation, Payload<?>> PAYLOADS = new LinkedHashMap<>();
-    public static final Map<EntityType<? extends LivingEntity>, AttributeSupplier.Builder> ATTRIBUTES = new LinkedHashMap<>();
+    public static final Map<EntityType<? extends LivingEntity>, java.util.function.Supplier<AttributeSupplier.Builder>> ATTRIBUTES = new LinkedHashMap<>();
     public static final List<Runnable> DEFERRED_ATTRIBUTES = new ArrayList<>();
-    public static final Map<ResourceKey<CreativeModeTab>, List<Consumer<net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries>>> TAB_ENTRIES = new LinkedHashMap<>();
+    public static final Map<ResourceKey<CreativeModeTab>, List<net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.ModifyEntries>> TAB_ENTRIES = new LinkedHashMap<>();
 
-    public interface Command { void accept(CommandDispatcher<CommandSourceStack> d, CommandBuildContext b, Commands.CommandSelection s); }
-    public interface UseBlock { InteractionResult accept(Player p, Level l, InteractionHand h, BlockHitResult hit); }
-    public interface AttackBlock { InteractionResult accept(Player p, Level l, InteractionHand h, BlockPos pos, net.minecraft.core.Direction side); }
-    public interface UseEntity { InteractionResult accept(Player p, Level l, InteractionHand h, Entity e, EntityHitResult hit); }
-    public interface AttackEntity { InteractionResult accept(Player p, Level l, InteractionHand h, Entity e, EntityHitResult hit); }
-    public interface UseItem { net.minecraft.world.InteractionResultHolder<ItemStack> accept(Player p, Level l, InteractionHand h); }
-    public interface BreakBlock { void accept(Level l, Player p, BlockPos pos, BlockState state, BlockEntity entity); }
-    public interface PlayerChangedWorld { void accept(ServerPlayer player, ServerLevel from, ServerLevel to); }
-    public interface PlayerJoin3 { void accept(ServerGamePacketListenerImpl h, net.fabricmc.fabric.api.networking.v1.PacketSender s, MinecraftServer server); }
     public interface Tri<A, B, C> { void accept(A a, B b, C c); }
+
 
     public static final class Payload<T extends CustomPacketPayload> {
         public final CustomPacketPayload.Type<T> type;
@@ -123,84 +116,99 @@ public final class Bridge {
     }
 
     public static void init() {
+        // Атрибуты строятся только здесь, на EntityAttributeCreationEvent: в
+        // конструкторе мода незеритовые держатели ещё не привязаны.
+        net.donila.friend.entity.Атрибуты.приёмник = (тип, поставщик) -> ATTRIBUTES.put(тип, поставщик);
         var bus = NeoForge.EVENT_BUS;
-        bus.addListener(ServerTickEvent.Pre.class, e -> { for (var c : SERVER_TICK_PRE) safe(c, e.getServer()); });
-        bus.addListener(ServerTickEvent.Post.class, e -> { for (var c : SERVER_TICK_POST) safe(c, e.getServer()); });
-        bus.addListener(LevelTickEvent.Post.class, e -> { for (var c : WORLD_TICK_POST) safe(c, e.getLevel()); });
-        bus.addListener(ServerStartedEvent.class, e -> { for (var c : SERVER_STARTED) safe(c, e.getServer()); });
-        bus.addListener(ServerStoppingEvent.class, e -> { for (var c : SERVER_STOPPING) safe(c, e.getServer()); });
-        bus.addListener(ServerStoppedEvent.class, e -> { for (var c : SERVER_STOPPED) safe(c, e.getServer()); });
+        bus.addListener(ServerTickEvent.Pre.class, e -> forEach(SERVER_TICK_PRE, c -> c.onStartTick(e.getServer()), "server tick"));
+        bus.addListener(ServerTickEvent.Post.class, e -> forEach(SERVER_TICK_POST, c -> c.onEndTick(e.getServer()), "server tick"));
+        bus.addListener(LevelTickEvent.Post.class, e -> {
+            if (e.getLevel() instanceof ServerLevel sl) forEach(WORLD_TICK_POST, c -> c.onEndTick(sl), "world tick");
+        });
+        bus.addListener(ServerStartedEvent.class, e -> forEach(SERVER_STARTED, c -> c.onServerStarted(e.getServer()), "server started"));
+        bus.addListener(ServerStoppingEvent.class, e -> forEach(SERVER_STOPPING, c -> c.onServerStopping(e.getServer()), "server stopping"));
+        bus.addListener(ServerStoppedEvent.class, e -> forEach(SERVER_STOPPED, c -> c.onServerStopped(e.getServer()), "server stopped"));
         bus.addListener(LevelEvent.Load.class, e -> {
             if (e.getLevel() instanceof ServerLevel sl) {
-                for (var c : WORLD_LOAD) safe(c, sl.getServer(), sl);
+                forEach(WORLD_LOAD, c -> c.onWorldLoad(sl.getServer(), sl), "world load");
             }
         });
-        bus.addListener(EntityJoinLevelEvent.class, e -> { for (var c : ENTITY_LOAD) safe(c, e.getEntity(), e.getLevel()); });
-        bus.addListener(EntityLeaveLevelEvent.class, e -> { for (var c : ENTITY_UNLOAD) safe(c, e.getEntity(), e.getLevel()); });
-        bus.addListener(RegisterCommandsEvent.class, e -> {
-            for (var c : COMMANDS) {
-                try { c.accept(e.getDispatcher(), e.getBuildContext(), e.getCommandSelection()); }
-                catch (Throwable t) { McFriendNeoForge.LOGGER.error("command registration failed", t); }
-            }
+        bus.addListener(EntityJoinLevelEvent.class, e -> {
+            if (e.getLevel() instanceof ServerLevel sl) forEach(ENTITY_LOAD, c -> c.onLoad(e.getEntity(), sl), "entity load");
         });
+        bus.addListener(EntityLeaveLevelEvent.class, e -> {
+            if (e.getLevel() instanceof ServerLevel sl) forEach(ENTITY_UNLOAD, c -> c.onUnload(e.getEntity(), sl), "entity unload");
+        });
+        bus.addListener(RegisterCommandsEvent.class, e ->
+                forEach(COMMANDS, c -> c.register(e.getDispatcher(), e.getBuildContext(), e.getCommandSelection()), "command registration"));
         bus.addListener(PlayerInteractEvent.RightClickBlock.class, e -> {
             for (var c : USE_BLOCK) {
-                InteractionResult r = c.accept(e.getEntity(), e.getLevel(), e.getHand(), e.getHitVec());
+                InteractionResult r;
+                try { r = c.interact(e.getEntity(), e.getLevel(), e.getHand(), e.getHitVec()); }
+                catch (Throwable t) { McFriendNeoForge.LOGGER.error("mcfriend use block callback failed", t); continue; }
                 if (r != InteractionResult.PASS) { e.setCancellationResult(r); e.setCanceled(true); return; }
             }
         });
         bus.addListener(PlayerInteractEvent.LeftClickBlock.class, e -> {
             for (var c : ATTACK_BLOCK) {
-                InteractionResult r = c.accept(e.getEntity(), e.getLevel(), e.getHand(), e.getPos(), e.getFace());
+                InteractionResult r;
+                try { r = c.interact(e.getEntity(), e.getLevel(), e.getHand(), e.getPos(), e.getFace()); }
+                catch (Throwable t) { McFriendNeoForge.LOGGER.error("mcfriend attack block callback failed", t); continue; }
                 if (r != InteractionResult.PASS) { e.setCanceled(true); return; }
             }
         });
         bus.addListener(PlayerInteractEvent.EntityInteractSpecific.class, e -> {
             for (var c : USE_ENTITY) {
-                InteractionResult r = c.accept(e.getEntity(), e.getLevel(), e.getHand(), e.getTarget(), null);
+                InteractionResult r;
+                try { r = c.interact(e.getEntity(), e.getLevel(), e.getHand(), e.getTarget(), null); }
+                catch (Throwable t) { McFriendNeoForge.LOGGER.error("mcfriend use entity callback failed", t); continue; }
                 if (r != InteractionResult.PASS) { e.setCancellationResult(r); e.setCanceled(true); return; }
             }
         });
         bus.addListener(AttackEntityEvent.class, e -> {
             for (var c : ATTACK_ENTITY) {
-                InteractionResult r = c.accept(e.getEntity(), e.getEntity().level(), InteractionHand.MAIN_HAND, e.getTarget(), null);
+                InteractionResult r;
+                try { r = c.interact(e.getEntity(), e.getEntity().level(), InteractionHand.MAIN_HAND, e.getTarget(), null); }
+                catch (Throwable t) { McFriendNeoForge.LOGGER.error("mcfriend attack entity callback failed", t); continue; }
                 if (r != InteractionResult.PASS) { e.setCanceled(true); return; }
             }
         });
-        bus.addListener(net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent.Start.class, e -> {});
-        bus.addListener(BlockEvent.BreakEvent.class, e -> {
-            for (var c : BREAK_BLOCK) safe3(c, (Level) e.getLevel(), e.getPlayer(), e.getPos(), e.getState(), null);
-        });
-        bus.addListener(LivingDamageEvent.Post.class, e -> {
-            for (var c : AFTER_DAMAGE) safe(c, e.getEntity(), e.getSource(), e.getNewDamage());
-        });
-        bus.addListener(LivingDeathEvent.class, e -> {
-            for (var c : AFTER_DEATH) safe(c, e.getEntity(), e.getSource());
-        });
+        bus.addListener(BlockEvent.BreakEvent.class, e ->
+                forEach(BREAK_BLOCK, c -> c.afterBlockBreak((Level) e.getLevel(), e.getPlayer(), e.getPos(), e.getState(), null), "block break"));
+        bus.addListener(LivingDamageEvent.Post.class, e ->
+                // Fabric передаёт базу, финал и «заблокировано ли щитом». NeoForge
+                // на этой стадии знает только финальный урон: остальное — приближение.
+                forEach(AFTER_DAMAGE, c -> c.afterDamage(e.getEntity(), e.getSource(), e.getNewDamage(), e.getNewDamage(), false), "after damage"));
+        bus.addListener(LivingDeathEvent.class, e ->
+                forEach(AFTER_DEATH, c -> c.afterDeath(e.getEntity(), e.getSource()), "after death"));
         bus.addListener(PlayerEvent.PlayerLoggedInEvent.class, e -> {
             if (e.getEntity() instanceof ServerPlayer sp) {
-                for (var c : PLAYER_JOIN) safe(c, sp.connection, sp.server);
-                for (var c : PLAYER_JOIN3) {
-                    try { c.accept(sp.connection, new net.fabricmc.fabric.api.networking.v1.PacketSender() {}, sp.server); }
-                    catch (Throwable t) { McFriendNeoForge.LOGGER.error("mcfriend join callback failed", t); }
-                }
+                forEach(PLAYER_JOIN, c -> c.onPlayReady(sp.connection, new net.fabricmc.fabric.api.networking.v1.PacketSender() {}, sp.server), "player join");
             }
         });
         bus.addListener(PlayerEvent.PlayerLoggedOutEvent.class, e -> {
             if (e.getEntity() instanceof ServerPlayer sp) {
-                for (var c : PLAYER_QUIT) safe(c, sp.connection, sp.server);
+                forEach(PLAYER_QUIT, c -> c.onPlayDisconnect(sp.connection, sp.server), "player quit");
             }
         });
         bus.addListener(PlayerEvent.PlayerChangedDimensionEvent.class, e -> {
             if (e.getEntity() instanceof ServerPlayer sp) {
                 ServerLevel from = sp.server.getLevel(e.getFrom());
                 ServerLevel to = sp.server.getLevel(e.getTo());
-                for (var c : PLAYER_CHANGED_WORLD) {
-                    try { c.accept(sp, from, to); }
-                    catch (Throwable t) { McFriendNeoForge.LOGGER.error("mcfriend dimension callback failed", t); }
-                }
+                forEach(PLAYER_CHANGED_WORLD, c -> c.afterChangeWorld(sp, from, to), "player changed world");
             }
         });
+        bus.addListener(PlayerEvent.PlayerRespawnEvent.class, e -> {
+            if (e.getEntity() instanceof ServerPlayer sp) {
+                // Fabric передаёт старого и нового игрока; моду нужен только новый
+                // и признак «это не смерть, а переход из Края».
+                forEach(PLAYER_RESPAWN, c -> c.afterRespawn(sp, sp, e.isEndConquered()), "player respawn");
+            }
+        });
+        bus.addListener(net.neoforged.neoforge.event.ServerChatEvent.class, e ->
+                forEach(CHAT_MESSAGE, c -> c.onChatMessage(
+                        net.minecraft.network.chat.PlayerChatMessage.system(e.getRawText()),
+                        e.getPlayer(), null), "chat message"));
 
         var modBus = ModLoadingContext.get().getActiveContainer().getEventBus();
         modBus.addListener(EntityAttributeCreationEvent.class, e -> {
@@ -208,18 +216,30 @@ public final class Bridge {
                 try { task.run(); }
                 catch (Throwable t) { McFriendNeoForge.LOGGER.error("deferred attribute setup failed", t); }
             }
-            ATTRIBUTES.forEach((type, builder) -> {
-                try { e.put(type, builder.build()); }
+            ATTRIBUTES.forEach((type, supplier) -> {
+                try { e.put(type, supplier.get().build()); }
                 catch (Throwable t) { McFriendNeoForge.LOGGER.error("attribute registration failed for {}", type, t); }
             });
         });
         modBus.addListener(BuildCreativeModeTabContentsEvent.class, e -> {
-            List<Consumer<net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries>> entries = TAB_ENTRIES.get(e.getTabKey());
+            List<net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents.ModifyEntries> entries = TAB_ENTRIES.get(e.getTabKey());
             if (entries == null) return;
             var wrapped = new net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries(e);
-            for (var c : entries) c.accept(wrapped);
+            for (var c : entries) {
+                try { c.modifyEntries(wrapped); }
+                catch (Throwable t) { McFriendNeoForge.LOGGER.error("mcfriend tab entries failed", t); }
+            }
         });
         modBus.addListener(RegisterPayloadHandlersEvent.class, Bridge::registerPayloads);
+    }
+
+    /** Прогоняет слушателей: одного упавшего достаточно, чтобы не сорвать остальные. */
+    private static <T> void forEach(List<T> listeners, Consumer<T> call, String what) {
+        if (listeners.isEmpty()) return;
+        for (T c : listeners) {
+            try { call.accept(c); }
+            catch (Throwable t) { McFriendNeoForge.LOGGER.error("mcfriend {} callback failed", what, t); }
+        }
     }
 
     private static void registerPayloads(RegisterPayloadHandlersEvent event) {
@@ -255,15 +275,12 @@ public final class Bridge {
     }
 
     @SuppressWarnings("unchecked")
-    public static <T extends CustomPacketPayload> void registerHandler(CustomPacketPayload.Type<T> type, Consumer<HandlerContext<T>> handler, boolean toClient) {
+    public static <T extends CustomPacketPayload> boolean registerHandler(CustomPacketPayload.Type<T> type, Consumer<HandlerContext<T>> handler, boolean toClient) {
         Payload<?> old = PAYLOADS.get(type.id());
+        boolean fresh = old == null || old.handler == null;
         Payload<T> typed = new Payload<>(type, old == null ? null : (StreamCodec<RegistryFriendlyByteBuf, T>) old.codec, toClient, handler);
         PAYLOADS.put(type.id(), typed);
-    }
-
-    /** Called from the remapped game logic instead of ModEntities.register(). */
-    public static void deferEntityAttributes() {
-        DEFERRED_ATTRIBUTES.add(() -> net.donila.friend.entity.ModEntities.register());
+        return fresh;
     }
 
     public static void sendToPlayer(ServerPlayer player, CustomPacketPayload payload) {
@@ -272,21 +289,5 @@ public final class Bridge {
 
     public static void sendToServer(CustomPacketPayload payload) {
         PacketDistributor.sendToServer(payload);
-    }
-
-    @SafeVarargs
-    private static <A> void safe(Consumer<A> c, A a, Object... ignored) {
-        try { c.accept(a); } catch (Throwable t) { McFriendNeoForge.LOGGER.error("mcfriend event callback failed", t); }
-    }
-    @SafeVarargs
-    private static <A, B> void safe(BiConsumer<A, B> c, A a, B b, Object... ignored) {
-        try { c.accept(a, b); } catch (Throwable t) { McFriendNeoForge.LOGGER.error("mcfriend event callback failed", t); }
-    }
-    @SafeVarargs
-    private static <A, B, C> void safe(Tri<A, B, C> c, A a, B b, C x, Object... ignored) {
-        try { c.accept(a, b, x); } catch (Throwable t) { McFriendNeoForge.LOGGER.error("mcfriend event callback failed", t); }
-    }
-    private static void safe3(BreakBlock c, Level l, Player p, BlockPos pos, BlockState state, BlockEntity be) {
-        try { c.accept(l, p, pos, state, be); } catch (Throwable t) { McFriendNeoForge.LOGGER.error("mcfriend break callback failed", t); }
     }
 }

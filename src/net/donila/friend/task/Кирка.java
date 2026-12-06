@@ -25,7 +25,6 @@ import net.donila.friend.meter.Tiredness;
 import net.donila.friend.move.Heat;
 import net.donila.friend.move.Terrain;
 import net.donila.friend.skills.MineProgress;
-import net.donila.friend.skills.OpenSkills;
 import net.donila.friend.talk.Lines;
 import net.donila.friend.talk.Remark;
 import net.donila.friend.task.Sleep;
@@ -143,7 +142,10 @@ public final class Кирка {
     }
 
     public static boolean пораУчиться() {
-        if (Кирка.умеет() || !OpenSkills.шахта()) {
+        // Раньше учёба требовала ещё и купленный узел «Шахта» в ветке Бори.
+        // Из-за этого опыт копился, а кирка не открывалась — выглядело как
+        // «шахта не качается». Теперь достаточно вместе покопать.
+        if (Кирка.умеет()) {
             return false;
         }
         long вместе = MineProgress.вместеВШахте();
@@ -162,7 +164,7 @@ public final class Кирка {
             }
             return;
         }
-        if (OpenSkills.шахта() && !Кирка.умеет() && Кирка.вместе(мир, who, ты = Кирка.ты(мир, who, 20.0))) {
+        if (!Кирка.умеет() && Кирка.вместе(мир, who, ты = Кирка.ты(мир, who, 20.0))) {
             boolean было = Кирка.пораУчиться();
             long стало = MineProgress.плюсВместе(20L);
             if (стало % 1200L < 20L) {
@@ -227,7 +229,7 @@ public final class Кирка {
 
     void тыДобыл(ServerWorld мир, BoryaEntity who, PlayerEntity ты, BlockPos где, BlockState что) {
         ПодЗемлёй.Руда какая;
-        if (!OpenSkills.шахта() || !Кирка.вместе(мир, who, ты)) {
+        if (!Кирка.вместе(мир, who, ты)) {
             return;
         }
         if (!MineProgress.взят(ЖЕЛЕЗНАЯ)) {

@@ -34,6 +34,9 @@ public final class Sounds {
         Sounds.завести("вопрос", "ask", 0);
         Sounds.завести("ворчит", "mad", 5);
         Sounds.завести("злой", "angry", 0);
+        // В репликах встречается тег [голос мурчит], но голоса не было:
+        // Lines.java через Sounds.знаю() отклонял такие строки целиком.
+        ГОЛОСА.put(МУРЧИТ, List.of(SoundEvents.ENTITY_CAT_PURR));
     }
 
     private static String какое(String настроение) {

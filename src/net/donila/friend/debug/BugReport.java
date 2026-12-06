@@ -114,12 +114,12 @@ public final class BugReport {
             Files.createDirectories(gameDir.resolve("config"));
             Files.writeString(gameDir.resolve("config/mcfriend-last-bugreport.md"), полный, StandardCharsets.UTF_8);
         } catch (IOException e) {
-            источник.sendFeedback(() -> Text.literal("Не смог сохранить копию отчёта: " + e.getMessage()), false);
+            источник.sendFeedback(() -> Text.literal(net.donila.friend.talk.Язык.т("Не смог сохранить копию отчёта: ") + e.getMessage()), false);
         }
         // На выделенном сервере браузера нет: не пытаемся открыть URL на
         // хосте (это ещё и небезопасно), а просто оставляем файл отчёта.
         if (источник.getServer().isDedicated()) {
-            источник.sendFeedback(() -> Text.literal("Отчёт сохранён: config/mcfriend-last-bugreport.md (сервер без браузера)"), false);
+            источник.sendFeedback(() -> Text.literal(net.donila.friend.talk.Язык.т("Отчёт сохранён: config/mcfriend-last-bugreport.md (сервер без браузера)")), false);
             return 1;
         }
         String url = BugReport.ссылка(текст, версия, состояние, gameDir);
@@ -129,7 +129,7 @@ public final class BugReport {
                 "Открыл короткую форму GitHub. Полный отчёт: config/mcfriend-last-bugreport.md, "
                     + "лог: logs/latest.log — перетащи оба файла в issue."), false);
         } catch (Exception e) {
-            источник.sendFeedback(() -> Text.literal("Не смог открыть браузер: " + e.getMessage() + " — скопируй файл вручную"), false);
+            источник.sendFeedback(() -> Text.literal(net.donila.friend.talk.Язык.т("Не смог открыть браузер: ") + e.getMessage() + net.donila.friend.talk.Язык.т(" — скопируй файл вручную")), false);
         }
         return 1;
     }

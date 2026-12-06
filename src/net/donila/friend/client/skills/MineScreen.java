@@ -115,7 +115,7 @@ extends Screen {
     private static final Identifier ОПЫТ = Identifier.ofVanilla((String)"hud/experience_bar_progress");
     private static final int ТЕНЬ_Ш = 832;
     private static final int ТЕНЬ_В = 580;
-    static final List<Узел> УЗЛЫ = List.of(MineScreen.кирка("к1", 1, "wooden_pickaxe", List.of(), "Деревянная кирка", "Старая кирка ведьмы так и лежала у Бори без дела. Боря посмотрел, как ты копаешь, и решил попробовать сам!", "Боря научится пользоваться деревянной киркой."), MineScreen.кирка("к2", 2, "stone_pickaxe", List.of(new Веер("golden_pickaxe", -32.0f)), "Каменная и золотая кирка", "Каменная кирка крепче старой и берёт уже железо! Золотая копает быстрее всех, но ломается почти сразу.", "Боря научится пользоваться каменной и золотой киркой."), MineScreen.кирка("к3", 3, "iron_pickaxe", List.of(), "Железная кирка", "Настоящая кирка шахтёра! С ней Боре по силам и золото, и алмазы. Главное, не кричать от радости на всю пещеру, когда увидишь эти самые алмазы.", "Боря научится пользоваться железной киркой."), MineScreen.кирка("к4", 4, "diamond_pickaxe", List.of(), "Алмазная кирка", "Кирка из алмазов, чтобы добывать алмазы! Боря так и не понял, как это работает. Но копать ей одно удовольствие.", "Боря научится пользоваться алмазной киркой."), MineScreen.кирка("к5", 5, "netherite_pickaxe", List.of(), "Незеритовая кирка", "Самая крепкая кирка на свете, её не берёт даже лава! Сам Боря такую никогда не скрафтит. Только если ты подаришь.", "Боря научится пользоваться незеритовой киркой."), MineScreen.вещь("сам", 2, 3, "lantern", "к3", "Сам ходит в шахту", "Боря больше не боится темноты! Теперь он сам ходит в шахту, когда ему нужна руда. Или когда ты очень попросишь.", "Боря научится ходить в шахту без тебя, сам или по твоей просьбе."), MineScreen.вещь("удача1", 0, 3, "rabbit_foot", "Удача I", "Зачарование «Удача» на Борю почему-то не работает. Но Боря кот, поэтому у него есть своя удача. Не спрашивай, как это работает.", "Боря научится иногда добывать с блока больше руды."), MineScreen.вещь("удача2", 0, 4, "rabbit_foot", "Удача II", "Удача Бори растёт! Руда будто сама просится к нему в лапы.", "Боря будет чаще добывать с блока больше руды."), MineScreen.вещь("удача3", 0, 5, "rabbit_foot", "Удача III", "Самый везучий кот во всей шахте! Руда у него выпадает двойной так часто, что Боря перестал удивляться.", "Боря будет ещё чаще добывать с блока больше руды."), MineScreen.вещь("удача4", 3, 5, "rabbit_foot", "удача3", "Удача IV", "Удача Бори стала легендой. Руда сыплется двойной так часто, что он перестал удивляться.", "Боря будет ещё чаще добывать с блока больше руды."), MineScreen.вещь("находки", 2, 4, "enchanted_book", "Находки", "Все коты носят друзьям подарки. Только Боря вместо мышей тащит из шахты кое-что поинтереснее!", "Боря научится приносить из шахты находки: зачарованные книги, золотые яблоки и пластинки."));
+    static final List<Узел> УЗЛЫ = List.of(MineScreen.кирка("к1", 1, "wooden_pickaxe", List.of(), "Cuốc chim gỗ", "Chiếc cuốc chim cũ của phù thủy vẫn nằm không bên Borya. Nhìn bạn đào mỏ, cậu ấy quyết định tự thử sức!", "Borya học cách sử dụng cuốc chim gỗ."), MineScreen.кирка("к2", 2, "stone_pickaxe", List.of(new Веер("golden_pickaxe", -32.0f)), "Cuốc chim đá và vàng", "Cuốc chim đá bền hơn chiếc cũ và có thể đào được sắt! Cuốc vàng đào nhanh nhất nhưng gần như hỏng ngay lập tức.", "Borya học cách sử dụng cuốc chim đá và vàng."), MineScreen.кирка("к3", 3, "iron_pickaxe", List.of(), "Cuốc chim sắt", "Cuốc chim của thợ mỏ thực thụ! Với nó, Borya có thể đào vàng và kim cương. Quan trọng là đừng hét vang cả hang khi tìm thấy kim cương.", "Borya học cách sử dụng cuốc chim sắt."), MineScreen.кирка("к4", 4, "diamond_pickaxe", List.of(), "Cuốc chim kim cương", "Cuốc chim làm từ kim cương để đào kim cương! Borya vẫn chưa hiểu nguyên lý này, nhưng đào bằng nó thật tuyệt.", "Borya học cách sử dụng cuốc chim kim cương."), MineScreen.кирка("к5", 5, "netherite_pickaxe", List.of(), "Cuốc chim Netherite", "Cuốc chim bền nhất thế giới, ngay cả dung nham cũng không phá hủy được! Borya không thể tự chế tạo nó, trừ khi bạn tặng.", "Borya học cách sử dụng cuốc chim Netherite."), MineScreen.вещь("сам", 2, 3, "lantern", "к3", "Tự đi khai mỏ", "Borya không còn sợ bóng tối! Giờ cậu ấy tự xuống mỏ khi cần quặng, hoặc khi bạn nhờ thật nhiều.", "Borya học cách tự xuống mỏ hoặc đi theo yêu cầu của bạn."), MineScreen.вещь("удача1", 0, 3, "rabbit_foot", "May mắn I", "Phù phép «May mắn» không hiểu sao không có tác dụng với Borya. Nhưng Borya là mèo nên cậu ấy có vận may riêng. Đừng hỏi vì sao nhé.", "Đôi khi Borya có thể đào được nhiều quặng hơn từ một khối."), MineScreen.вещь("удача2", 0, 4, "rabbit_foot", "May mắn II", "Vận may của Borya tăng lên! Quặng như thể tự tìm đến chân cậu ấy.", "Borya thường xuyên đào được nhiều quặng hơn từ một khối."), MineScreen.вещь("удача3", 0, 5, "rabbit_foot", "May mắn III", "Chú mèo may mắn nhất trong mỏ! Quặng rơi gấp đôi thường xuyên đến mức Borya chẳng còn ngạc nhiên.", "Borya càng thường xuyên đào được nhiều quặng hơn từ một khối."), MineScreen.вещь("удача4", 3, 5, "rabbit_foot", "удача3", "May mắn IV", "Vận may của Borya đã thành huyền thoại. Quặng rơi gấp đôi thường xuyên đến mức cậu ấy chẳng còn ngạc nhiên.", "Borya càng thường xuyên đào được nhiều quặng hơn từ một khối."), MineScreen.вещь("находки", 2, 4, "enchanted_book", "Báu vật", "Mèo nào cũng mang quà cho bạn bè. Nhưng thay vì chuột, Borya mang về những món thú vị hơn từ mỏ!", "Borya học cách mang về từ mỏ những món đồ quý: sách phù phép, táo vàng và đĩa nhạc."));
     private static final Set<Integer> БЕЗ_СВЯЗЕЙ = Set.of(Integer.valueOf(3));
     private final Set<Integer> показСтенки = new HashSet<Integer>();
     private final Set<String> показУзлы = new HashSet<String>();
@@ -421,7 +421,7 @@ extends Screen {
     }
 
     public MineScreen(SkillsScreen родитель) {
-        super((Text)Text.literal((String)"Шахта"));
+        super((Text)Text.literal((String)"Khai mỏ"));
         this.родитель = родитель;
         List<Integer> с = MineProgress.показСтенки();
         List<String> у = MineProgress.показУзлы();
@@ -1188,7 +1188,7 @@ extends Screen {
         this.обвести(g, ур, ox - this.textRenderer.getWidth(ур) / 2 + 1, oy - 9, -8323296, а);
         int очки = MineProgress.очки();
         if (очки > 0) {
-            String тк = "Очки: " + очки;
+            String тк = "Điểm: " + очки;
             this.текст(g, тк, 356 - this.textRenderer.getWidth(тк), oy - 2, MineScreen.сАльфой(-8323296, а), true);
         }
     }
@@ -1897,23 +1897,23 @@ extends Screen {
             стр.add(new FightScreen.Строка(string, 0x55FFFF));
         }
         if ((в = this.вид(n)) == Вид.ЕСТЬ || this.взятие != null && this.взятие.n == n) {
-            стр.add(new FightScreen.Строка("Взято", 0x55FF55));
+            стр.add(new FightScreen.Строка("Đã mở", 0x55FF55));
         } else if (MineScreen.кирка(n)) {
-            стр.add(new FightScreen.Строка("Откроется сама, в шахте с тобой", 0x8A8A8A));
+            стр.add(new FightScreen.Строка("Tự mở khi đi khai mỏ cùng bạn", 0x8A8A8A));
         } else if (MineProgress.скоро(n.id())) {
-            стр.add(new FightScreen.Строка("Скоро", 0x8A8A8A));
+            стр.add(new FightScreen.Строка("Sắp ra mắt", 0x8A8A8A));
         } else if (в == Вид.МОЖНО) {
-            FightScreen.Строка строка = new FightScreen.Строка("Можно взять — нужно очко", 0xFFAA00);
-            строка.хвост = "твое";
-            строка.хвост2 = ". Нагибайся";
+            FightScreen.Строка строка = new FightScreen.Строка("Có thể mở — cần một điểm kỹ năng", 0xFFAA00);
+            строка.хвост = "của bạn";
+            строка.хвост2 = ". Cúi xuống nào";
             стр.add(строка);
         } else {
             Узел узел;
             if (this.заСтенкой(n.ст())) {
-                стр.add(new FightScreen.Строка("Откроется позже", 0x8A8A8A));
+                стр.add(new FightScreen.Строка("Sẽ mở sau", 0x8A8A8A));
             }
             if ((узел = MineScreen.предыдущий(n)) != null && !MineProgress.взят(узел.id())) {
-                стр.add(new FightScreen.Строка("Требуется навык: «" + узел.имя() + "»", 0x8A8A8A));
+                стр.add(new FightScreen.Строка("Yêu cầu kỹ năng: «" + узел.имя() + "»", 0x8A8A8A));
             }
         }
         return стр;

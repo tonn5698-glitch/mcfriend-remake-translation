@@ -1,0 +1,362 @@
+#FILE villager
+H1|# Dân làng
+T|Chào! Bán cá không? [взгляд испуг] [голос урон] BAO NHIÊU?!
+T|[взгляд прищур] Thật ra tôi không hiểu bạn muốn gì.
+T|Buôn bán sao rồi?
+T|Đánh hơi khắp nơi.
+T|Dân làng. Hay đổi nhé? Lấy cá đổi!
+T|[взгляд прищур] Bạn nghĩ tôi mua cái gậy này bằng 3 ngọc lục bảo à? Tôi đâu có điên! Giảm còn hai!
+T|[взгляд прищур] Bạn kỳ quá. [взгляд удивление] Tôi thích đấy!
+T|[взгляд прищур] Lại đây. Quan trọng lắm. Giấy tờ thì đúng hơn.
+#FILE walled_break
+H1|# Không mở: tự phá
+T|Thôi được! Tự tôi ra! [взгляд обида]
+T|Thế mà là bạn à! [взгляд обида]
+T|Tôi nhớ chuyện này. [взгляд обида]
+T|Xây kém quá, dễ vỡ! [взгляд прищур]
+T|Đừng nhờ tôi giúp sau này! [взгляд обида]
+T|Giận lâu đấy, biết chưa! [взгляд обида]
+T|Tự tôi cứu mình, vì bạn không muốn! [взгляд обида]
+T|Thế thì chơi với nhau làm gì! [взгляд обида]
+#FILE walled_refuse
+H1|# Bị nhốt, giận: không nghe «Đi theo tôi»
+T|Không đi. Bạn nhốt tôi mà.
+T|Nhốt rồi giờ gọi à?
+T|Để bạn nhốt tôi lần nữa à? Không.
+T|Đi một mình đi. Đi theo bạn nguy hiểm.
+T|Bạn chôn tôi xuống đất. Tôi không nói chuyện với bạn. Gần như vậy.
+T|Xin lỗi vì đã nhốt tôi trước đã.
+T|Không đi. Bạn lại nhốt tôi mất.
+T|Tôi nhớ bạn đã nhốt tôi thế nào.
+#FILE wandering_trader
+H1|# Thương nhân lang thang
+T|Chào! Bán cá không? [взгляд испуг] [голос урон] BAO NHIÊU?!
+T|[взгляд прищур] Thật ra tôi không hiểu bạn muốn gì.
+T|Buôn bán sao rồi?
+T|Đánh hơi khắp nơi.
+T|Dân làng. Hay đổi nhé? Lấy cá đổi!
+T|[взгляд прищур] Bạn nghĩ tôi mua cái gậy này bằng 3 ngọc lục bảo à? Tôi đâu có điên! Giảm còn hai!
+T|[взгляд прищур] Bạn kỳ quá. [взгляд удивление] Tôi thích đấy!
+T|[взгляд прищур] Lại đây. Quan trọng lắm. Giấy tờ thì đúng hơn.
+#FILE wood_ask_no
+H1|# Bạn không cho phép
+T|Không chặt. Tôi tìm cây khác. [взгляд обычный]
+T|Được rồi, của bạn đấy. [взгляд обычный]
+T|Được. Tôi đi tiếp. [взгляд обычный]
+T|Hiểu rồi. Của bạn thì tôi không chặt. [взгляд обычный]
+T|Được rồi, tôi tìm cây không ai trồng. [взгляд обычный]
+T|Được rồi, để nó lớn. [взгляд обычный]
+T|Không chặt đâu. Tìm chỗ xa hơn. [взгляд обычный]
+T|Vậy thì không chặt. [взгляд обычный]
+#FILE wood_ask_yes
+H1|# Bạn cho phép
+T|Hiểu rồi! [взгляд обычный] [тебе]
+T|Chặt cẩn thận. [взгляд обычный] [тебе]
+T|Cảm ơn! [взгляд обычный] [тебе]
+T|Thỏa thuận nhé. [взгляд обычный] [тебе]
+T|Được, tôi chặt. [взгляд обычный] [тебе]
+T|Được. Bạn tự cho phép đấy. [взгляд прищур] [тебе]
+T|Tốt. Tôi đi đây. [взгляд обычный] [тебе]
+T|Tôi làm ngay. [взгляд обычный] [тебе]
+#FILE wood_ask_yours
+H1|# Hỏi về cây của bạn
+T|Ở đây chỉ có cây của bạn. Chặt được không? [взгляд вопрос] [тебе]
+T|Chặt cây của bạn được không? [взгляд вопрос] [тебе]
+T|Chỉ còn cây bạn trồng. Chặt không? [взгляд вопрос] [тебе]
+T|Được chặt cây bạn trồng không? [взгляд вопрос] [тебе]
+T|Không có cây nào khác, chỉ có cây của bạn. Chặt nhé? [взгляд вопрос] [тебе]
+T|Cây của bạn lớn rồi. Tôi chặt được không? [взгляд вопрос] [тебе]
+T|Tôi không muốn chặt khi chưa hỏi. Chặt cây của bạn nhé? [взгляд вопрос] [тебе]
+T|Ở đây toàn cây của bạn. Cho phép không? [взгляд вопрос] [тебе]
+#FILE wood_axe_broke
+H1|# Rìu gãy, không có cái thay
+T|Rìu gãy rồi. Mang được bao nhiêu thì mang. [взгляд грусть] [тебе]
+T|Không có rìu thì không chặt tiếp được. [взгляд грусть] [тебе]
+T|Rìu hết rồi. Đây là phần tôi kịp làm. [взгляд грусть] [тебе]
+T|Rìu không chịu nổi. Xin lỗi. [взгляд грусть] [тебе]
+T|Rìu gãy rồi. Chặt bằng tay, được chừng này. [взгляд недовольный] [тебе]
+T|Có rìu rồi lại không có. [взгляд прищур] [тебе]
+T|Rìu hết trước cả cây. [взгляд прищур] [тебе]
+T|Đây. Tôi hết rìu rồi. [взгляд грусть] [тебе]
+#FILE wood_come_down
+H1|# Bạn ở trên cao, không ném tới — «xuống đi»
+T|Không ném tới được. Xuống đi, tôi đưa. [взгляд обычный] [тебе]
+T|Xuống đi, gỗ không ném tới được. [взгляд недовольный] [тебе]
+T|Xuống, tôi đưa tận tay. [взгляд обычный] [тебе]
+T|Từ đây không ném tới được. Xuống đi. [взгляд обычный] [тебе]
+T|Cao quá. Xuống lấy gỗ đi. [взгляд обычный] [тебе]
+T|Xuống đi! Tôi đợi ở đây. [взгляд радость] [тебе]
+T|Không tới được đâu. Lại đây. [взгляд обычный] [тебе]
+T|Xuống đi, nhé? Gỗ ở chỗ tôi. [взгляд вопрос] [тебе]
+#FILE wood_help_already
+H1|# Đang giúp, nhưng bạn đã nhờ «Lấy gỗ đi»
+T|Tôi đang giúp rồi mà! [взгляд удивление] [тебе]
+T|Chặt chặt, ngay bên bạn. [взгляд радость] [тебе]
+T|Đang giúp rồi! Cùng chặt. [взгляд радость] [тебе]
+T|Tôi đang chặt ngay đây. [взгляд обычный] [тебе]
+T|Tôi đang ở đây giúp mà. [взгляд удивление] [тебе]
+T|Thế tôi đang làm gì? [взгляд вопрос] [тебе]
+T|Đang giúp rồi, xem đi! [взгляд радость] [тебе]
+T|Không thấy à? Đang chặt đây. [взгляд прищур] [тебе]
+#FILE wood_help_far
+H1|# Đang giúp — cây ở xa
+T|Đằng kia có cây, lát tôi mang cho bạn nữa. [взгляд радость] [тебе]
+T|Đằng kia có cây! Sắp mang về. [взгляд радость] [тебе]
+T|Có cây ở đó. Lát nữa tôi về với gỗ. [взгляд обычный] [тебе]
+T|Thấy cây đằng kia. Mang cho bạn luôn. [взгляд радость] [тебе]
+T|Tôi đi đến đó rồi quay lại. [взгляд обычный] [тебе]
+T|Đừng lạc mất tôi, tôi đi lấy gỗ. [взгляд радость] [тебе]
+T|Ở đó có nhiều cây lắm. Lát tôi mang về. [взгляд радость] [тебе]
+T|Tôi chạy đằng kia. Gỗ đó nhé! [взгляд радость] [тебе]
+#FILE wood_help_ran_off
+H1|# Đang giúp, bạn chạy mất
+T|Tôi đi chặt cây, bạn chạy mất khỏi tôi. [взгляд обида] [тебе]
+T|Tìm được bạn rồi. Gỗ của bạn đây. [взгляд недовольный] [тебе]
+T|Bạn chạy đi đâu? Tôi đang mang gỗ mà! [взгляд вопрос] [тебе]
+T|Đuổi kịp rồi! Cầm gỗ đi. [взгляд радость] [тебе]
+T|Ồ, bạn đi xa quá. Đây, cầm. [взгляд обычный] [тебе]
+T|Đợi tôi chút chứ. Gỗ đây. [взгляд обида] [тебе]
+T|Bạn làm tôi lạc mất. Cầm gỗ đi. [взгляд недовольный] [тебе]
+T|Lần sau đợi tôi nhé. Gỗ của bạn đây. [взгляд недовольный] [тебе]
+#FILE wood_help_wait
+H1|# Đang giúp — hết cây, đợi bạn
+T|Hết cây rồi. Tôi ở đây, cạnh bạn. [взгляд обычный] [тебе]
+T|Tôi xong rồi. Chặt tiếp đi, tôi đợi. [взгляд радость] [тебе]
+T|Hết gỗ để chặt. Tôi đợi. [взгляд обычный] [тебе]
+T|Hết cây rồi. Chặt nốt đi, rồi tôi đưa gỗ. [взгляд обычный] [тебе]
+T|Chặt hết cây quanh đây rồi. Tôi đợi bạn. [взгляд радость] [тебе]
+T|Hết cây. Chặt xong đi, tôi đợi. [взгляд обычный] [тебе]
+T|Gỗ đang ở chỗ tôi. Chặt nốt đi, tôi đợi. [взгляд радость] [тебе]
+T|Chặt nốt đi, xong rồi tôi đưa gỗ đã chặt. [взгляд обычный] [тебе]
+#FILE wood_other_kind
+H1|# Không có loại cây của bạn gần đây
+T|Ở đây không có loại đó. Tôi mang loại khác. [взгляд обычный] [тебе]
+T|Không tìm được cây của bạn. Tôi lấy loại có sẵn. [взгляд обычный] [тебе]
+T|Loại khác được không? Tôi mang về. [взгляд вопрос] [тебе]
+T|Gần đây không có loại đó. Sẽ là loại khác. [взгляд обычный] [тебе]
+T|Không thấy cây của bạn. Tôi lấy cây bên cạnh. [взгляд обычный] [тебе]
+T|Loại đó không mọc quanh đây. Mang loại có sẵn. [взгляд обычный] [тебе]
+T|Sẽ có cây. Chỉ là không đúng loại. [взгляд прищур] [тебе]
+T|Không có cây của bạn ở đây. Cây là cây, thế thôi. [взгляд обычный] [тебе]
+#FILE wood_rain_hide
+H1|# Trốn dưới cây
+T|Đợi ở đây đã. [взгляд обычный]
+T|Dưới cây khô. Gần như vậy. [взгляд прищур]
+T|Ngồi đợi cho hết mưa. [взгляд недовольный]
+T|Nhà xa quá. Ngồi dưới lá vậy. [взгляд грусть]
+T|Ở đây hầu như không nhỏ giọt. [взгляд прищур]
+T|Đợi cho dịu đi đã. [взгляд обычный]
+T|Lá còn hơn không. [взгляд недовольный]
+T|Đợi đi. Mưa rồi sẽ tạnh. [взгляд обычный]
+#FILE wood_ran_out
+H1|# Hết cây — đưa hết những gì tìm được
+T|Không còn cây nào. Đây là những gì tôi tìm được. [взгляд грусть] [тебе]
+T|Hết rồi, cầm lấy tất cả. [взгляд обычный] [тебе]
+T|Cây đã hết ở đây. Đây là số có được. [взгляд грусть] [тебе]
+T|Ít hơn tôi muốn. Hết cây rồi. [взгляд грусть] [тебе]
+T|Chặt hết những gì tìm được rồi. [взгляд обычный] [тебе]
+T|Không mọc thêm nữa. Cầm lấy có bao nhiêu. [взгляд обычный] [тебе]
+T|Rừng hết rồi. Đây. [взгляд грусть] [тебе]
+T|Tất cả những gì quanh đây đều ở đây. [взгляд обычный] [тебе]
+#FILE bed_carry_follow
+H1|# Đang mang giường, bạn gọi «Đi theo tôi»
+T|Đợi chút, để tôi mang giường đã! [тебе]
+T|Đợi! Chỗ tôi có giường. [тебе]
+T|Đi! Nhưng trước hết là cái giường. [тебе]
+T|Tay đang bận. Mang giường xong tôi đến ngay. [тебе]
+T|Một giây! Giường không tự đi được. [тебе]
+T|Chắc chắn tôi sẽ đi. Chỉ cần đặt giường xuống. [тебе]
+T|Đuổi kịp ngay! Chỉ cần đặt giường xuống. [тебе]
+T|Giường trước, phiêu lưu sau. [тебе]
+T|Đừng đi xa quá! Tôi mang giường đây. [тебе]
+#FILE bed_villager
+H1|# Dân làng ngủ trên giường của Borya
+T|Này! Bạn là ai vậy? Đây là giường tôi!
+T|Dậy đi! Có người rồi!
+T|Về nhà ngủ của bạn đi!
+T|Giường người ta mà ngáy như ở nhà vậy.
+T|Dậy ngay! Đây không phải nhà trọ.
+T|Dân làng nằm giường tôi. Để tôi xử lý.
+T|Ai cho bạn vào đây vậy?
+T|Dậy!
+T|Bạn có nhà riêng mà! Về đó đi.
+#FILE fight_arrows_out
+H1|# Hết tên
+T|Hết tên rồi! [взгляд удивление]
+T|Hết cách bắn rồi. [взгляд недовольный]
+T|Ôi, mũi tên cuối cùng rồi. [взгляд грусть]
+T|Ống tên trống rỗng! [взгляд удивление]
+T|Ơ, hết tên thật rồi. [взгляд удивление]
+T|Bắn hết rồi. [взгляд обычный]
+T|Thôi, tôi lại gần. [взгляд прищур]
+T|Thiếu tên quá! [взгляд недовольный]
+T|Đáng lẽ phải lấy nhiều hơn. [взгляд грусть]
+#FILE iron_ask
+H1|# Xin sắt
+T|Cho tôi xin sắt với. Được không? [взгляд вопрос] [тебе]
+T|Bạn có sắt không? [взгляд вопрос] [тебе]
+T|Tôi cần sắt. Sắt thô cũng được, tôi tự nung. [взгляд обычный] [голос спокойно] [тебе]
+T|Tôi không có miếng sắt nào. Giúp tôi nhé? [взгляд грусть] [голос спокойно] [тебе] [железа нет]
+T|Tôi muốn làm đồ sắt. Cho tôi ít sắt nhé? [взгляд вопрос] [тебе]
+T|Tôi không có sắt chút nào. Giúp không? [взгляд грусть] [голос спокойно] [тебе] [железа нет]
+T|Có sắt dư không? Để tôi làm đồ. [взгляд вопрос] [тебе]
+T|Cho tôi ít sắt nhé? Tôi không quên ơn. [взгляд обычный] [голос спокойно] [тебе]
+T|Có sắt không? Tôi làm đồ tốt hơn. [взгляд вопрос] [тебе]
+#FILE mine_first_iron
+H1|# Sắt đầu tiên của mình
+T|Sắt! Sắt thật!
+T|Ồ, nặng. Không phải than đâu. [взгляд удивление]
+T|Sắt đầu tiên của tôi. Nhớ ngày này.
+T|Nhìn kìa, sắt! Tôi tự làm! [тебе]
+T|Cuốc đá làm được rồi!
+T|Sắt! Ngửi thử. Không có mùi gì. [взгляд удивление]
+T|Sắt đầu tiên! Tôi cảm thấy kim cương ở phía trước.
+T|Thấy chưa? Sắt! Tôi khai thác được! [тебе]
+T|Lạnh quá. Nhưng là của tôi.
+#FILE mine_huge_cave_first
+H1|# Hang khổng lồ lần đầu
+T|Ồ, hang lớn quá! [впервые]
+T|Không thấy tường đâu cả! [впервые]
+T|Cột đá cao thật! [впервые]
+T|Ôi, rộng quá! [впервые]
+T|Ơ, tôi không thấy trần luôn. [впервые]
+T|Lớn thế mà ở dưới lòng đất! [впервые]
+T|Tôi thấy hơi bất an, rộng quá. [впервые] [взгляд настороженный]
+T|Nhìn kìa, cái hang to thế! [тебе] [впервые]
+T|Rộng thênh thang! [впервые] [взгляд радость] [голос радость]
+#FILE mine_rails
+H1|# Đường ray trong hầm mỏ bỏ hoang
+T|Không biết đường ray này dẫn đi đâu nhỉ?
+T|Ngày xưa người ta đi trên đó à?
+T|Đi theo đường ray không? Biết đâu tìm được gì. [тебе]
+T|Ngày xưa đường ray này từng chở quặng. [взгляд обычный] [голос спокойно]
+T|Nếu đi theo đường ray thì sẽ đến đâu? [тебе]
+T|Đường ray dẫn sâu xuống dưới. [взгляд настороженный] [голос спокойно]
+T|Ước gì được đi thử trên đó! [взгляд радость] [голос радость]
+T|Chỗ đường ray kết thúc chắc có điều thú vị nhất. [взгляд радость] [голос радость]
+T|Chắc đâu đó là cuối hầm mỏ. [взгляд обычный] [голос спокойно]
+#FILE walled_wood_refuse
+H1|# Bị nhốt, giận: từ chối «Lấy gỗ đi»
+T|Bạn nhốt tôi, rồi còn bắt tôi mang gỗ à? [взгляд обида]
+T|Tự chặt đi. [взгляд злость]
+T|Gỗ này rồi bạn lại nhốt tôi nữa. [взгляд обида]
+T|Tôi vừa mới đào ra thôi. [взгляд обида]
+T|Gỗ sau chuyện đó à? Không. [взгляд злость]
+T|Gỗ cho bạn á? Rồi bạn lại chôn tôi nữa à? [взгляд обида]
+T|Không đi. Lỡ bạn lại chôn tôi thì sao. [взгляд обида]
+T|Cây nào? Tôi còn chưa hết giận chuyện đó. [взгляд злость]
+T|Xin lỗi trước. Rồi nói chuyện cây. [взгляд обида]
+#FILE water_out
+H1|# Vừa ra khỏi nước
+T|Tôi. GHÉT. NƯỚC.
+T|Lông hôm nay sẽ có mùi...
+T|Sao có hồ nước mà không có hồ sữa nhỉ?
+T|Thậm chí cá cũng không bắt được.
+T|Ừ...
+T|Tôi ghét nước đến thế nào.
+T|Nước lạnh quá.
+T|Ướt quá...
+T|Tôi không đáng phải chịu thế này.
+#FILE woke_wet
+H1|# Trời mưa khi đang ngủ
+T|Đêm qua mưa à? Tôi ướt sũng.
+T|Thức dậy trong vũng nước. Chào buổi sáng.
+T|Sao tôi ướt vậy? À, mưa.
+T|Ngủ say như chết. Ướt như chết.
+T|Đêm qua có ai tưới tôi bằng xô không?
+T|Phải có mái trên giường.
+T|Lông ướt. Buổi sáng thế này thì tệ.
+T|Không nghe thấy gì. Nhưng hiểu hết rồi.
+T|Mưa đến không xin phép. Ngay trên giường.
+#FILE wood_axe_got
+H1|# Bạn ném rìu
+T|Cảm ơn! Giờ làm nhanh. [взгляд радость] [тебе]
+T|Cảm ơn! [взгляд радость] [тебе]
+T|Thế mới đúng! [взгляд радость] [тебе]
+T|Rìu tốt quá. Cảm ơn! [взгляд удивление] [тебе]
+T|Thế này mới được! [взгляд радость] [тебе]
+T|Có rìu vui hơn. [взгляд радость] [тебе]
+T|Bắt được rồi! Đi chặt đây. [взгляд радость] [тебе]
+T|Cảm ơn! Nhưng tôi sẽ không trả lại đâu. [взгляд прищур] [тебе]
+T|Cảm ơn nhiều lắm! [взгляд радость] [тебе]
+#FILE wood_help_start
+H1|# Bắt đầu chặt cây bên cạnh
+T|Cái này tôi lấy. [взгляд обычный]
+T|Cây này là của tôi! [взгляд радость]
+T|Chặt cây bên cạnh. [взгляд обычный]
+T|Cây đó là của tôi nhé. [взгляд прищур]
+T|Tôi lấy cái này. [взгляд обычный]
+T|Ai nhanh hơn? [взгляд прищур]
+T|Cây của tôi là cây kia, bên cạnh. [взгляд обычный]
+T|Bắt đầu! [взгляд радость]
+T|Được rồi, bắt đầu nào. [взгляд радость]
+#FILE wood_rain_refuse
+H1|# Mưa — từ chối
+T|Trời mưa đấy! [взгляд удивление] [тебе]
+T|Thời tiết này à? Không đời nào. [взгляд недовольный] [тебе]
+T|Không đi dầm mưa đâu. Hết mưa thì nhắc tôi. [взгляд недовольный] [тебе]
+T|Mưa rồi. Tôi ngồi nhà thì hơn. [взгляд обычный] [тебе]
+T|Mưa tạnh tôi chặt. [взгляд обычный] [тебе]
+T|Không đi dưới mưa đâu. [взгляд недовольный] [тебе]
+T|Bạn thấy đấy, trời đang đổ nước xuống! [взгляд удивление] [тебе]
+T|Không. Tôi không thích ướt. [взгляд недовольный] [тебе]
+T|Hết mưa rồi hãy nhờ. [взгляд обычный] [тебе]
+#FILE wood_resume
+H1|# Tỉnh dậy — tiếp tục chặt
+T|Vậy là tôi dừng ở đâu nhỉ... [взгляд вопрос]
+T|Đi chặt tiếp đây. [взгляд обычный]
+T|Sáng rồi. Cây đang đợi. [взгляд обычный]
+T|Làm nốt việc đã bắt đầu. [взгляд обычный]
+T|Cây hôm qua không tự chặt xong được. [взгляд прищур]
+T|Thôi, làm việc đi. [взгляд радость]
+T|Ngủ đủ rồi. Giờ chặt tiếp. [взгляд радость]
+T|Tôi nhớ chuyện củi. [взгляд обычный]
+T|Sáng rồi! Tiếp tục nào. [взгляд радость]
+#FILE angry_refuse
+H1|# Giận — «Đi theo tôi» không nghe
+T|Không đi. Tôi đang giận bạn.
+T|Không. Tự đi.
+T|Với bạn à? Sau chuyện đó? Không.
+T|Tôi giận rồi. Không đi đâu cả.
+T|Đi tìm người khác đi.
+T|Xin lỗi trước đã. Rồi nói chuyện sau.
+T|Không, không, không. Đừng xin nữa.
+T|Tôi đang giận. Người giận không đi đâu.
+T|Bạn đã đánh tôi. Tôi không đi với bạn.
+T|Nghĩ rồi. Không.
+#FILE bed_changed_here
+H1|# Đến nơi thì giường không còn là của mình
+T|Hm. Giường này không còn là của tôi.
+T|Đến nơi mà nó không còn là của tôi nữa.
+T|Có vẻ giờ là giường của bạn. [тебе]
+T|Thôi. Tôi về giường của mình.
+T|Giường tôi... từng là của tôi.
+T|Ơ. Không phải giường này.
+T|Chỗ tôi bị người khác chiếm. Thôi, giờ tôi có cái khác.
+T|Đi nhầm chỗ. Chuyện thường.
+T|Giường này không còn là của tôi nữa. Nhớ rồi.
+T|Thôi, đi công cốc rồi.
+#FILE bed_changed_way
+H1|# Đi đến giường, nhưng nó không còn là của mình
+T|Khoan. Giờ tôi có giường khác à?
+T|Ơ. Hình như tôi đi nhầm.
+T|Đổi ý à? Thôi, đi giường khác. [тебе]
+T|Không phải của tôi nữa à? Thôi cũng được.
+T|Tôi đi đâu thế nhỉ... À, phải rồi. Giường mới.
+T|Đi mãi đến giường của mình, mà nó không còn là của tôi nữa.
+T|Đổi giường cho tôi à? Báo trước chứ. [тебе]
+T|Quay lại. Tôi có giường mới.
+T|Thôi, khác thì khác.
+T|Suýt nữa nằm nhầm giường người khác.
+#FILE bed_wet
+H1|# Ngủ dưới mưa — không có mái
+T|Giường ướt. Tôi cũng ướt. Mọi thứ đều ướt.
+T|Ai đặt giường ngoài trời vậy?
+T|Ngủ như cá. Dưới nước.
+T|Có mái trên giường thì tốt. Dù chỉ là mái nhỏ.
+T|Gối ướt. Ác mộng ban đêm của tôi.
+T|Thôi, ngủ trong vũng nước. Ngầu nhé.
+T|Sáng dậy sẽ có mùi đầm lầy.
+T|Có mái thì tốt quá. Chỉ cái mái đơn giản. Tôi xin nhiều không?
+T|Giường tốt nhưng ướt.
+T|Đây không phải giường, mà là bể cá.

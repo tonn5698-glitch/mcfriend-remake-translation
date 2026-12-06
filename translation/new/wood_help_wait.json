@@ -1,0 +1,15 @@
+{
+  "_source": "assets/assets/mcfriend/lines/wood_help_wait.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Đang giúp — hết cây, đợi bạn",
+    "L4": "Hết cây rồi. Mình ở đây, cạnh bạn. [взгляд обычный] [тебе]",
+    "L5": "Mình xong rồi. Chặt tiếp đi, mình đợi. [взгляд радость] [тебе]",
+    "L6": "Hết gỗ để chặt. Mình đợi. [взгляд обычный] [тебе]",
+    "L7": "Hết cây rồi. Chặt nốt đi, rồi mình đưa gỗ. [взгляд обычный] [тебе]",
+    "L8": "Chặt hết cây quanh đây rồi. Mình đợi bạn. [взгляд радость] [тебе]",
+    "L9": "Hết cây. Chặt xong đi, mình đợi. [взгляд обычный] [тебе]",
+    "L10": "Gỗ đang ở chỗ mình. Chặt nốt đi, mình đợi. [взгляд радость] [тебе]",
+    "L11": "Chặt nốt đi, xong rồi mình đưa gỗ đã chặt. [взгляд обычный] [тебе]"
+  }
+}

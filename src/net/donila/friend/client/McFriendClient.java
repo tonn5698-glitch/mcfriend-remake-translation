@@ -24,6 +24,8 @@ import net.donila.friend.client.WalkerRenderer;
 import net.donila.friend.client.WalkerWatch;
 import net.donila.friend.client.okno.ОкноБориКлиент;
 import net.donila.friend.client.skills.SkillsScreen;
+import net.donila.friend.client.GuiLanguage;
+import net.donila.friend.talk.LangPick;
 import net.donila.friend.mind.Settings;
 import net.donila.friend.client.wheel.WheelScreen;
 import net.donila.friend.client.ВерстакПризрак;
@@ -98,11 +100,14 @@ implements ClientModInitializer {
         }
         System.out.println("[Боря] Окно навыков синхронизировано с открытыми ступенями");
         if (client.player != null) {
-            client.player.sendMessage((Text)Text.literal("Показаны только уже открытые навыки (/показать_навыки)"), false);
+            client.player.sendMessage((Text)Text.literal("Chỉ hiển thị các kỹ năng đã mở (/show_skills)"), false);
         }
     }
 
     public void onInitializeClient() {
+        ClientPlayNetworking.registerGlobalReceiver(LangPick.TYPE, (packet, context) ->
+            context.client().execute(() -> GuiLanguage.set(packet.lang())));
+
         EntityRendererRegistry.register(ModEntities.FRIEND, FriendRenderer::new);
         EntityRendererRegistry.register(ModEntities.WALKER, WalkerRenderer::new);
         EntityRendererRegistry.register(ModEntities.BORYA, BoryaRenderer::new);
@@ -174,7 +179,7 @@ implements ClientModInitializer {
                 s.lowGraphics = !s.lowGraphics;
                 s.save();
                 if (client.player != null) {
-                    client.player.sendMessage((Text)Text.literal(s.lowGraphics ? "Лёгкая графика: ВКЛ" : "Лёгкая графика: ВЫКЛ"), false);
+                    client.player.sendMessage((Text)Text.literal(s.lowGraphics ? "Đồ họa nhẹ: BẬT" : "Đồ họa nhẹ: TẮT"), false);
                 }
             }
         });
@@ -220,11 +225,7 @@ implements ClientModInitializer {
                 int режим = PlacedRenderer.toggle();
                 if (client.player == null) continue;
                 ClientPlayerEntity clientPlayerEntity = client.player;
-                clientPlayerEntity.sendMessage((Text)Text.literal((String)(switch (режим) {
-                    case 1 -> "[дом] поставленное игроком";
-                    case 2 -> "[дом] примерная зона";
-                    default -> "[дом] скрыто";
-                })), true);
+                clientPlayerEntity.sendMessage((Text)Text.literal((String)(GuiLanguage.houseMode(режим))), true);
             }
             PlacedRenderer.tick(client);
             while (toggleRoute != null && toggleRoute.wasPressed()) {
@@ -233,20 +234,20 @@ implements ClientModInitializer {
                 if (client.player == null) continue;
                 ClientPlayerEntity clientPlayerEntity = client.player;
                 clientPlayerEntity.sendMessage((Text)Text.literal((String)(switch (mode) {
-                    case 1 -> "[маршрут] плитки";
-                    case 2 -> "[маршрут] плитки с номерами";
-                    default -> "[маршрут] выключено";
+                    case 1 -> "[đường đi] ô đánh dấu";
+                    case 2 -> "[đường đi] ô đánh số";
+                    default -> "[đường đi] đã tắt";
                 })), true);
             }
             while (togglePaths != null && togglePaths.wasPressed()) {
                 PathDebugRenderer.toggle();
                 if (client.player == null) continue;
-                client.player.sendMessage((Text)Text.literal((String)(PathDebugRenderer.isEnabled() ? "[маршруты] показ включён" : "[маршруты] показ выключен")), true);
+                client.player.sendMessage((Text)Text.literal((String)(PathDebugRenderer.isEnabled() ? "[đường đi] đã bật hiển thị" : "[đường đi] đã tắt hiển thị")), true);
             }
             while (toggleEyes != null && toggleEyes.wasPressed()) {
                 EyesDebugRenderer.toggle();
                 if (client.player == null) continue;
-                client.player.sendMessage((Text)Text.literal((String)(EyesDebugRenderer.isEnabled() ? "[глаза] показ фильтров включён" : "[глаза] показ фильтров выключен")), true);
+                client.player.sendMessage((Text)Text.literal((String)(EyesDebugRenderer.isEnabled() ? "[mắt] đã bật bộ lọc tầm nhìn" : "[mắt] đã tắt bộ lọc tầm nhìn")), true);
             }
         });
         WorldRenderEvents.AFTER_ENTITIES.register(FrameMeter::frame);

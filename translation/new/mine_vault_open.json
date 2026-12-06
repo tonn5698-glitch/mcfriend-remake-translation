@@ -1,0 +1,12 @@
+{
+  "_source": "assets/assets/mcfriend/lines/mine_vault_open.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Bạn mở hầm chứa bằng chìa khóa",
+    "L4": "Mở được rồi! Có gì bên trong vậy? [тебе] [взгляд вопрос] [голос вопрос]",
+    "L5": "Ồ, mở được rồi! [тебе]",
+    "L6": "Chìa khóa vừa! [тебе]",
+    "L7": "Công sức không uổng! [тебе]",
+    "L8": "Được rồi! [тебе]"
+  }
+}

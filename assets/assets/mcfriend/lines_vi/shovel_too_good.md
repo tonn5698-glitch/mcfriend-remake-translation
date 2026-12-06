@@ -1,0 +1,17 @@
+# Một cái xẻng vượt quá sức của tôi
+взгляд вопрос
+1. Tôi chưa thể làm điều đó. Giữ nó lại. [взгляд вопрос] [тебе]
+2. Làm thế nào để đào một cái gì đó như thế? Giữ nó bây giờ. [взгляд вопрос] [тебе]
+3. Tôi vẫn đang đào bằng tay. Đây nhé. [взгляд обычный] [тебе] [деревянная]
+4. Tôi thậm chí còn chưa biết cách làm gỗ. Đây nhé. [взгляд грусть] [тебе] [деревянная]
+5. Đây có phải là một cái xẻng không? Tôi tưởng đó là một loại gậy nào đó. Đây nhé. [взгляд удивление] [тебе] [деревянная]
+6. Cục đá? Thật nặng nề. Giữ nó lại. [взгляд удивление] [тебе] [каменная]
+7. Tôi sẽ lấy đá đập vào chân mình. Đây nhé. [взгляд испуг] [тебе] [каменная]
+8. Sắt? Điều này là dành cho những người có thể. Đây nhé. [взгляд обычный] [тебе] [железная]
+9. Cái xẻng đẹp đấy. Nhưng tôi vẫn là một kẻ đào bới tồi. Đây nhé. [взгляд грусть] [тебе] [железная]
+10. Vàng? Thật đáng tiếc khi đào đất như vậy. Đây nhé. [взгляд прищур] [тебе] [золотая]
+11. Thật sáng bóng! Tôi sợ làm xước nó. Giữ nó lại. [взгляд испуг] [тебе] [золотая]
+12. Kim cương? Còn quá sớm để tôi tìm hiểu điều này. Đây nhé. [взгляд удивление] [тебе] [алмазная]
+13. Bạn đang làm gì thế? Kho báu kim cương chỉ để được đào. Đây nhé. [взгляд удивление] [тебе] [алмазная]
+14. Một cái xẻng từ địa ngục? Tôi sợ với cô ấy. Đây nhé. [взгляд испуг] [тебе] [незеритовая]
+15. Chỉ có bậc thầy mới đào được như thế này. Đây nhé. [взгляд прищур] [тебе] [незеритовая]

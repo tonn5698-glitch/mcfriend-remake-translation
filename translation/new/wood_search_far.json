@@ -1,0 +1,14 @@
+{
+  "_source": "assets/assets/mcfriend/lines/wood_search_far.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Gần đây không có cây — tìm xa hơn",
+    "L4": "Ở đây trống trơn. Mình đi xa hơn. [взгляд обычный]",
+    "L5": "Không có cây. Mình đi tìm rừng. [взгляд обычный]",
+    "L6": "Không có cây nào gần đây. Mình đi đến rừng. [взгляд обычный]",
+    "L7": "Phải đi dạo một vòng rồi. [взгляд недовольный]",
+    "L8": "Rừng xa quá. Mình sẽ về muộn. [взгляд недовольный]",
+    "L9": "Ở đây trống quá. Mình tìm tiếp. [взгляд обычный]",
+    "L10": "Không sao, mình chạy tới rừng. [взгляд недовольный]"
+  }
+}

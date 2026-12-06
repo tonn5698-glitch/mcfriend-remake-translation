@@ -1,0 +1,370 @@
+#FILE frog
+H1|# Ếch
+T|Ếch.
+T|Ộp.
+T|Ếch kỳ lạ. Tôi không hiểu chúng.
+T|Ộp ộp.
+T|Ếch. Buồn cười.
+T|Ở đầm lầy thì nhiều lắm.
+T|Ếch ăn côn trùng chứ, đâu ăn cá...
+T|Cứ cho là ộp đi.
+#FILE fuse
+H1|# Thuốc nổ bị châm — đang cháy
+T|BẠN LÀM GÌ VẬY?! [тебе]
+T|CHẠY ĐI! [тебе]
+T|KHÔNG KHÔNG KHÔNG KHÔNG!
+T|Nó xèo xèo! NÓ XÈO XÈO!
+T|Tôi đi đây! Tự lo đi! [тебе]
+T|Bạn điên à?! [тебе]
+T|Mẹ ơi... ý tôi là... CHẠY!
+T|TẠI SAO?!? Chẳng buồn cười chút nào!
+#FILE glow_squid
+H1|# Mực phát sáng
+T|CÁI GÌ VẬY?! NÓ PHÁT SÁNG À? [впервые] [взгляд испуг] [голос урон]
+T|Ồ, hay quá.
+T|Đẹp thật.
+T|Tôi chưa từng thấy cái này.
+T|Đẹp quá.
+T|Nó có phóng xạ không nhỉ?
+T|Mực này cũng phát sáng khi phun mực à?
+T|Như đèn lồng. Nhưng biết bơi.
+#FILE goat
+H1|# Dê
+T|Dê.
+T|Con này húc được đấy.
+T|Kỳ quặc.
+T|Thấy sừng không? Tôi đứng xa ra.
+T|Dê. Tôi nể.
+T|Đôi khi kêu to đến mức ù tai.
+T|Cứ chui vào chỗ không nên chui.
+T|Hình như cũng có sữa. Nhưng thôi, không dám đâu...
+#FILE horse
+H1|# Ngựa
+T|Ngựa. Từng có con đá tôi. Đau. [взгляд прищур] [голос ворчит] [тебе]
+T|Cưỡi thử thì hay đấy. Nhưng tôi không biết, mà cũng chẳng muốn. Thôi kệ.
+T|Khỏe. Khỏe lắm.
+T|Cưỡi nó thì tôi không làm đâu. [взгляд прищур] [голос ворчит]
+T|Ngựa. Đẹp quá.
+T|Bờm đẹp quá!
+T|Chắc nhanh lắm nhỉ.
+T|Thích táo. Lạ thật. Cá vẫn ngon hơn...
+#FILE hunger_fetch_refuse_wall
+H1|# «Tìm đồ ăn»: giận vì bị nhốt, từ chối
+T|Bạn nhốt tôi lại. Tự đi tìm đồ ăn đi. [тебе]
+T|Không muốn. Bạn nhốt tôi mà. [тебе]
+T|Nhốt tôi, giờ lại nhờ? [тебе] [взгляд злость] [голос злой]
+T|Không. Tôi buồn. [тебе]
+T|Tự đi đi. Lỡ bạn nhốt tôi lần nữa thì sao. [тебе]
+T|Không đi, cho đến khi bạn xin lỗi. [тебе]
+T|Có thể sau. Giờ tôi đang giận. [тебе]
+T|Thôi không. Tự đi. [тебе]
+#FILE iron_golem
+H1|# Golem sắt
+T|Golem. To quá! Ngầu thật.
+T|To lớn. Bằng sắt.
+T|Bạn nghĩ mình là người mạnh nhất ở đây à? Có thể đúng thật.
+T|Trong người nó nhiều sắt quá!
+T|Golem. Tốt nhất đừng chọc nó.
+T|Nếu tôi ăn nhiều cá thì có thành như vậy không?
+T|Oai ghê.
+T|Của mình à. Chắc vậy.
+#FILE llama
+H1|# Lạc đà llama
+T|Llama.
+T|Chỉ đừng nhổ tôi nhé! [взгляд испуг] [голос урон]
+T|Hừm, phì.
+T|Bạn chưa tìm được thương nhân của mình à.
+T|Llama. Tôi nể.
+T|Họ dễ thương. Nhưng nhổ thì không dễ thương nữa.
+T|Nhìn từ trên xuống. Nghĩa đen luôn.
+T|Tôi từng thi nhìn chằm chằm với llama. Thua vì nó nhổ. Hình như không đúng luật. Nhưng tôi không chắc [тебе]
+#FILE mine_breeze_first
+H1|# Gió lốc lần đầu
+T|Ồ, nó thổi gió! [впервые]
+T|Suýt nữa thì bị thổi bay! [впервые]
+T|Cơn lốc gì thế này?! [впервые]
+T|Gió dưới lòng đất à? Từ đâu ra?! [впервые]
+T|Ui, giữ chắc nhé, nó thổi bay! [тебе] [впервые]
+T|Nó ném gió vào người! [впервые]
+T|Lông tôi dựng hết lên vì gió này! [впервые]
+T|Quái lạ, cả con toàn gió! [впервые]
+#FILE mine_canyon_lava
+H1|# Dung nham dưới đáy hẻm núi
+T|Dưới kia có dung nham! [тебе]
+T|Cẩn thận, dưới đáy có dung nham! [тебе]
+T|Nhìn kìa, dưới đều là dung nham! [тебе]
+T|Chỗ đó không được xuống, có dung nham. [тебе]
+T|Ồ, dưới đáy dung nham phát sáng! [тебе] [взгляд удивление]
+T|Đừng ngã, dưới có dung nham! [тебе]
+T|Dưới kia nóng lắm, tôi thấy dung nham. [тебе]
+T|Dung nham bên dưới! Tránh xa mép ra. [тебе]
+#FILE mine_dripstone_first
+H1|# Hang đá vôi lần đầu
+T|Ồ, băng đá! Nhưng là đá. [впервые]
+T|Nhìn kìa, từ trần có đá treo xuống. Chắc đông lại rồi. [тебе] [впервые]
+T|Giống miệng ai đó quá. Răng trên, răng dưới. [впервые] [взгляд настороженный] [голос спокойно]
+T|Nhọn quá. Không nên đứng dưới chúng. [впервые] [взгляд настороженный] [голос спокойно]
+T|Băng đá! Ồ! [впервые]
+T|Ở đây còn nhỏ giọt nữa. Nghe không? Tí tách. [тебе] [впервые] [взгляд радость]
+T|Không biết chúng mọc mất bao năm nhỉ? [впервые] [взгляд вопрос] [голос вопрос]
+T|Không thể tin được! Như thể cả hang đang tan chảy. [впервые]
+#FILE mine_end_dragon_won
+H1|# Bạn đã đánh bại rồng
+T|Hoan hô! Bạn đánh bại rồng rồi! [тебе]
+T|Bạn về rồi! Rồng không còn nữa à? Hoan hô! [тебе]
+T|Bạn đánh bại rồng rồi! Tôi biết bạn làm được! [тебе]
+T|Rồng không còn nữa! Bạn dũng cảm nhất thế gian! [тебе]
+T|Bà phù thủy kể về con rồng ở Cõi. Và bạn đã đánh bại nó! [тебе]
+T|Hoan hô! Chúng ta thắng rồi! Ừ, bạn thắng. Nhưng tôi đã chờ! [тебе]
+T|Tôi lo cho bạn quá! Vậy mà bạn đánh bại rồng! [тебе]
+T|Con rồng ấy thế nào? To lắm à? [тебе] [взгляд вопрос] [голос вопрос]
+#FILE mine_end_portal_open
+H1|# Cổng vào Cõi đã mở
+T|Cổng không cho tôi đi... Tôi sẽ đợi bạn ở nhà. [тебе] [дом]
+T|Tôi không được đi đâu. Bạn đi thì tôi về nhà. [тебе] [дом]
+T|Tôi không đi cùng được... Về nhanh nhé. [тебе]
+T|Cổng không cho tôi vào. Đợi bạn ở nhà! [тебе] [дом]
+T|Tôi không đi được. Sẽ đợi bạn. [тебе]
+T|Bạn đi một mình à? Về nhanh nhé. [тебе]
+T|Nếu bạn vào đó, tôi sẽ về nhà. [тебе] [дом]
+T|Tôi không có đường đến đó... Chỉ cần về là được, nhé? [тебе]
+#FILE mine_lush_first
+H1|# Hang rậm rạp lần đầu
+T|Ồ! Ở đây như vườn vậy! [тебе] [впервые]
+T|Ồ, dưới lòng đất mà có hoa mọc! [впервые]
+T|Nhìn kìa, phát sáng! Là quả mọng à? [тебе] [впервые] [взгляд вопрос] [голос вопрос]
+T|Đẹp thật... Còn không muốn đi nữa. [впервые] [взгляд радость]
+T|Rêu ở đây như thảm vậy. Mềm quá. [впервые] [взгляд радость]
+T|Trong vườn của bà chủ tôi chưa từng có cái này. [впервые] [взгляд радость]
+T|Dưới lòng đất mà xanh hơn trên mặt đất! [впервые]
+T|Hang đẹp thật! Sống ở đây được đấy. [впервые]
+#FILE mine_nether_portal_lit
+H1|# Bạn đã thắp cổng xuống địa ngục
+T|Tôi không vào được... Tôi sẽ đợi bạn. [тебе]
+T|Cổng không cho tôi vào. Về nhanh nhé! [тебе]
+T|Tôi không được đi đâu. Tôi sẽ đợi. [тебе]
+T|Bạn đi một mình à? [тебе]
+T|Tôi không vào được. Chỉ đừng ở lại lâu quá! [тебе]
+T|Về sống sót nhé. [тебе]
+T|Tiếc quá, tôi không đi cùng bạn được. [тебе]
+T|Cẩn thận ở đó, dưới địa ngục. [тебе]
+#FILE mine_ruined_portal
+H1|# Cổng đổ nát
+T|Đây là cổng vào địa ngục bị vỡ. Tôi không được vào. [взгляд грусть]
+T|Cổng địa ngục cũ... May là nó hỏng rồi.
+T|Cổng địa ngục! Kể cả hỏng tôi cũng không thích.
+T|Cổng địa ngục... Tôi không được qua cổng như thế này. [взгляд грусть]
+T|Cổng hỏng rồi. Đừng sửa nó nhé. [тебе] [взгляд вопрос] [голос вопрос]
+T|Bà chủ nói, qua những cổng như vầy là đi xuống địa ngục. [взгляд обычный]
+T|Đây là cổng địa ngục, nhưng vỡ rồi.
+T|Cổng như vậy không dành cho tôi. [взгляд грусть]
+#FILE mine_shrieker
+H1|# Khối hú (shrieker)
+T|Tôi không thích cái này... Nói nhỏ thôi. [тебе]
+T|Cái gì đây? Đi nhẹ nhàng thôi. [тебе]
+T|Thứ này ghê quá... Nhỏ tiếng thôi. [тебе]
+T|Suỵt... Tôi thấy nó như đang nghe chúng ta. [тебе]
+T|Thứ lạ thật. Tốt nhất đừng ồn gần nó. [тебе]
+T|Tôi lông dựng hết lên vì nó... Nhỏ tiếng. [тебе]
+T|Đi vòng qua thứ này nhẹ nhàng thôi. [тебе]
+T|Không biết nó là gì, nhưng tốt nhất đừng ồn. [тебе]
+#FILE mine_solo_go
+H1|# «Đi hầm mỏ»: đồng ý và đi
+T|Đi đây. Đợi tôi với quặng! [тебе]
+T|Hầm mỏ à? Tôi đi ngay. [тебе]
+T|Được, tôi đào. [тебе]
+T|Tôi đi vào hầm mỏ của mình. [тебе]
+T|Được! Tôi sẽ mang về những gì tìm được. [тебе] [взгляд радость]
+T|Có cuốc rồi, tôi đi đây. [тебе]
+T|Đi đào đây. Sắp về thôi. [тебе]
+T|Thợ mỏ Borya sẵn sàng làm việc. [тебе] [взгляд радость]
+#FILE mine_warden
+H1|# Warden xuất hiện
+T|Chạy đi, nhanh lên! [тебе]
+T|Cái gì vậy?! Đi thôi! [тебе]
+T|Im lặng... Đi thôi trước khi nó tìm thấy chúng ta. [тебе]
+T|Nó đến đây rồi! Chạy đi! [тебе]
+T|Đừng ồn... Đi nhẹ nhàng thôi. [тебе]
+T|Nó to thật... Đi thôi! [тебе]
+T|Nhanh lên, đi thôi! [тебе]
+T|Tôi sợ quá, đi đi! [тебе]
+#FILE mooshroom
+H1|# Bò nấm
+T|Trên lưng nó là cái gì thế? Thật sự là sao vậy? [впервые]
+T|Bò nấm. Điên thật.
+T|Cái này cũng tính là bò à? [один раз]
+T|Lần đầu tôi thấy kiểu này. Thật ra cũng không hẳn là lần đầu... [уже видел]
+T|Nấm mọc trên lưng bò kiểu gì vậy?
+T|Vắt sữa được không ta?
+T|Đỏ quá nhỉ.
+T|MuuuuHài! HE-HE! Tôi tự nghĩ ra đấy. [тебе]
+#FILE mule
+H1|# La
+T|La.
+T|Con lai. Nhưng khỏe.
+T|Chở hàng được.
+T|La. Chăm chỉ.
+T|Nhìn thản nhiên quá.
+T|Chẳng gì làm nó ngạc nhiên được.
+T|Đứng yên đó thôi.
+T|Con vật tốt.
+#FILE ocelot
+H1|# Mèo rừng (ocelot)
+T|Mèo rừng.
+T|Mèo rừng hoang dã.
+T|Mèo rừng đẹp quá.
+T|Có mèo rừng kìa. Họ hàng của tôi! Tôi chắc chắn.
+T|Mèo đốm nhỏ.
+T|Có mèo rừng! Không cho cá đâu. Có cá thì tôi ăn rồi.
+T|Mèo rừng! Có mèo rừng kìa! Đừng làm nó sợ!
+T|Ôi trời! Mèo rừng!
+#FILE on_fire
+H1|# Đang cháy
+T|Cháy! Cháy!
+T|Ái-ái-ái! Lông cháy rồi!
+T|Nóng! Nước! Đâu có nước?!
+T|Đuôi! Đuôi cháy rồi!
+T|Ái! Chân bỏng rồi!
+T|Cứu tôi! Tôi đang cháy! [тебе]
+T|Dập lửa cho tôi! Nhanh! [тебе]
+T|Nóng quá! Nóng lắm!
+#FILE panda
+H1|# Gấu trúc
+T|Gấu trúc.
+T|[взгляд прищур] [голос ворчит] Mập, lười. [взгляд удивление] [голос спокойно] Đẹp.
+T|Ăn tre không?
+T|Gấu trúc. Dễ thương.
+T|Gấu trúc. Hiếm khi gặp.
+T|Đây là con gái hay con trai nhỉ?
+T|Gấu thì có thích cá không? Đều là gấu mà.
+T|Mắt buồn quá.
+#FILE parrot
+H1|# Vẹt
+T|Vẹt!
+T|Buồn cười ghê.
+T|Không thích vẹt lắm. Chúng giống gà. Nhưng vẹt... [взгляд прищур] [голос ворчит]
+T|Nói chung tôi không thích chim lắm. [взгляд прищур] [голос ворчит]
+T|Bay đi! [взгляд прищур] [голос ворчит]
+T|Vẹt. Hiếm khi thấy.
+T|Bánh quy thì không được cho nó. Chắc chắn không được.
+T|Nó kêu chí chóe khó chịu. [взгляд прищур] [голос ворчит]
+#FILE pig
+H1|# Lợn
+T|Lợn. Kính nể!
+T|Khịt. Rất vui được gặp.
+T|Mập, vui vẻ.
+T|Củ cà rốt cho nó nhé.
+T|Lợn! Tuyệt.
+T|Oai ghê. Như con lợn giấy vậy. Hay không phải thế nhỉ?
+T|Tôi thích lợn, chúng không nói dối. Ít nhất là chưa ai nói dối tôi. Không hẳn tôi hiểu chúng. Nhưng con này tôi tin!
+T|Đang làm gì đấy? Thật là lợn!
+#FILE polar_bear
+H1|# Gấu Bắc Cực
+T|Gấu.
+T|Im nào, im nào. Có gấu đấy.
+T|Gấu Bắc Cực. Con của nó có gần đây không?
+T|Gấu con gần đây à? Tôi không dám lại gần.
+T|To lớn. Gấu.
+T|Cẩn thận. Có gấu đấy.
+T|Gấu. Đẹp, và đáng sợ.
+T|Gấu. Hình như không đụng đến mình. Vậy là tốt.
+#FILE pufferfish
+H1|# Cá nóc
+T|Cá nóc.
+T|Phồng lên rồi!
+T|Có gai, không lại gần đâu.
+T|Có độc đấy, nhân tiện. [тебе]
+T|Cá nóc. Cá nguy hiểm.
+T|Đầy gai nhọn.
+T|Xẹp lại rồi.
+T|Tránh xa thì hơn.
+#FILE rabbit
+H1|# Thỏ
+T|Thỏ!
+T|Nhỏ xíu.
+T|Im đi! Có thỏ kìa! Dọa nó chạy mất!
+T|Tai dài.
+T|Dễ thương ghê. Tiếc là không lại gần được.
+T|Thỏ. Dễ thương quá.
+T|Thỏ! Nhanh ghê, đồ quỷ!
+T|Thích cà rốt, chắc chắn. À không, không chắc...
+#FILE sheep
+H1|# Cừu
+T|Cừu.
+T|Lông dài ra rồi. [есть шерсть]
+T|Đến lúc xén lông rồi. [есть шерсть]
+T|Be be!
+T|Cừu trọc lốc... [стриженая]
+T|Lông làm nệm giường thì tốt. (chỉ khi nó chưa có giường)
+T|Ăn cỏ không?
+T|Xoăn tít.
+#FILE sniffer
+H1|# Sniffer
+T|Thằng này là cái quái gì vậy?!
+T|To lớn ghê.
+T|Nó được coi là dễ thương à? Tôi mới dễ thương.
+T|Giống con kia. Cái gì nhỉ? Capybara?
+T|Gì cơ?
+T|Ai sống dưới đáy đại dương vậy? [тебе]
+T|Không thử làm chó săn à?
+T|Như từ thế giới khác đến.
+#FILE snow_golem
+H1|# Golem tuyết
+T|Người tuyết! SỐNG! [впервые]
+T|Không thích tuyết. Nó như nước nhưng lạnh hơn. Con này đúng là điên.
+T|Bạn làm gì nếu rơi vào dung nham? Tan chảy! Vì bạn là người tuyết. Còn tôi không phải người tuyết. Nhưng tôi cũng sẽ tan chảy...
+T|Điên thật.
+T|Golem tuyết.
+T|Sao người tuyết lại sống được nhỉ?
+T|Nhìn kỹ thì... vẫn là điên. Dù sao cũng điên.
+T|Ánh mắt lạnh lùng quá.
+#FILE squid
+H1|# Mực
+T|Cá gì kỳ vậy? [впервые] [не встречал торговца] [взгляд прищур]
+T|Ăn được không?
+T|Giống cá mà không giống cá!
+T|Xúc tu đẹp ghê.
+T|Mực! Gọi là mực đấy! Lữ khách buôn kể cho tôi. [первой] [встречал торговца] [тебе]
+T|Nó ngon không? Chưa thử bao giờ.
+T|Dưới nước có bao nhiêu thứ kỳ quái. Vì vậy tôi không thích nước!
+T|Nghĩ lại thì nấu trong lò cũng dễ. Chỉ cần nghĩ cách nhét nó vào thôi.
+#FILE tadpole
+H1|# Nòng nọc
+T|Nòng nọc.
+T|Bé tí thôi.
+T|Lớn lên sẽ thành ếch.
+T|Lượn lờ trong nước.
+T|Chỉ có một cái đuôi thôi.
+T|Nòng nọc. Không đụng vào.
+T|Bơi vòng vòng.
+T|Bé tí.
+#FILE thought
+H1|# Suy nghĩ thành tiếng
+T|Ở đây dễ chịu. Yên tĩnh. [взгляд обычный]
+T|Giờ có cá thì tốt quá. Vu vơ thôi, không có lý do. [взгляд радость]
+T|Muốn nằm phơi nắng một lát. Chút xíu thôi. [взгляд прищур]
+T|Một loại thuốc của bà chủ tôi vẫn còn sợ nhớ lại. [взгляд страх]
+T|Hình như tôi đang quen với thế giới này. [взгляд обычный]
+T|Có mùi gì đó thơm thơm. Hay tôi tưởng vậy. [взгляд вопрос]
+T|Nhìn kỹ thì đẹp đấy. [взгляд радость]
+T|Bà chủ nói: đi chậm thì giữ được đuôi. [взгляд прищур]
+#FILE trader_llama
+H1|# Lạc đà của thương nhân
+T|Llama! Chỉ có khi có thương nhân.
+T|Thương nhân cần llama để làm gì? Chở hàng à? Hợp lý đấy.
+T|Tôi chưa từng ăn llama. Và sẽ không ăn. Chúng nhổ mà.
+T|Sao các bạn cứ xuất hiện rồi biến mất vậy?
+T|Ha-phì! Đây là lời chào kiểu llama!
+T|Còn chủ đâu? Chủ đâu rồi? [без торговца]
+T|Chắc khó làm llama lắm. Phải nhổ vào tất cả mọi người.
+T|Chỉ cần nhổ là tôi cho bạn một cái đập đầu đấy! [взгляд прищур] [голос ворчит]
+#FILE turtle
+H1|# Rùa
+T|Rùa.
+T|Chậm ghê.
+T|Nghe nói nó biết bơi.
+T|Bạn giấu trứng ở đâu vậy?
+T|Rùa. Không làm phiền nó.
+T|Rùa. Tôi nể.
+T|Bơi giỏi hơn tôi. Nhưng tôi đẹp hơn.
+T|Rùa nói thế nào nhỉ? [тебе]

@@ -1,0 +1,23 @@
+# Chiếc giường đã trở thành của anh ấy
+взгляд радость
+голос спокойно
+1. Mỏ? Có đúng không? Cảm ơn! [колесом]
+2. Chiếc giường của riêng bạn! Tôi hiểu điều đó. [колесом]
+3. Hoan hô, tôi có một cái giường! [колесом]
+4. Tốt. Tôi sẽ lấy nó. [колесом]
+5. Tôi sẽ ngủ ở đây. Mỗi đêm. [колесом]
+6. Cuối cùng cũng là chỗ của tôi. [колесом]
+7. Mềm? Tôi sẽ kiểm tra nó vào ban đêm. [колесом]
+8. Cảm ơn bạn. Tôi sẽ không đưa nó cho bất cứ ai. Vâng, có thể dành cho bạn. [тебе] [колесом]
+9. Đã ghi nhớ. Đây là giường của tôi. [колесом]
+10. Chiếc giường của bạn gần như là ngôi nhà của chính bạn. [колесом]
+11. Ồ, giường thứ hai. Cái này có dành cho tôi không? [сам]
+12. Giường dành cho tôi? Đó là những gì tôi hiểu. [сам]
+13. Bạn sắp xếp giường. Tôi sẽ lấy nó. [тебе] [сам]
+14. Hai chiếc giường - một là của bạn, một là của tôi. Thành thật. [тебе] [сам]
+15. Đây là của tôi phải không? Đúng. Tôi đã quyết định. [сам]
+16. Giường mới! Thôi nào, tôi ơi! [сам]
+17. Tôi biết rằng bạn sẽ không quên tôi. [тебе] [сам]
+18. Nơi tốt. Tôi sẽ ngủ ở đây. [сам]
+19. Cảm ơn vì chiếc giường. Tôi nhận thấy. [тебе] [сам]
+20. Bây giờ tôi đã có chỗ để ngủ. [сам]

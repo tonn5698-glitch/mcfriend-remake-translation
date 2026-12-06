@@ -16,17 +16,15 @@ import net.donila.friend.McFriend;
 import net.fabricmc.loader.api.FabricLoader;
 
 public class Settings {
-    // AI-настройки зашиты в мод. При загрузке url/ключ/модель принудительно
-    // перезаписываются значениями из Llm — даже если в старом конфиге был
-    // адрес локального Ollama.
+    // Адрес и модель зашиты в мод. Ключ API — только из config/mcfriend.json.
     public String url = Llm.URL;
-    public String apiKey = Llm.KEY;
+    public String apiKey = "";
     public String model = Llm.MODEL;
     public double temperature = 0.7;
     public int maxTokens = 160;
     public int timeoutSeconds = 30;
     public boolean enabled = true;
-    public boolean boryaAi = true;
+    public boolean boryaAi = false;
     public int aiPauseSeconds = 90;
     public double hearingRange = 16.0;
     public boolean explain = true;
@@ -43,6 +41,8 @@ public class Settings {
     public boolean panelOpen = true;
     // Лёгкая графика для слабых ПК: без blur/framebuffer и тяжёлого шейдера окна.
     public boolean lowGraphics = false;
+    // Язык реплик Бори: "ru" (по умолчанию) или "vi". Задаёт владелец сервера.
+    public String language = "ru";
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static Settings current;
     public double idleStandMinSeconds = 4.0;
@@ -85,6 +85,10 @@ public class Settings {
         return Math.max(0.0, Math.min(8.0, this.pickupReach));
     }
 
+    public String language() {
+        return "vi".equalsIgnoreCase(this.language) ? "vi" : "ru";
+    }
+
     public static Settings get() {
         if (current == null) {
             current = Settings.load();
@@ -104,9 +108,6 @@ public class Settings {
                 Settings loaded = (Settings)GSON.fromJson(json, Settings.class);
                 if (loaded != null) {
                     // Ключ, endpoint и модель — часть мода, а не пользовательский конфиг.
-                    loaded.url = Llm.URL;
-                    loaded.apiKey = Llm.KEY;
-                    loaded.model = Llm.MODEL;
                     McFriend.LOGGER.info("Настройки прочитаны: {}", path);
                     return loaded;
                 }

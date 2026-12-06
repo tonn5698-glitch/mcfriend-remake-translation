@@ -1,0 +1,15 @@
+{
+  "_source": "assets/assets/mcfriend/lines/wood_axe_broke.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Rìu gãy, không có cái thay",
+    "L4": "Rìu gãy rồi. Mang được bao nhiêu thì mang. [взгляд грусть] [тебе]",
+    "L5": "Không có rìu thì không chặt tiếp được. [взгляд грусть] [тебе]",
+    "L6": "Rìu hết rồi. Đây là phần mình kịp làm. [взгляд грусть] [тебе]",
+    "L7": "Rìu không chịu nổi. Xin lỗi. [взгляд грусть] [тебе]",
+    "L8": "Rìu gãy rồi. Chặt bằng tay, được chừng này. [взгляд недовольный] [тебе]",
+    "L9": "Có rìu rồi lại không có. [взгляд прищур] [тебе]",
+    "L10": "Rìu hết trước cả cây. [взгляд прищур] [тебе]",
+    "L11": "Đây. Mình hết rìu rồi. [взгляд грусть] [тебе]"
+  }
+}

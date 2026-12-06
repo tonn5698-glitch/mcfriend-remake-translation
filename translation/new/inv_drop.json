@@ -1,0 +1,22 @@
+{
+  "_source": "assets/assets/mcfriend/lines/inv_drop.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Bỏ bớt đồ",
+    "L4": "Hết chỗ rồi. Bỏ mấy thứ nhẹ hơn đi. [тебе]",
+    "L5": "Phải bỏ bớt vài món. Cái này quan trọng hơn. [тебе]",
+    "L6": "Thôi, không cần cái này nữa. Bỏ đi. [тебе]",
+    "L7": "Không có chỗ để cất. Vứt bớt đồ thừa. [тебе]",
+    "L8": "Món này quan trọng hơn. Đồ thừa xuống đất. [тебе]",
+    "L9": "Đầy hết rồi. Bỏ đồ linh tinh, giữ đồ cần. [тебе]",
+    "L10": "Giải phóng chỗ. Mấy thứ này không tiếc. [взгляд обычный] [голос спокойно] [тебе]",
+    "L11": "Túi đầy rồi. Phải để lại vài thứ ở đây. [тебе]",
+    "L12": "Tiếc nhưng phải bỏ. Không thì không nhét vừa. [взгляд грусть] [голос спокойно] [тебе]",
+    "L13": "Đang bỏ đồ thừa đây. Để chừa chỗ. [тебе]",
+    "L14": "Mình cần chỗ. Cái này để đây. [тебе]",
+    "L15": "Cái này không cần lắm. Để lại. [тебе]",
+    "L16": "Không vừa. Bỏ những thứ không tiếc. [тебе]",
+    "L17": "Để đây thôi. Chỗ cho mình quan trọng hơn. [тебе]",
+    "L18": "Cái này vốn thừa. Bỏ đi. [взгляд обычный] [голос спокойно] [тебе]"
+  }
+}

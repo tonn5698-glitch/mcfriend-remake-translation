@@ -1,0 +1,11 @@
+{
+  "_source": "assets/assets/mcfriend/lines/foe_with_you_again.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Quái vật phá: lại xin đi cùng bạn",
+    "L3": "Phù... Vậy đi cùng bạn được không? [взгляд грусть] [тебе]",
+    "L4": "Thấy không, một mình không xong đâu. Bạn dẫn mình theo nhé? [взгляд грусть] [тебе]",
+    "L5": "Lần này bạn chắc chắn dẫn mình chứ? [взгляд вопрос] [тебе]",
+    "L6": "Không có bạn là mình bị ăn mất. [взгляд грусть] [тебе]"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "_source": "assets/assets/mcfriend/lines/dungeon_loot.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Lục soát hầm ngục",
+    "L5": "Nhìn kìa, có rương! Để mình xem trong đó có gì. [тебе]",
+    "L6": "Cẩn thận, ở đây tối... Mình ở ngay bên cạnh. [тебе] [голос испуг]",
+    "L7": "Ồ, có thứ hay ho đây! Mình mang đến cho bạn. [тебе] [взгляд радость]",
+    "L8": "Đừng đụng vào vội, để mình tự xử lý. [тебе] [взгляд прищур]",
+    "L9": "Đây, mình tìm thấy trong hầm ngục này. [тебе]",
+    "L10": "Mọi thứ trong hộp đều là của bạn. [тебе] [взгляд радость]"
+  }
+}

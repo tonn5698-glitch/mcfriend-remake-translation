@@ -1,0 +1,22 @@
+{
+  "_source": "assets/assets/mcfriend/lines/inv_go_unload.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Đang làm dở, đầy túi, về nhà xếp đồ",
+    "L4": "Túi đầy rồi. Chạy về nhà xếp đồ. [тебе]",
+    "L5": "Hết chỗ rồi. Mang đồ thừa về nhà rồi quay lại. [тебе]",
+    "L6": "Thôi, hết chỗ thật rồi. Về nhà xếp đồ đã. [тебе]",
+    "L7": "Túi đầy kín rồi. Mình về nhà rồi quay lại ngay. [тебе]",
+    "L8": "Không nhét thêm được nữa. Bỏ đồ thừa ở nhà rồi quay lại. [тебе]",
+    "L9": "Phải xếp đồ đã. Mình về nhà rồi quay lại. [тебе]",
+    "L10": "Không có chỗ để. Mình cất đồ thừa vào rương. [тебе]",
+    "L11": "Mình đầy cả người. Chạy về nhà, để chừa chỗ. [тебе]",
+    "L12": "Túi đầy rồi. Cất đồ thừa rồi làm tiếp. [тебе]",
+    "L13": "Hết chỗ hẳn rồi. Xếp đồ xong mình làm tiếp. [тебе]",
+    "L14": "Đầy hết rồi. Ra rương cất đồ, rồi làm tiếp. [тебе]",
+    "L15": "Không vừa nữa rồi. Mình về nhà xếp đồ rồi quay lại liền. [тебе]",
+    "L16": "Nhặt nhiều quá. Mang về nhà rồi quay lại. [тебе]",
+    "L17": "Túi đầy rồi. Mình nhanh thôi, chỉ về nhà. [тебе]",
+    "L18": "Không có chỗ để. Về nhà bỏ hết đồ thừa. [тебе]"
+  }
+}

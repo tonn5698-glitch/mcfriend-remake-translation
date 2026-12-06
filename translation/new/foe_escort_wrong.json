@@ -1,0 +1,12 @@
+{
+  "_source": "assets/assets/mcfriend/lines/foe_escort_wrong.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Đưa về: đi không đúng nhà",
+    "L3": "Chúng ta chắc là đang về nhà chứ? [взгляд вопрос] [тебе]",
+    "L4": "Mình không bị lạc chứ? [взгляд вопрос] [тебе]",
+    "L5": "Có vẻ nhà ở hướng khác. [взгляд вопрос] [тебе]",
+    "L6": "Bạn dẫn mình đi đâu thế? [взгляд вопрос] [тебе]",
+    "L7": "Chúng ta đang đi dạo hay về nhà vậy? [взгляд вопрос] [тебе]"
+  }
+}

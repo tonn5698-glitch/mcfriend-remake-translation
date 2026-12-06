@@ -1,0 +1,16 @@
+{
+  "_source": "assets/assets/mcfriend/lines/bed_carry_follow.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Đang mang giường, bạn gọi «Đi theo mình»",
+    "L4": "Đợi chút, để mình mang giường đã! [тебе]",
+    "L5": "Đợi! Chỗ mình có giường. [тебе]",
+    "L6": "Đi! Nhưng trước hết là cái giường. [тебе]",
+    "L7": "Tay đang bận. Mang giường xong mình đến ngay. [тебе]",
+    "L8": "Một giây! Giường không tự đi được. [тебе]",
+    "L9": "Chắc chắn mình sẽ đi. Chỉ cần đặt giường xuống. [тебе]",
+    "L10": "Đuổi kịp ngay! Chỉ cần đặt giường xuống. [тебе]",
+    "L11": "Giường trước, phiêu lưu sau. [тебе]",
+    "L12": "Đừng đi xa quá! Mình mang giường đây. [тебе]"
+  }
+}

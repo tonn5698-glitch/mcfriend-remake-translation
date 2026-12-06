@@ -49,7 +49,9 @@ extends Screen {
     private static final int ЗАТЕМНЕНИЕ = 0x40000000;
     private static final int НАЗАД = 10;
     private static final float НАЗАД_ШРИФТ = 0.8888889f;
-    private static final String НАЗАД_ТЕКСТ = "‹ назад";
+    private static String назадТекст() {
+        return net.donila.friend.client.GuiLanguage.wheelBack();
+    }
     private static final int СМЕНА_УХОД = 140;
     private static final int СМЕНА_ВЫХОД = 120;
     private static final Identifier КНОПКА = Identifier.ofVanilla((String)"widget/button");
@@ -155,7 +157,7 @@ extends Screen {
         int i;
         this.назадВидно = !this.папка.isEmpty();
         this.строкиВопроса = this.перенести(this.назадВидно ? WheelShow.имяПапки(this.папка) : this.колесо.вопрос());
-        this.центрW = this.назадВидно ? (float)this.textRenderer.getWidth(НАЗАД_ТЕКСТ) * 0.8888889f : 0.0f;
+        this.центрW = this.назадВидно ? (float)this.textRenderer.getWidth(назадТекст()) * 0.8888889f : 0.0f;
         for (String с : this.строкиВопроса) {
             this.центрW = Math.max(this.центрW, (float)this.textRenderer.getWidth(с) * 1.3333334f);
         }
@@ -336,7 +338,7 @@ extends Screen {
             g.getMatrices().push();
             g.getMatrices().translate(this.cx, this.cy + низ + 5.0f * this.вопрос.m * this.доля, 0.0f);
             g.getMatrices().scale(sн, sн, 1.0f);
-            g.drawText(this.textRenderer, НАЗАД_ТЕКСТ, -this.textRenderer.getWidth(НАЗАД_ТЕКСТ) / 2, -4, WheelScreen.argbЦвет(o, 0xA0A0A0), true);
+            g.drawText(this.textRenderer, назадТекст(), -this.textRenderer.getWidth(назадТекст()) / 2, -4, WheelScreen.argbЦвет(o, 0xA0A0A0), true);
             g.getMatrices().pop();
         }
     }
@@ -555,7 +557,7 @@ extends Screen {
         this.выбранВ = Util.getMeasuringTimeMs();
         ClientPlayNetworking.send((CustomPayload)new WheelPick(к.ответ.id(), this.колесо.кровать()));
         if (this.client.player != null) {
-            this.client.player.sendMessage((Text)Text.literal((String)("Выбрано: " + к.ответ.текст())), true);
+            this.client.player.sendMessage((Text)Text.literal((String)net.donila.friend.client.GuiLanguage.wheelChosen(к.ответ.текст())), true);
         }
     }
 

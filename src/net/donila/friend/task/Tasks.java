@@ -8,6 +8,7 @@ import java.util.Comparator;
 import java.util.List;
 import net.donila.friend.McFriend;
 import net.donila.friend.entity.BoryaEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.donila.friend.task.Afar;
 import net.donila.friend.task.Ashore;
 import net.donila.friend.task.BedCarry;
@@ -184,6 +185,35 @@ public final class Tasks {
         if (this.current != null) {
             this.current.tick(who);
         }
+    }
+
+    public void recall(BoryaEntity who, PlayerEntity player) {
+        this.broken = 0;
+        this.вытесняет = null;
+        try {
+            this.drop(who, "manual recall: cancel current task", true);
+        }
+        catch (RuntimeException fault) {
+            McFriend.LOGGER.error("Borya: failed to cancel current task before recall", fault);
+        }
+        // Clear persistent orders as well as the current task, otherwise they can
+        // claim Borya again as soon as the return task finishes.
+        who.закончитьЛутать();
+        who.закончитьИдти();
+        who.найдиЕды(null, 0L, false);
+        who.рыбачить(0L);
+        if (who.дрова() != null) {
+            who.дрова().бросил = "хватит";
+        }
+        who.заказДобычи().сбросить();
+        who.стройки().clear();
+        who.свояШахта().кончить(false);
+
+        this.broken = 0;
+        RecallTask recall = new RecallTask(player);
+        this.current = recall;
+        recall.begin(who);
+        McFriend.LOGGER.info("Borya: cancelled current task and is returning to player");
     }
 
     public void прервать(BoryaEntity who, String why) {

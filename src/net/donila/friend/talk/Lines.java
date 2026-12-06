@@ -25,6 +25,7 @@ import net.donila.friend.face.Trick;
 import net.donila.friend.home.HomeEvents;
 import net.donila.friend.home.HomeGuess;
 import net.donila.friend.home.Structures;
+import net.donila.friend.mind.Settings;
 import net.donila.friend.talk.Bubble;
 import net.donila.friend.talk.Met;
 import net.donila.friend.talk.Sounds;
@@ -495,6 +496,7 @@ public final class Lines {
     private static final Map<Identifier, String> ЗОВУТ = new LinkedHashMap<Identifier, String>();
     private static int отложено;
     private static final String ПАПКА = "assets/mcfriend/lines/";
+    private static final String ПАПКА_VI = "assets/mcfriend/lines_vi/";
     private static final Pattern С_НОМЕРОМ;
     private static final Pattern ПРИОРИТЕТ_СТРОКА;
     private static final Pattern ВЗГЛЯД_СТРОКА;
@@ -616,8 +618,13 @@ public final class Lines {
      * Enabled aggressive exception aggregation
      */
     private static List<String> прочитать(String имя) {
-        String файл = ПАПКА + имя + ".md";
-        try (InputStream in = Lines.class.getResourceAsStream("/" + файл);){
+        String файл = "vi".equals(Settings.get().language()) ? ПАПКА_VI + имя + ".md" : ПАПКА + имя + ".md";
+        InputStream первый = Lines.class.getResourceAsStream("/" + файл);
+        if (первый == null && файл.startsWith(ПАПКА_VI)) {
+            файл = ПАПКА + имя + ".md";
+            первый = Lines.class.getResourceAsStream("/" + файл);
+        }
+        try (InputStream in = первый;){
             if (in == null) {
                 List<String> list2 = null;
                 return list2;

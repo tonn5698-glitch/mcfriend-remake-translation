@@ -1,0 +1,15 @@
+{
+  "_source": "assets/assets/mcfriend/lines/build_ask.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Xin nguyên liệu xây dựng",
+    "L4": "Mình thiếu nguyên liệu để xây. Bỏ vào rương giúp mình nhé? [тебе]",
+    "L5": "Rương trống trơn — bỏ vào đó những thứ mình đã nhờ. [тебе]",
+    "L6": "Mình định xây tiếp mà thiếu nguyên liệu. Bổ sung vào rương đi. [тебе]",
+    "L7": "Công trình đang dừng: trong rương thiếu khối. [тебе]",
+    "L8": "Đưa nguyên liệu cho mình, mình sẽ xây xong. [тебе]",
+    "L9": "Không tiếp tục được: rương trống rỗng. [тебе]",
+    "L10": "Cần khối để xây nhà/nông trại. Bỏ vào rương đi. [тебе]",
+    "L11": "Mình chờ nguyên liệu trong rương, rồi tự xây tiếp. [тебе]"
+  }
+}

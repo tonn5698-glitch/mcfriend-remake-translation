@@ -14,11 +14,14 @@ import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 import net.donila.friend.McFriend;
 
-/** OpenAI-совместимый клиент. Endpoint, ключ и модель зашиты в мод. */
+/** OpenAI-совместимый клиент. Endpoint и модель зашиты в мод; ключ API задаётся в config/mcfriend.json (apiKey). */
 public final class Llm {
-    public static final String URL = "https://anymodel.org/v1/chat/completions";
-    public static final String KEY = "sk-dc9d4b7df36ba555-cw6qlz-b110066d";
-    public static final String MODEL = "am/nemotron-3-ultra-550b-a55b";
+    /** Endpoint не зашит: задаётся владельцем в config/mcfriend.json (url). Пусто = ИИ выключен. */
+    public static final String URL = "";
+    /** Ключ не хранится в коде. Задаётся в config/mcfriend.json, поле apiKey. */
+    public static final String KEY = "";
+    /** Модель задаётся в config/mcfriend.json (model). */
+    public static final String MODEL = "";
 
     private static final Gson GSON = new Gson();
     private static final HttpClient CLIENT = HttpClient.newBuilder()
@@ -41,6 +44,10 @@ public final class Llm {
     public static void спросить(String система, String сообщение,
                                 Consumer<String> наОтвет, Consumer<Throwable> наОшибку) {
         Settings s = Settings.get();
+        if (s.url == null || s.url.isBlank() || s.apiKey == null || s.apiKey.isBlank()) {
+            наОшибку.accept(new IllegalStateException("Нет url/apiKey в config/mcfriend.json"));
+            return;
+        }
         int таймаут = Math.max(5, Math.min(120, s.timeoutSeconds));
         JsonArray сообщения = new JsonArray();
         JsonObject сис = new JsonObject();
@@ -53,14 +60,14 @@ public final class Llm {
         сообщения.add(польз);
 
         JsonObject тело = new JsonObject();
-        тело.addProperty("model", MODEL);
+        тело.addProperty("model", s.model);
         тело.add("messages", сообщения);
         тело.addProperty("temperature", Math.max(0.0, Math.min(2.0, s.temperature)));
         тело.addProperty("max_tokens", Math.max(16, Math.min(512, s.maxTokens)));
 
-        HttpRequest запрос = HttpRequest.newBuilder(URI.create(URL))
+        HttpRequest запрос = HttpRequest.newBuilder(URI.create(s.url))
             .timeout(Duration.ofSeconds(таймаут))
-            .header("Authorization", "Bearer " + KEY)
+            .header("Authorization", "Bearer " + s.apiKey)
             .header("Content-Type", "application/json")
             .POST(HttpRequest.BodyPublishers.ofString(GSON.toJson(тело)))
             .build();

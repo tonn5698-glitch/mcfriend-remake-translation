@@ -26,6 +26,16 @@ public final class ChatWithBorya {
         "Отвечай коротко, по-русски, одной-двумя фразами (до 140 символов), " +
         "тепло и по-дружески. Не используй переводы строк и не добавляй пояснений.";
 
+    private static final String СИСТЕМА_VI =
+        "Bạn là Borya, một chú mèo lông xù thân thiện trong mod Minecraft. Bạn sống cạnh người chơi, " +
+        "giúp đỡ trong hầm mỏ, luống trồng và thú nuôi, hơi sợ bóng tối nhưng dũng cảm. " +
+        "Trả lời ngắn gọn, bằng tiếng Việt, một đến hai câu (tối đa 140 ký tự), " +
+        "ấm áp và thân thiện. Không xuống dòng và không giải thích thêm.";
+
+    private static String системаДля(Settings s) {
+        return "vi".equals(s.language()) ? СИСТЕМА_VI : СИСТЕМА;
+    }
+
     private ChatWithBorya() {
     }
 
@@ -65,7 +75,7 @@ public final class ChatWithBorya {
             ПОСЛЕДНИЙ.put(sender.getUuid(), сейчас);
             final BoryaEntity цель = боря;
             String реплика = "Игрок " + sender.getName().getString() + " говорит: " + текст;
-            Llm.спросить(СИСТЕМА, реплика,
+            Llm.спросить(системаДля(s), реплика,
                 ответ -> мир.getServer().execute(() -> {
                     String коротко = ответ.replace('\n', ' ').replace('\r', ' ');
                     if (коротко.length() > 160) {

@@ -89,5 +89,11 @@
   "mcfriend.mine.learned": "У Бори открылся навык владения киркой",
   "item.mcfriend.borya_egg": "Яйцо Бори",
   "key.mcfriend.low_graphics": "Лёгкая графика (слабый ПК)",
-  "key.mcfriend.reveal_skills": "Показать открытые навыки"
+  "key.mcfriend.reveal_skills": "Показать открытые навыки",
+  "mcfriend.recall.started": "Боря отменяет дела и возвращается к тебе.",
+  "mcfriend.recall.none": "В этом мире не найден твой Боря.",
+  "mcfriend.recall.cant": "Боря сейчас не может двигаться.",
+  "mcfriend.recall.other_dimension": "Боря не может перейти за тобой в другое измерение.",
+  "mcfriend.recall.arrived": "Боря вернулся и выбросил предметы: %s.",
+  "mcfriend.recall.arrived_empty": "Боря вернулся."
 }

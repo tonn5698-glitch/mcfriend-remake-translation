@@ -1,0 +1,15 @@
+{
+  "_source": "assets/assets/mcfriend/lines/wood_help_already.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Đang giúp, nhưng bạn đã nhờ «Lấy gỗ đi»",
+    "L4": "Mình đang giúp rồi mà! [взгляд удивление] [тебе]",
+    "L5": "Chặt chặt, ngay bên bạn. [взгляд радость] [тебе]",
+    "L6": "Đang giúp rồi! Cùng chặt. [взгляд радость] [тебе]",
+    "L7": "Mình đang chặt ngay đây. [взгляд обычный] [тебе]",
+    "L8": "Mình đang ở đây giúp mà. [взгляд удивление] [тебе]",
+    "L9": "Thế mình đang làm gì? [взгляд вопрос] [тебе]",
+    "L10": "Đang giúp rồi, xem đi! [взгляд радость] [тебе]",
+    "L11": "Không thấy à? Đang chặt đây. [взгляд прищур] [тебе]"
+  }
+}

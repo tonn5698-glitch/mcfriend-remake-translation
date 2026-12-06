@@ -1,0 +1,15 @@
+{
+  "_source": "assets/assets/mcfriend/lines/wood_other_kind.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Không có loại cây của bạn gần đây",
+    "L4": "Ở đây không có loại đó. Mình mang loại khác. [взгляд обычный] [тебе]",
+    "L5": "Không tìm được cây của bạn. Mình lấy loại có sẵn. [взгляд обычный] [тебе]",
+    "L6": "Loại khác được không? Mình mang về. [взгляд вопрос] [тебе]",
+    "L7": "Gần đây không có loại đó. Sẽ là loại khác. [взгляд обычный] [тебе]",
+    "L8": "Không thấy cây của bạn. Mình lấy cây bên cạnh. [взгляд обычный] [тебе]",
+    "L9": "Loại đó không mọc quanh đây. Mang loại có sẵn. [взгляд обычный] [тебе]",
+    "L10": "Sẽ có cây. Chỉ là không đúng loại. [взгляд прищур] [тебе]",
+    "L11": "Không có cây của bạn ở đây. Cây là cây, thế thôi. [взгляд обычный] [тебе]"
+  }
+}

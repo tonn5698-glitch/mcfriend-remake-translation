@@ -11,7 +11,10 @@ import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import java.util.List;
+import java.util.Comparator;
 import net.donila.friend.entity.BoryaEntity;
+import net.donila.friend.entity.ModEntities;
+import net.donila.friend.task.RecallText;
 import net.donila.friend.talk.Talk;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.entity.Entity;
@@ -51,6 +54,8 @@ public final class TalkCommand {
             LiteralArgumentBuilder<ServerCommandSource> корень = CommandManager.literal("mcfriend");
             корень.then(ответ);
             корень.then(CommandManager.literal("talk").executes(TalkCommand::test));
+            корень.then(CommandManager.literal("recall").executes(TalkCommand::recall));
+            корень.then(CommandManager.literal("ve_day").executes(TalkCommand::recall));
             dispatcher.register(корень);
         });
     }
@@ -67,6 +72,24 @@ public final class TalkCommand {
         Talk.Reply reply = Talk.answer(LongArgumentType.getLong(context, (String)"line"), IntegerArgumentType.getInteger(context, (String)"index"), player);
         player.sendMessage((Text)Text.literal((String)(reply.taken() ? "→ " + reply.text() : "(" + reply.text() + ")")).formatted(Formatting.GRAY));
         return reply.taken() ? 1 : 0;
+    }
+
+    private static int recall(CommandContext<ServerCommandSource> context) throws CommandSyntaxException {
+        ServerPlayerEntity player = context.getSource().getPlayerOrThrow();
+        BoryaEntity who = player.getServerWorld().getEntitiesByType(
+            ModEntities.BORYA, one -> one.isAlive() && one.мой(player)
+        ).stream().min(Comparator.comparingDouble(one -> one.squaredDistanceTo(player))).orElse(null);
+        if (who == null) {
+            player.sendMessage(RecallText.none(), false);
+            return 0;
+        }
+        if (who.isSleeping() || who.вОбмороке()) {
+            player.sendMessage(RecallText.cant(), false);
+            return 0;
+        }
+        who.tasks().recall(who, player);
+        player.sendMessage(RecallText.started(), false);
+        return 1;
     }
 
     private static int test(CommandContext<ServerCommandSource> context) throws CommandSyntaxException {

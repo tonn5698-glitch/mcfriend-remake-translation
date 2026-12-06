@@ -1,0 +1,21 @@
+# Bạn đưa anh ấy về nhà nhưng anh ấy đã kiệt sức
+взгляд грусть
+голос ворчит
+1. Về nhà... từ từ thôi. [взгляд грусть] [тебе]
+2. Tôi đang về nhà. Hầu như không, nhưng tôi sẽ đi. [взгляд грусть] [тебе]
+3. Trang chủ? Vâng, tôi muốn nằm xuống. [взгляд грусть] [тебе]
+4. Tôi đang về nhà. Bàn chân không vâng lời. [взгляд грусть] [тебе]
+5. Được rồi, về nhà đi. Tôi sẽ bò tới đó bằng cách nào đó. [взгляд грусть] [тебе]
+6. Tôi sẽ về nhà và nghỉ ngơi. [взгляд обычный] [голос спокойно] [тебе]
+7. Tôi đang về nhà. Đừng vội vàng. [взгляд недовольный] [тебе]
+8. Về nhà... Đủ sức rồi. Có lẽ. [взгляд грусть] [тебе]
+9. Trang chủ? Khỏe. Điều chính là không ngủ quên trên đường đi. [взгляд грусть] [тебе]
+10. Được rồi, về nhà đi. Từng bước một. [взгляд обычный] [голос спокойно] [тебе]
+11. Trang chủ. Nghỉ ngơi. Khẩn cấp. [взгляд грусть] [тебе]
+12. Chậm rãi nhưng chắc chắn, tôi đang đi bộ về nhà. [взгляд обычный] [голос спокойно] [тебе]
+13. Tôi sẽ... về nhà... lặng lẽ. [взгляд грусть] [тебе]
+14. Vâng, về nhà đi. Tôi thực sự kiệt sức. [взгляд грусть] [тебе]
+15. Trang chủ! Ôi... tôi thậm chí còn không còn sức để hét lên. [взгляд грусть] [тебе]
+16. Tôi đang về nhà. Tôi sẽ nhìn thấy một chiếc giường trên đường đi và nằm xuống. [взгляд грусть] [тебе]
+17. Về nhà... Trên đường tìm được một chiếc giường, tôi sẽ chợp mắt một lát. [взгляд грусть] [тебе]
+18. Tôi sẽ về nhà. Trên đường đi tôi sẽ tìm chỗ để nằm. [взгляд обычный] [голос спокойно] [тебе]

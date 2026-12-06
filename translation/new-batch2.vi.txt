@@ -1,0 +1,112 @@
+#FILE fish_in
+H1|# Cá: tôi tham gia
+T|Tôi nhập cuộc. [тебе]
+#FILE lightning_bed
+H1|# Sét, cảnh 15 — phần hai
+T|À đúng rồi... tôi không chui vừa vào đó...
+#FILE lightning_hid
+H1|# Sét, cảnh 12 — phần hai
+T|Tôi có trốn đâu. [тебе]
+#FILE walled_leave
+H1|# Đi mãi mãi
+T|Thôi, nếu bạn không thích bạn đồng hành của mình đến vậy thì ở một mình đi. [тебе]
+#FILE walled_warn
+H1|# Bị nhốt lại và chặn lối: cảnh báo
+T|Lần cuối tôi xin: đừng nhốt tôi. Thêm một lần nữa là tôi bỏ đi mãi. [тебе]
+#FILE flower_pitcher_plant
+H1|# Hoa: cây nắp ấm
+T|Cây nắp ấm! Hoa lạ quá! [взгляд удивление] [тебе] [раз 1]
+T|Thêm một cây! Tôi thích nó. [взгляд радость] [тебе] [раз 2]
+T|Cây thứ ba! Bây giờ tôi có cả bộ sưu tập! [взгляд радость] [тебе] [раз 3]
+#FILE flower_torchflower
+H1|# Hoa: cây đuốc hoa
+T|Cây đuốc hoa?! Hiếm quá đi! [взгляд удивление] [тебе] [раз 1]
+T|Thêm một cây nữa?! Bạn tìm đâu ra vậy?! [взгляд удивление] [тебе] [раз 2]
+T|Cây thứ ba! Bạn đúng là người làm vườn thật rồi! [взгляд радость] [тебе] [раз 3]
+#FILE flower_wither_rose
+H1|# Hoa: hoa hồng Wither
+T|Hoa hồng Wither?! Bạn đánh nhau với Wither à?! [взгляд удивление] [тебе] [раз 1]
+T|Thêm một cây?! Bạn đã giết bao nhiêu con Wither rồi?! [взгляд страх] [тебе] [раз 2]
+T|Cây thứ ba?! Bạn nuôi cả Wither ở nhà à?! [взгляд страх] [тебе] [раз 3]
+#FILE woke_tired
+H1|# Dậy khi chưa ngủ đủ
+T|Tôi ngủ không đủ giấc...
+T|Ngủ không ngon lắm.
+T|Ngủ ít quá.
+#FILE foe_with_you_again
+H1|# Quái vật phá: lại xin đi cùng bạn
+T|Phù... Vậy đi cùng bạn được không? [взгляд грусть] [тебе]
+T|Thấy không, một mình không xong đâu. Bạn dẫn tôi theo nhé? [взгляд грусть] [тебе]
+T|Lần này bạn chắc chắn dẫn tôi chứ? [взгляд вопрос] [тебе]
+T|Không có bạn là tôi bị ăn mất. [взгляд грусть] [тебе]
+#FILE mine_solo_guest
+H1|# Bạn đến hầm mỏ của cậu ấy
+T|Ồ, bạn đến rồi! [тебе]
+T|Bạn đến tìm tôi à? Hay quá! [тебе]
+T|Chào! Tôi đang tìm quặng đây. [тебе]
+T|Đông vui hơn! [тебе]
+#FILE mine_solo_rain
+H1|# «Đi hầm mỏ» khi mưa: đợi rồi tự đi
+T|Trời mưa thì không đi đâu. Tạnh rồi tôi đi. [тебе]
+T|Mưa thế này. Chờ một chút rồi đi. [тебе]
+T|Ướt quá. Đợi tạnh rồi vào hầm mỏ. [тебе]
+T|Tạnh rồi tôi đi. [тебе]
+#FILE mine_solo_with_you
+H1|# Bạn rời hầm mỏ của cậu ấy: đi cùng bạn
+T|Bạn đi à? Tôi đi với bạn! [тебе]
+T|Đợi tôi với! [тебе]
+T|Này, tôi cũng lên đây! [тебе]
+T|Không có bạn ở đây buồn lắm. Tôi đi! [тебе]
+#FILE wood_apple
+H1|# Nhặt được táo
+T|Ồ, táo! [взгляд удивление]
+T|Táo! Gặp may quá! [взгляд радость]
+T|Táo! Quà đấy. [взгляд радость]
+T|Táo! Để dành được. [взгляд радость]
+#FILE wood_help_follow_empty
+H1|# «Đi theo tôi»: bạn đi rồi, chưa kịp làm gì
+T|Chưa kịp làm gì, bạn đã đi nhanh quá. [взгляд грусть] [тебе]
+T|Củi để sau. Tôi đi với bạn. [взгляд обычный] [тебе]
+T|Hết gỗ rồi. Bạn đi nhanh quá. [взгляд недовольный] [тебе]
+T|Lần sau tôi chặt. [взгляд обычный] [тебе]
+#FILE wood_toss_level
+H1|# Không tới gần được, mà bạn không cao hơn: ném từ chỗ đứng
+T|Đỡ này, ném từ đây! [взгляд радость] [тебе]
+T|Ném đây! Đừng làm rơi. [взгляд радость] [тебе]
+T|Từ đây ném tới được. Đỡ nhé! [взгляд прищур] [тебе]
+T|Bắt được không? Ném đây! [взгляд вопрос] [тебе]
+#FILE first_meet
+H1|# Lần đầu gặp nhau trong thế giới mới
+T|Chào! Tôi là Borya. [тебе]
+T|Ồ, chào! Tôi là Borya. Mình làm bạn nhé! [тебе]
+T|Chào! Tôi là Borya. Bạn làm tôi thấy quý rồi. [тебе]
+T|Chào! Tôi là Borya. Mèo. Chắc vậy. [тебе]
+T|Chào! Tôi là Borya. Ừ, tôi là mèo. Mèo gì thì chính tôi cũng chưa biết. [тебе]
+#FILE foe_escort_again
+H1|# Quái vật phá: lại xin được đưa về
+T|Phù... Vậy đưa tôi về được không? [взгляд грусть] [тебе]
+T|Thấy không, đáng sợ thế này. Đưa tôi về nhà đi. [взгляд грусть] [тебе]
+T|Thế là chắc bạn sẽ đưa tôi về chứ? [взгляд вопрос] [тебе]
+T|Hay ta về nhà trước khi ai đó đến? [взгляд грусть] [тебе]
+T|Tôi càng sợ hơn nữa. Đưa tôi về nhé? [взгляд грусть] [тебе]
+#FILE foe_escort_wrong
+H1|# Đưa về: đi không đúng nhà
+T|Chúng ta chắc là đang về nhà chứ? [взгляд вопрос] [тебе]
+T|Mình không bị lạc chứ? [взгляд вопрос] [тебе]
+T|Có vẻ nhà ở hướng khác. [взгляд вопрос] [тебе]
+T|Bạn dẫn tôi đi đâu thế? [взгляд вопрос] [тебе]
+T|Chúng ta đang đi dạo hay về nhà vậy? [взгляд вопрос] [тебе]
+#FILE mine_berries_ate
+H1|# Quả mọng: sau khi ăn
+T|Ừm, ngọt quá!
+T|Ngon! Phát sáng, nhưng vị chỉ như quả mọng thôi.
+T|Bạn thử đi, ngon lắm! [тебе]
+T|Ăn xong rồi, đi tiếp được. [тебе]
+T|Không phát sáng. Tiếc ghê. [засвечусь] [взгляд грусть] [голос спокойно]
+#FILE mine_vault_open
+H1|# Bạn mở hầm chứa bằng chìa khóa
+T|Mở được rồi! Có gì bên trong vậy? [тебе] [взгляд вопрос] [голос вопрос]
+T|Ồ, mở được rồi! [тебе]
+T|Chìa khóa vừa! [тебе]
+T|Công sức không uổng! [тебе]
+T|Được rồi! [тебе]

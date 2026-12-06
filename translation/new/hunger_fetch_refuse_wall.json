@@ -1,0 +1,15 @@
+{
+  "_source": "assets/assets/mcfriend/lines/hunger_fetch_refuse_wall.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# «Tìm đồ ăn»: giận vì bị nhốt, từ chối",
+    "L4": "Bạn nhốt mình lại. Tự đi tìm đồ ăn đi. [тебе]",
+    "L5": "Không muốn. Bạn nhốt mình mà. [тебе]",
+    "L6": "Nhốt mình, giờ lại nhờ? [тебе] [взгляд злость] [голос злой]",
+    "L7": "Không. Mình buồn. [тебе]",
+    "L8": "Tự đi đi. Lỡ bạn nhốt mình lần nữa thì sao. [тебе]",
+    "L9": "Không đi, cho đến khi bạn xin lỗi. [тебе]",
+    "L10": "Có thể sau. Giờ mình đang giận. [тебе]",
+    "L11": "Thôi không. Tự đi. [тебе]"
+  }
+}

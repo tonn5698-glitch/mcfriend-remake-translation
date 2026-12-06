@@ -1,0 +1,49 @@
+McFriend Vietnamese dialogue localization - FINAL AUDIT
+
+Scope:
+assets/assets/mcfriend/lines/*.md -> assets/assets/mcfriend/lines_vi/*.md
+
+Results:
+- Russian source dialogue Markdown files: 483
+- Vietnamese dialogue Markdown files: 483
+- Missing Vietnamese files: 0
+- Extra files: 0
+- Line-count / numbering errors: 0
+- Control-tag mismatches: 0
+- Parser metadata changes: 0
+- Visible Cyrillic remaining in translated headings/dialogue: 0
+- Source lines containing '(' preserved unchanged: 11
+  These lines are intentionally not displayed because the existing Markdown dialogue parser skips them.
+
+Priority dialogue files manually refined:
+- hunger_unasked_thanks.md
+- follow_me.md
+- follow_release.md
+- snow.md
+- refuse_order.md
+- rain_home.md
+- water_before.md
+- water_in.md
+- cod.md
+- fishing_help.md (restored the complete [voice] control tag)
+
+Borya recall implementation:
+- /mcfriend recall
+- /mcfriend ve_day
+- Wheel action: Dừng mọi việc và về đây
+- Cancels active and pending autonomous/user orders, then takes priority over autonomous tasks until Borya reaches the player.
+- Replans if the route stalls or the player moves.
+- Drops carried inventory and building-block stacks near the player; tool/equipment slots are kept.
+- Localized feedback follows the mod's own language setting.
+
+Build:
+- Gradle clean build: BUILD SUCCESSFUL
+- Java: 21
+- JAR: /home/ton/mcfriend-remake-translation/build/libs/mcfriend-1.5.6.jar
+- JAR contains all 483 Vietnamese dialogue Markdown files and RecallTask/RecallText classes.
+- SHA-256: aa6e86707bf4240744064b720cfe280f7f2713447c2701569cb3fa516a7eb209
+- Copied after deleting the previous destination:
+  /sdcard/Download/mcfriend-1.5.6.jar
+- Source and copied JAR hashes match.
+
+No commit or push was made.

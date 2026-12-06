@@ -1,0 +1,17 @@
+# Từ trong hố: nhà gần, tôi tự chạy
+взгляд радость
+1. Cảm ơn bạn đã đến! Tôi đang ở nhà, cách đây không xa. [тебе]
+2. Nhà không xa, tôi có thể tự chạy tới đó! [тебе]
+3. Tôi về rồi! Không cần phải dẫn tôi, tôi sẽ tự mình đến đó. [тебе]
+4. Phù, ra ngoài! Tôi sẽ chạy về nhà. [тебе]
+5. Bạn đến vì tôi! Cảm ơn bạn, vậy thì tôi sẽ tự làm. [тебе]
+6. Tôi ở nhà trong lúc yên tĩnh! [тебе]
+7. Khi không có kẻ ác, tôi sẽ chạy về nhà! [тебе]
+8. Cảm ơn bạn! Tôi có thể tự mình chạy về nhà. [тебе]
+9. Ở đây không xa đâu, đừng tiễn tôi nhé! [тебе]
+10. Thế đấy, tôi đang chạy về nhà! Hãy chăm sóc bản thân mình quá. [тебе]
+11. Cảm ơn bạn đã tìm thấy tôi! Tôi đang ở nhà. [тебе]
+12. Đừng ngồi trong hố nữa, tôi về rồi! [тебе]
+13. Tôi chạy về nhà! Cảm ơn bạn đã đến! [тебе]
+14. Đừng lo lắng, nó không xa nhà đâu. [тебе]
+15. Tôi về rồi! Và cũng đừng đi bộ lâu. [тебе]

@@ -1,0 +1,20 @@
+# Tỉnh dậy, em không ở đâu xa: em đến với một chiếc giường
+взгляд радость
+голос радость
+1. Vậy là tôi đã thức dậy! Giữ giường. [тебе]
+2. Ngủ đủ giấc rồi! Bạn quên giường của bạn. [тебе]
+3. Đã bắt kịp! Anh chiếm lấy giường của bạn. [тебе]
+4. Giữ giường. Tôi được nghỉ ngơi rồi! [тебе]
+5. Bạn đã rời khỏi giường. Nắm lấy! [тебе]
+6. Tôi rất vui! Đây, tôi mang giường tới đây. [тебе]
+7. Đã tìm thấy bạn! Tôi có giường của bạn. Đây nhé. [тебе]
+8. Đợi tôi lần sau nhé! Giữ giường. [тебе] [взгляд недовольный] [голос ворчит]
+9. Ngủ ngon nhé! Đừng quên chiếc giường. [тебе]
+10. Tôi đây! Với một chiếc giường. [тебе]
+11. Anh đi mà không có em... Được rồi, giữ giường đi. [тебе] [взгляд недовольный] [голос ворчит]
+12. Thư giãn! Bắt giường của bạn. [тебе]
+13. Đừng để giường trong mỏ! Đây nhé. [тебе]
+14. Tôi ở đây! Và chiếc giường ở đây. Lấy nó đi. [тебе]
+15. Cảm ơn vì giấc mơ! Tôi đang trả lại giường. [тебе]
+16. Tôi thức dậy và bạn vẫn ở đây. Cảm ơn. [тебе] [взгляд радость]
+17. Phù, tôi đã mơ thấy một mỏ tối... Thật tốt khi bạn ở gần đây. [тебе]

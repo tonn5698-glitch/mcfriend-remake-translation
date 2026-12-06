@@ -1,0 +1,21 @@
+# Đã học cách đào
+взгляд радость
+голос радость
+1. Tôi nghĩ tôi hiểu cách thực hiện! [тебе]
+2. Đợi một chút... Tôi có một cái cuốc! Bà chủ nhà. [тебе] [взгляд удивление]
+3. Đúng, đó là cách bạn làm! Tôi cũng muốn! [тебе]
+4. Tôi có thể thử được không? Tôi có cái cuốc của riêng mình! [тебе] [взгляд вопрос] [голос вопрос]
+5. Tôi nhớ tất cả mọi thứ! Bây giờ tôi cũng có thể làm điều này. [тебе]
+6. Người chủ để lại cho tôi một cái cuốc. Đã đến lúc đào sâu vào nó! [тебе]
+7. Tôi đã quan sát bạn đào rất lâu. Bây giờ đến lượt tôi! [тебе]
+8. Bạn đánh và đá nứt ra... Tôi hiểu rồi! [тебе] [взгляд удивление]
+9. Tôi đã nghĩ mình sẽ không bao giờ cần đến cái cuốc của cô chủ. [тебе] [взгляд удивление]
+10. Một cái cuốc cũ nhưng rất hữu ích! Cảm ơn, thưa cô. [тебе]
+11. Cố lên, cố lên... Tôi cũng có thể làm được điều đó! [тебе]
+12. Tôi hiểu nơi để đánh! Tôi sẽ cho bạn thấy ngay bây giờ! [тебе]
+13. Thế đấy, tôi đã học được! Hãy cùng nhau đào sâu hơn nữa nhé! [тебе]
+14. Cuốc của chủ sở hữu vẫn sẽ phục vụ! [тебе]
+15. Hãy nhìn xem tôi có gì này! Bây giờ tôi cũng sẽ đào! [тебе]
+16. Người chủ sẽ cười khi nhìn tôi đào. [тебе] [взгляд радость]
+17. Cô ấy để lại cho tôi một cái cuốc, và tôi thậm chí còn không hiểu tại sao. [тебе] [взгляд грусть]
+18. Cảm ơn cô chủ. Bây giờ tôi biết phải làm gì với cái cuốc của bạn. [тебе] [взгляд радость]

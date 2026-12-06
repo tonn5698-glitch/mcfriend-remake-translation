@@ -1,0 +1,15 @@
+{
+  "_source": "assets/assets/mcfriend/lines/wood_ask_yours.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Hỏi về cây của bạn",
+    "L4": "Ở đây chỉ có cây của bạn. Chặt được không? [взгляд вопрос] [тебе]",
+    "L5": "Chặt cây của bạn được không? [взгляд вопрос] [тебе]",
+    "L6": "Chỉ còn cây bạn trồng. Chặt không? [взгляд вопрос] [тебе]",
+    "L7": "Được chặt cây bạn trồng không? [взгляд вопрос] [тебе]",
+    "L8": "Không có cây nào khác, chỉ có cây của bạn. Chặt nhé? [взгляд вопрос] [тебе]",
+    "L9": "Cây của bạn lớn rồi. Mình chặt được không? [взгляд вопрос] [тебе]",
+    "L10": "Mình không muốn chặt khi chưa hỏi. Chặt cây của bạn nhé? [взгляд вопрос] [тебе]",
+    "L11": "Ở đây toàn cây của bạn. Cho phép không? [взгляд вопрос] [тебе]"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "_source": "assets/assets/mcfriend/lines/bed_villager_other.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Dân làng ngủ trên giường người khác, Borya không có chỗ ngủ",
+    "L4": "Nhường chỗ đi! Mình cũng cần ngủ. [взгляд недовольный]",
+    "L5": "Dậy đi, hàng xóm! Hôm nay mình ngủ ở đây. [взгляд прищур]",
+    "L6": "Dậy! Đến lượt mình ngủ. [взгляд недовольный]",
+    "L7": "Này! Đây không phải giường của bạn. [взгляд злость]",
+    "L8": "Xì! Mình không có chỗ ngủ. [взгляд злость]",
+    "L9": "Làm ơn nhường giường. Mình hết chỗ rồi. [взгляд грусть]",
+    "L10": "Hm... Bạn nhích ra được không? [взгляд вопрос]",
+    "L11": "Về giường của bạn đi. Mình ngủ ở đây. [взгляд недовольный]"
+  }
+}

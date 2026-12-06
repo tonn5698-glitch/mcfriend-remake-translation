@@ -1,0 +1,16 @@
+# Chia tay: đang trên đường
+взгляд настороженный
+1. Trời hơi tối... [взгляд настороженный]
+2. Thật tốt khi bạn ở gần đây. [взгляд радость] [тебе]
+3. Mọi thứ thật đáng sợ vào ban đêm. [взгляд испуг]
+4. Bạn sẽ không rời đi phải không? [взгляд грусть] [тебе]
+5. Bạn có nghe thấy không? KHÔNG? ĐƯỢC RỒI. [взгляд настороженный] [тебе]
+6. Có vẻ như có ai đó ở đó... [взгляд настороженный]
+7. Ban ngày ở đây không đáng sợ chút nào. [взгляд грусть]
+8. Bạn không sợ vào ban đêm sao? [взгляд вопрос] [тебе]
+9. Tôi không sợ. Tôi chỉ đang cẩn thận thôi. [взгляд не испугался]
+10. Những ngôi sao thật đẹp. Nhưng sẽ tốt hơn nếu trời sáng. [взгляд грусть] [ясно] [не под крышей]
+11. Tôi ước gì trời sáng sớm. [взгляд грусть]
+12. Tôi cảm thấy bình tĩnh hơn khi ở bên bạn. [взгляд радость] [тебе]
+13. Tiếng xào xạc đó là gì vậy? [взгляд настороженный]
+14. Thật tốt khi có một người bạn. [взгляд радость] [тебе]

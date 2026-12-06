@@ -1,0 +1,12 @@
+{
+  "_source": "assets/assets/mcfriend/lines/foe_escort_again.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Quái vật phá: lại xin được đưa về",
+    "L3": "Phù... Vậy đưa mình về được không? [взгляд грусть] [тебе]",
+    "L4": "Thấy không, đáng sợ thế này. Đưa mình về nhà đi. [взгляд грусть] [тебе]",
+    "L5": "Thế là chắc bạn sẽ đưa mình về chứ? [взгляд вопрос] [тебе]",
+    "L6": "Hay ta về nhà trước khi ai đó đến? [взгляд грусть] [тебе]",
+    "L7": "Mình càng sợ hơn nữa. Đưa mình về nhé? [взгляд грусть] [тебе]"
+  }
+}

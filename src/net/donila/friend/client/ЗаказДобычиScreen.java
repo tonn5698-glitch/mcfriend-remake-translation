@@ -31,11 +31,11 @@ public final class ЗаказДобычиScreen extends HandledScreen<Заказ
     @Override
     public void init() {
         super.init();
-        this.блокПоле = new TextFieldWidget(this.textRenderer, this.x + 8, this.y + 20, 64, 16, Text.literal("блок"));
+        this.блокПоле = new TextFieldWidget(this.textRenderer, this.x + 8, this.y + 20, 64, 16, Text.literal("khối"));
         this.блокПоле.setMaxLength(48);
         this.блокПоле.setText("stone");
         this.addDrawableChild(this.блокПоле);
-        this.число = new TextFieldWidget(this.textRenderer, this.x + 8, this.y + 45, 60, 16, Text.literal("количество"));
+        this.число = new TextFieldWidget(this.textRenderer, this.x + 8, this.y + 45, 60, 16, Text.literal("số lượng"));
         this.число.setMaxLength(4);
         this.число.setText("64");
         this.addDrawableChild(this.число);
@@ -52,11 +52,11 @@ public final class ЗаказДобычиScreen extends HandledScreen<Заказ
         for (Slot с : this.handler.slots) {
             context.drawGuiTexture(слот, this.x + с.x - 1, this.y + с.y - 1, 18, 18);
         }
-        context.drawTextWithShadow(this.textRenderer, Text.literal("Образец"), this.x + 128, this.y + 24, 0xAAAAAA);
+        context.drawTextWithShadow(this.textRenderer, Text.literal("Mẫu"), this.x + 128, this.y + 24, 0xAAAAAA);
         // Кнопки раньше были только в mouseClicked — на экране их не было
         // видно вообще. Рисуем обычные прямоугольники с подписями.
-        ЗаказДобычиScreen.кнопка(context, this.textRenderer, this.x + 8, this.y + 70, 72, "Начать", mouseX, mouseY);
-        ЗаказДобычиScreen.кнопка(context, this.textRenderer, this.x + 92, this.y + 70, 72, "Отмена", mouseX, mouseY);
+        ЗаказДобычиScreen.кнопка(context, this.textRenderer, this.x + 8, this.y + 70, 72, "Bắt đầu", mouseX, mouseY);
+        ЗаказДобычиScreen.кнопка(context, this.textRenderer, this.x + 92, this.y + 70, 72, "Hủy", mouseX, mouseY);
     }
 
     private static void кнопка(DrawContext context, net.minecraft.client.font.TextRenderer шрифт, int x, int y, int ш, String текст, int мышьX, int мышьY) {
@@ -74,8 +74,8 @@ public final class ЗаказДобычиScreen extends HandledScreen<Заказ
             this.блокПоле.setText(this.изСлота);
         }
         super.render(context, mouseX, mouseY, delta);
-        context.drawTextWithShadow(this.textRenderer, Text.literal("Блок: имя или образец в слот"), this.x + 8, this.y + 7, 0xFFFFFF);
-        context.drawTextWithShadow(this.textRenderer, Text.literal("Штук (1-128), радиус 48"), this.x + 8, this.y + 38, 0xAAAAAA);
+        context.drawTextWithShadow(this.textRenderer, Text.literal("Khối: nhập tên hoặc đặt mẫu vào ô"), this.x + 8, this.y + 7, 0xFFFFFF);
+        context.drawTextWithShadow(this.textRenderer, Text.literal("Số lượng (1–128), bán kính 48"), this.x + 8, this.y + 38, 0xAAAAAA);
         this.drawMouseoverTooltip(context, mouseX, mouseY);
     }
 

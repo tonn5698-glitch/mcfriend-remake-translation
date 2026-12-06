@@ -1,0 +1,15 @@
+{
+  "_source": "assets/assets/mcfriend/lines/mine_end_portal_open.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Cổng vào Cõi đã mở",
+    "L4": "Cổng không cho mình đi... Mình sẽ đợi bạn ở nhà. [тебе] [дом]",
+    "L5": "Mình không được đi đâu. Bạn đi thì mình về nhà. [тебе] [дом]",
+    "L6": "Mình không đi cùng được... Về nhanh nhé. [тебе]",
+    "L7": "Cổng không cho mình vào. Đợi bạn ở nhà! [тебе] [дом]",
+    "L8": "Mình không đi được. Sẽ đợi bạn. [тебе]",
+    "L9": "Bạn đi một mình à? Về nhanh nhé. [тебе]",
+    "L10": "Nếu bạn vào đó, mình sẽ về nhà. [тебе] [дом]",
+    "L11": "Mình không có đường đến đó... Chỉ cần về là được, nhé? [тебе]"
+  }
+}

@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.donila.friend.McFriend;
+import net.donila.friend.client.GuiLanguage;
 import net.donila.friend.client.skills.Branches;
 import net.donila.friend.client.skills.FightScreen;
 import net.donila.friend.client.skills.SkillSounds;
@@ -60,7 +61,7 @@ extends Screen {
     private long подсказкаС;
 
     public BranchScreen(Screen родитель, Branches.Ветка ветка) {
-        super((Text)Text.literal((String)ветка.название()));
+        super((Text)Text.literal(GuiLanguage.branchName(ветка.id())));
         this.родитель = родитель;
         this.ветка = ветка;
     }
@@ -215,7 +216,7 @@ extends Screen {
         g.fill(x1, y1, x2, y2, 0xFF1B1409);
         g.drawBorder(x1, y1, x2 - x1, y2 - y1, 0xFFC9A24A);
         g.drawBorder(x1 + 1, y1 + 1, x2 - x1 - 2, y2 - y1 - 2, 0xFF5A4520);
-        String имя = this.ветка.название();
+        String имя = GuiLanguage.branchName(this.ветка.id());
         g.drawCenteredTextWithShadow(this.textRenderer, имя, (x1 + x2) / 2, (y1 + y2) / 2 - 4, 0xFFFFD966);
     }
 
@@ -354,7 +355,7 @@ extends Screen {
         }
         очки = своя ? BranchPoints.очки(this.ветка.id()) : BoryaProgress.очки();
         if (очки > 0) {
-            String тк = "Очки: " + очки;
+            String тк = GuiLanguage.points(очки);
             g.drawText(this.textRenderer, тк, 353 - this.textRenderer.getWidth(тк), oy - 2, 8453920, true);
         }
         String ур = String.valueOf(заработано);
@@ -371,7 +372,7 @@ extends Screen {
         Branches.Узел пред = this.узел(n.ряд(), n.ст() - 1);
         // Не понижаем регистр: в «Дружбе» римские цифры должны оставаться
         // заглавными — «Сначала: Сердце II», как и название ступени.
-        return пред == null ? "" : пред.имя();
+        return пред == null ? "" : GuiLanguage.skillName(this.ветка.id(), пред.id(), пред.имя());
     }
 
     /**
@@ -407,41 +408,34 @@ extends Screen {
     private List<FightScreen.Строка> строки(Branches.Узел n) {
         FightScreen.Строка как;
         if (n.вид() == Branches.Вид.ПУСТО) {
-            return List.of(new FightScreen.Строка(this.ветка.ряды().get(n.ряд()) + " — ступень " + n.ст(), 0xFFFFFF), new FightScreen.Строка("Что здесь будет — решим.", 0xAAAAAA));
+            return List.of(new FightScreen.Строка(GuiLanguage.emptySkillTitle(GuiLanguage.branchRow(this.ветка.id(), n.ряд(), this.ветка.ряды().get(n.ряд())), n.ст()), 0xFFFFFF), new FightScreen.Строка(GuiLanguage.emptySkillDescription(), 0xAAAAAA));
         }
         if (this.вид(n) == Branches.Вид.ЕСТЬ) {
-            как = new FightScreen.Строка("Взято", 0x55FF55);
+            как = new FightScreen.Строка(GuiLanguage.opened(), 0x55FF55);
         } else if (!this.можно(n)) {
-            как = new FightScreen.Строка("Сначала: " + this.предыдущий(n), 0x8A8A8A);
+            как = new FightScreen.Строка(GuiLanguage.prerequisite(this.предыдущий(n)), 0x8A8A8A);
         } else {
             int очки = BranchPoints.своя(this.ветка.id()) ? BranchPoints.очки(this.ветка.id()) : BoryaProgress.очки();
             if (очки <= 0) {
-                String чем = switch (this.ветка.id()) {
-                    case "build" -> "закончи постройку";
-                    case "friend" -> "побудь рядом с Борей";
-                    case "garden" -> "поработай на грядках";
-                    case "herd" -> "покорми зверей";
-                    default -> "заработай его делом ветки";
-                };
-                как = new FightScreen.Строка("Нужно очко — " + чем, 0xFFAA00);
+                как = new FightScreen.Строка(GuiLanguage.needPoint(GuiLanguage.reasonForPoint(this.ветка.id())), 0xFFAA00);
             } else {
-                как = new FightScreen.Строка("Можно взять — нужно очко", 0xFFAA00);
-                как.хвост = "твое";
-                как.хвост2 = ". Нагибайся";
+                как = new FightScreen.Строка(GuiLanguage.available(), 0xFFAA00);
+                как.хвост = GuiLanguage.availableSuffix();
+                как.хвост2 = GuiLanguage.availableSuffix2();
             }
         }
         ArrayList<FightScreen.Строка> стр = new ArrayList<FightScreen.Строка>();
-        стр.add(new FightScreen.Строка(n.имя(), 0xFFFFFF));
+        стр.add(new FightScreen.Строка(GuiLanguage.skillName(this.ветка.id(), n.id(), n.имя()), 0xFFFFFF));
         // Длинные описания (особенно «Строительство») не влезали в 370 px
         // и уезжали за край экрана — переносим по словам.
-        for (net.minecraft.text.OrderedText кусок : this.textRenderer.wrapLines(Text.literal(n.что()), 220)) {
+        for (net.minecraft.text.OrderedText кусок : this.textRenderer.wrapLines(Text.literal(GuiLanguage.skillDescription(this.ветка.id(), n.id(), n.что())), 220)) {
             стр.add(new FightScreen.Строка(BranchScreen.строка(кусок), 0xAAAAAA));
         }
         // В ветке Бори навыки идут по рядам, но сами ряды друг от друга
         // независимы: «Защита» не требует «Инструментов». Игроки этого
         // не понимали и думали, что всё надо качать строго по порядку.
         if ("borya".equals(this.ветка.id())) {
-            for (net.minecraft.text.OrderedText кусок : this.textRenderer.wrapLines(Text.literal("Ряды независимы — любой можно начинать первым."), 220)) {
+            for (net.minecraft.text.OrderedText кусок : this.textRenderer.wrapLines(Text.literal(GuiLanguage.independentRows()), 220)) {
                 стр.add(new FightScreen.Строка(BranchScreen.строка(кусок), 0x7A7A7A));
             }
         }

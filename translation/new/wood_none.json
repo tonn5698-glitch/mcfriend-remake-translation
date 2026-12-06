@@ -1,0 +1,13 @@
+{
+  "_source": "assets/assets/mcfriend/lines/wood_none.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Về tay trắng",
+    "L4": "Không tìm thấy cây nào. [взгляд грусть] [тебе]",
+    "L5": "Xung quanh không có cây nào. [взгляд грусть] [тебе]",
+    "L6": "Quanh đây không có cây. Đi tới rừng nhé? [взгляд вопрос] [тебе]",
+    "L7": "Mình tìm rồi, không đâu có cây. [взгляд грусть] [тебе]",
+    "L8": "Không có cây nào. Xa cũng không. [взгляд удивление] [тебе]",
+    "L9": "Ở đây chẳng có rừng. [взгляд грусть] [тебе]"
+  }
+}

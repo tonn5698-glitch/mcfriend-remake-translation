@@ -1,0 +1,13 @@
+{
+  "_source": "assets/assets/mcfriend/lines/mine_berries_ask.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Quả mọng: trước khi ăn, lần đầu",
+    "L4": "Quả gì đây? Phát sáng... Ăn được không? [тебе] [впервые]",
+    "L5": "Ồ, quả phát sáng. Ăn được không? [тебе] [впервые]",
+    "L6": "Không biết quả phát sáng có ăn được không nhỉ? [впервые]",
+    "L7": "Quả hay đèn lồng đây? [впервые]",
+    "L8": "Mình thử một quả được không? Trông ngon quá. [тебе] [впервые]",
+    "L9": "Phát sáng... Nếu ăn vào, mình có phát sáng không? [тебе] [впервые] [засвечусь]"
+  }
+}

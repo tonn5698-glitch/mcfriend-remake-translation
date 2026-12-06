@@ -1,0 +1,15 @@
+{
+  "_source": "assets/assets/mcfriend/lines/fight_gear_fists.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Đánh bằng tay không",
+    "L3": "Được, đánh tay không vậy. [взгляд обычный] [меч]",
+    "L4": "Tay không cũng ổn. [взгляд обычный] [меч]",
+    "L5": "Được. Dùng chân thì dùng chân. [взгляд недовольный] [меч]",
+    "L6": "Thôi cũng được. Đâu có muốn lắm. [взгляд обида] [тебе] [меч]",
+    "L7": "Đánh kiểu cũ vậy. [взгляд недовольный] [меч]",
+    "L8": "Được, đi bộ vậy. [взгляд обычный] [броня]",
+    "L9": "Lông cũng ấm. [взгляд обычный] [броня]",
+    "L10": "Như vậy cũng được. [взгляд обычный] [броня]"
+  }
+}

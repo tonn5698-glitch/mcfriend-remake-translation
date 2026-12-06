@@ -1,0 +1,16 @@
+# Không thể chạy trốn: lá chắn dây leo
+взгляд испуг
+1. Khiên! Lá chắn nhanh hơn! [взгляд испуг]
+2. Tôi đang đóng cửa! [взгляд испуг]
+3. Giá như anh có thể chịu đựng được! [взгляд испуг]
+4. Các mẹ ơi! [взгляд испуг]
+5. Đừng chạy trốn! Khiên! [взгляд испуг]
+6. Cố lên, lá chắn! [взгляд настороженный]
+7. Ồ-ồ-ồ, tôi đóng cửa đây! [взгляд испуг]
+8. Tôi đang trốn đằng sau tấm khiên! [взгляд испуг]
+9. Thế thôi, tôi nhịn! [взгляд настороженный]
+10. Không phải tại tôi! [взгляд испуг]
+11. Shield, đừng làm tôi thất vọng! [взгляд настороженный]
+12. Không nơi nào để chạy! [взгляд испуг]
+13. Cố lên, cố lên, lá chắn! [взгляд настороженный]
+14. Bây giờ nó sẽ bùng nổ! [взгляд испуг]

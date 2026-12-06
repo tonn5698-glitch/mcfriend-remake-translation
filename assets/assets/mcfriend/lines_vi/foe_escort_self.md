@@ -1,0 +1,17 @@
+# Chia tay: nhà ở gần đây, xa hơn nữa
+взгляд радость
+1. Cảm ơn bạn đã xem! Tiếp theo là tôi. [тебе]
+2. Tiếp theo, bản thân tôi, tôi đã ở gần rồi! Cảm ơn! [тебе]
+3. Trang chủ đã gần kề! Cảm ơn bạn, tôi sẽ tiếp tục với nó. [тебе]
+4. Bạn gần như đã đưa tôi đến đó rồi, vậy thì tôi sẽ tự làm! [тебе]
+5. Cảm ơn công ty! Sau đó tôi chạy. [тебе]
+6. Vậy đó, tôi đến từ đây! Cảm ơn! [тебе]
+7. Tôi sẽ chạy từ đây, đừng tiễn tôi nữa. Cảm ơn! [тебе]
+8. Đối với bạn điều đó không đáng sợ chút nào! Tiếp theo là tôi. [тебе]
+9. Gần đến rồi! Cảm ơn bạn, tôi đã chạy. [тебе]
+10. Cảm ơn bạn! Vậy tôi sẽ tự đi, chúc ngủ ngon! [тебе]
+11. Bạn là người tuyệt vời nhất! Nhà ở gần đây, tôi ở một mình. [тебе]
+12. Cảm ơn bạn đã không bỏ cuộc! Tiếp theo là tôi. [тебе]
+13. Trang chủ đã gần kề! Cảm ơn bạn đã đi cùng tôi. [тебе]
+14. Tiếp theo tôi sẽ tự làm, cảm ơn bạn! Bạn là một người bạn thực sự. [тебе]
+15. Cảm ơn bạn! Từ đây không còn đáng sợ nữa. [тебе]

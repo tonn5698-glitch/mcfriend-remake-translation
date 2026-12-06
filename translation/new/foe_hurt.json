@@ -1,0 +1,14 @@
+{
+  "_source": "assets/assets/mcfriend/lines/foe_hurt.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Bị thương và thấy quái",
+    "L4": "Không, không, đau quá rồi! [взгляд испуг]",
+    "L5": "Đừng lại nữa! [взгляд испуг]",
+    "L6": "Đủ rồi! Mình trốn đây! [взгляд испуг]",
+    "L7": "Mình bị thương, đừng đụng vào! [взгляд испуг]",
+    "L8": "Ôi, sườn đau... Phải trốn thôi. [взгляд грусть]",
+    "L9": "Thêm một đòn nữa là mình không chịu nổi! [взгляд испуг]",
+    "L10": "Mình cần nằm nghỉ! [взгляд грусть]"
+  }
+}

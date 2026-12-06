@@ -1,0 +1,94 @@
+skills/SkillsScreen.java:105	Русский
+skills/SkillsScreen.java:237	шерсть
+skills/SkillsScreen.java:283	белая
+skills/SkillsScreen.java:287	вспышка
+skills/SkillsScreen.java:291	ошейник
+skills/SkillsScreen.java:855	|т
+skills/SkillsScreen.java:859	|к
+skills/SkillsScreen.java:957	|тёмный
+skills/SkillsScreen.java:1270	|белый
+skills/SkillsScreen.java:1279	значок
+skills/MineScreen.java:118	к1
+skills/MineScreen.java:118	к2
+skills/MineScreen.java:118	к3
+skills/MineScreen.java:118	к4
+skills/MineScreen.java:118	к5
+skills/MineScreen.java:118	сам
+skills/MineScreen.java:118	удача1
+skills/MineScreen.java:118	удача2
+skills/MineScreen.java:118	удача3
+skills/MineScreen.java:118	удача4
+skills/MineScreen.java:118	находки
+skills/MineScreen.java:676	уголки
+skills/MineScreen.java:677	табличка
+skills/MineScreen.java:680	кружки
+skills/MineScreen.java:687	тряска
+skills/MineScreen.java:688	поломка
+skills/MineScreen.java:689	цепь
+skills/MineScreen.java:694	узел-тряска
+skills/MineScreen.java:695	узел-ломка
+skills/MineScreen.java:701	взял
+skills/MineScreen.java:702	очко
+skills/FightScreen.java:91	м1
+skills/FightScreen.java:91	м2
+skills/FightScreen.java:91	м3
+skills/FightScreen.java:91	м4
+skills/FightScreen.java:91	м5
+skills/FightScreen.java:91	б1
+skills/FightScreen.java:91	б2
+skills/FightScreen.java:91	б3
+skills/FightScreen.java:91	б4
+skills/FightScreen.java:91	лук
+skills/FightScreen.java:91	скелеты
+skills/FightScreen.java:91	крипер
+skills/FightScreen.java:91	арбалет
+skills/FightScreen.java:91	меткость
+skills/FightScreen.java:91	размах
+skills/FightScreen.java:91	щит
+skills/FightScreen.java:91	прыжок
+skills/FightScreen.java:159	твое
+skills/FightScreen.java:160	. Нагибайся
+skills/FightScreen.java:605	уголки
+skills/FightScreen.java:606	табличка
+skills/FightScreen.java:609	кружки
+skills/FightScreen.java:616	тряска
+skills/FightScreen.java:617	поломка
+skills/FightScreen.java:618	цепь
+skills/FightScreen.java:623	узел-тряска
+skills/FightScreen.java:624	узел-ломка
+skills/FightScreen.java:630	взял
+skills/FightScreen.java:631	очко
+skills/Branches.java:34	шахта
+skills/Branches.java:34	добыча
+skills/Branches.java:43	бой
+okno/ОкноБориScreen.java:467	рядом с тобой
+okno/ОкноБориScreen.java:470	 блоке
+okno/ОкноБориScreen.java:470	 блоках
+okno/ОкноБориScreen.java:470	 от тебя
+okno/ОкноБориScreen.java:551	Где он:
+okno/ОкноБориScreen.java:553	Что делает:
+okno/ОкноБориScreen.java:556	Ему нужно:
+okno/ОкноБориScreen.java:566	Где он: 
+okno/ОкноБориScreen.java:588	Блоки
+BoryaBagScreen.java:20	в руке
+BoryaBagScreen.java:21	броня
+skills/SkillClip.java:38	кадров
+skills/SkillClip.java:39	удар
+skills/SkillClip.java:41	меч
+skills/SkillClip.java:50	эффекты
+skills/SkillClip.java:57	кадры
+skills/SkillClip.java:62	под
+McFriendClient.java:101	[Боря] Окно навыков синхронизировано с открытыми ступенями
+McFriendClient.java:229	[дом] поставленное игроком
+McFriendClient.java:230	[дом] примерная зона
+McFriendClient.java:231	[дом] скрыто
+Bubbles.java:97	мурчит
+skills/SkillBranches.java:14	Боря
+skills/SkillBranches.java:14	Шахта
+skills/SkillBranches.java:14	Животноводство
+skills/SkillBranches.java:14	Садовничество
+skills/SkillBranches.java:14	Бой
+skills/SkillBranches.java:14	Дружба
+skills/SkillBranches.java:14	Строительство
+skills/SkillHover.java:390	шерсть
+skills/BoryaFace.java:132	|в

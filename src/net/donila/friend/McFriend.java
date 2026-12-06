@@ -3,6 +3,7 @@
  */
 package net.donila.friend;
 
+import net.donila.friend.talk.LangPick;
 import java.util.Comparator;
 import net.donila.friend.debug.BoryaCommand;
 import net.donila.friend.debug.BugReport;
@@ -119,6 +120,7 @@ implements ModInitializer {
         VillagerInBed.register();
         SkillsCommand.register();
         BoryaCommand.register();
+        LangPick.register();
         net.donila.friend.build.СтройкаКоманда.register();
         BugReport.register();
         Lines.load();
@@ -144,9 +146,13 @@ implements ModInitializer {
         ServerTickEvents.START_SERVER_TICK.register(server -> safeTick("разметка", () -> Placed.сброс()));
         PayloadTypeRegistry.playC2S().register(WheelAsk.TYPE, WheelAsk.CODEC);
         PayloadTypeRegistry.playC2S().register(WheelPick.TYPE, WheelPick.CODEC);
+        PayloadTypeRegistry.playC2S().register(LangPick.TYPE, LangPick.CODEC);
+        PayloadTypeRegistry.playS2C().register(LangPick.TYPE, LangPick.CODEC);
         PayloadTypeRegistry.playS2C().register(WheelShow.TYPE, WheelShow.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(WheelAsk.TYPE, (просьба, context) -> context.server().execute(() -> Wheel.открыть(context.player(), просьба)));
         ServerPlayNetworking.registerGlobalReceiver(WheelPick.TYPE, (выбор, context) -> context.server().execute(() -> Wheel.выбрал(context.player(), выбор)));
+        ServerPlayNetworking.registerGlobalReceiver(LangPick.TYPE, (пакет, context) -> context.server().execute(() -> LangPick.установить(пакет.lang())));
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> ServerPlayNetworking.send(handler.getPlayer(), new LangPick(Settings.get().language())));
         PayloadTypeRegistry.playC2S().register(net.donila.friend.net.ЗаказДобычиПакет.TYPE, net.donila.friend.net.ЗаказДобычиПакет.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(net.donila.friend.net.ЗаказДобычиПакет.TYPE, (пакет, context) ->
             context.server().execute(() -> net.donila.friend.net.ЗаказДобычиПакет.принять(пакет, context.player())));

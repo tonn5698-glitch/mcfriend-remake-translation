@@ -1,0 +1,414 @@
+#FILE foe_in_house
+H1|# Quái vật xông vào nhà
+T|Nó vào nhà rồi! Nó vào nhà rồi! [взгляд испуг]
+T|Đây là nhà tôi, đi ra! [взгляд злость]
+T|Không, đừng vào đây! [взгляд испуг]
+T|Hết chỗ trốn rồi! [взгляд испуг]
+T|Ai cho nó vào vậy?! [взгляд злость]
+T|Nhà không giữ được nó! Chạy tiếp! [взгляд испуг]
+#FILE mine_berries_ask
+H1|# Quả mọng: trước khi ăn, lần đầu
+T|Quả gì đây? Phát sáng... Ăn được không? [тебе] [впервые]
+T|Ồ, quả phát sáng. Ăn được không? [тебе] [впервые]
+T|Không biết quả phát sáng có ăn được không nhỉ? [впервые]
+T|Quả hay đèn lồng đây? [впервые]
+T|Tôi thử một quả được không? Trông ngon quá. [тебе] [впервые]
+T|Phát sáng... Nếu ăn vào, tôi có phát sáng không? [тебе] [впервые] [засвечусь]
+#FILE mine_silverfish
+H1|# Bọ bạc từ đá vỡ
+T|Bọ bạc! Trong tường có thể còn nữa! [тебе]
+T|Cẩn thận, trong đá này có bọ bạc đấy! [тебе]
+T|Chui ra từ đá, vậy là trong tường còn nhiều lắm! [тебе]
+T|Đập tường cẩn thận, trong đó có bọ bạc! [тебе]
+T|Bọ bạc, đừng đập đá ở đây! [тебе] [взгляд недовольный] [голос ворчит]
+T|Bọ bạc trốn trong đá, đừng đập tường! [тебе]
+#FILE mine_slime_first
+H1|# Slime lần đầu
+T|Ồ, slime! Nhảy giỏi quá! [впервые]
+T|Ối, slime! Dính hết người! [впервые] [взгляд недовольный] [голос ворчит]
+T|Thạch đang nhảy à?! [впервые]
+T|Ôi, xanh và trơn quá! [впервые]
+T|Slime! Chỉ mong nó đừng dính vào tôi! [впервые] [взгляд страх]
+T|Buồn cười ghê, nhảy tưng tưng. Nhưng hung dữ. [впервые]
+#FILE mine_spawner_torch
+H1|# Từ spawner chui ra quái, đặt đuốc
+T|Đặt đuốc cạnh spawner, nó sẽ thôi chui ra! [тебе]
+T|Thắp sáng spawner bằng đuốc, không ai chui ra nữa! [тебе]
+T|Đặt đuốc quanh spawner, chúng thích bóng tối! [тебе]
+T|Sáng lên! Đặt đuốc cạnh spawner đi! [тебе]
+T|Đuốc cạnh spawner là chúng dừng lại! [тебе]
+T|Chúng cần bóng tối, đặt đuốc cạnh spawner! [тебе]
+#FILE wood_bag_free
+H1|# Bạn có chỗ trống — trả lại
+T|Ồ, có chỗ trống rồi. Nhận đi! [взгляд удивление] [тебе]
+T|Giờ vừa rồi. Đỡ này! [взгляд радость] [тебе]
+T|Gỗ của bạn đây, cuối cùng! [взгляд радость] [тебе]
+T|Có chỗ rồi à? Nhận đi! [взгляд вопрос] [тебе]
+T|Giờ có chỗ rồi. Lấy đi! [взгляд радость] [тебе]
+T|Cuối cùng! Trả đây. [взгляд радость] [тебе]
+#FILE wood_bag_full
+H1|# Bạn không nhặt được gỗ
+T|Bạn hết chỗ rồi. Để tôi giữ cho. [взгляд удивление] [тебе]
+T|Không vừa à? Tôi mang cho. [взгляд вопрос] [тебе]
+T|Túi bạn đầy rồi. Để tôi giữ một lúc. [взгляд обычный] [тебе]
+T|Không có chỗ để bỏ. Trả sau nhé. [взгляд обычный] [тебе]
+T|Hết chỗ rồi. Có chỗ thì tôi trả. [взгляд обычный] [тебе]
+T|Túi bạn đầy à? Tôi giữ cho. [взгляд обычный] [тебе]
+#FILE wood_give_again
+H1|# Không với tới — đưa lại lần nữa
+T|Ối, lăn mất rồi. Để tôi đưa lại. [взгляд удивление] [тебе]
+T|Chưa tới được, bạn đợi chút. [взгляд обычный] [тебе]
+T|Đỡ lần nữa! [взгляд радость] [тебе]
+T|Trượt. Thử lại nhé. [взгляд обычный] [тебе]
+T|Bạn không bắt được. Thêm lần nữa. [взгляд прищур] [тебе]
+T|Để tôi nhặt lại và ném tiếp. [взгляд обычный] [тебе]
+#FILE wood_more_chest
+H1|# Thêm nữa à? Gỗ cũ vẫn trong rương
+T|Thêm nữa à? Được thôi. Nhưng gỗ cũ vẫn còn trong rương! [взгляд удивление] [тебе]
+T|Lại nữa à? Được. Nhưng trong rương đã có rồi. [взгляд удивление] [тебе]
+T|Thêm gỗ nữa? Gỗ trong rương đâu rồi? Thôi được, chặt tiếp. [взгляд удивление] [тебе]
+T|Còn nữa à? Gỗ trong rương thì sao? Thôi, chặt đây. [взгляд вопрос] [тебе]
+T|Bạn chưa đủ à? Trong rương có rồi. Nhưng thôi. [взгляд прищур] [тебе]
+T|Còn nữa à? Gỗ trong rương vẫn còn đó. Bạn xây cung điện à? [взгляд прищур] [тебе]
+#FILE wood_none
+H1|# Về tay trắng
+T|Không tìm thấy cây nào. [взгляд грусть] [тебе]
+T|Xung quanh không có cây nào. [взгляд грусть] [тебе]
+T|Quanh đây không có cây. Đi tới rừng nhé? [взгляд вопрос] [тебе]
+T|Tôi tìm rồi, không đâu có cây. [взгляд грусть] [тебе]
+T|Không có cây nào. Xa cũng không. [взгляд удивление] [тебе]
+T|Ở đây chẳng có rừng. [взгляд грусть] [тебе]
+#FILE wood_rain_shelter_give
+H1|# Bạn đến chỗ trú của cậu ấy
+T|Bạn đến rồi! Lấy gỗ đi, khi nào còn khô. [взгляд радость] [тебе]
+T|Cầm đi, tôi không dầm mưa đâu. [взгляд недовольный] [тебе]
+T|Lấy đi. Tôi ngồi đây thôi. [взгляд обычный] [тебе]
+T|Tìm thấy tôi rồi! Cầm đi. [взгляд радость] [тебе]
+T|Lấy đi. Tôi không đi đâu hết. [взгляд недовольный] [тебе]
+T|Gỗ đây. Bạn có ô không? [взгляд вопрос] [тебе]
+#FILE wood_rested_give
+H1|# Ngủ dậy — đưa phần đã chặt trước khi ngủ
+T|Ngủ dậy rồi. Đây là phần chặt hôm qua. [взгляд радость] [тебе]
+T|Cầm đi, hôm qua chưa mang được. [взгляд обычный] [тебе]
+T|Gỗ đây. Giờ tôi có sức trở lại. [взгляд радость] [тебе]
+T|Tôi dậy rồi. Cái này cho bạn. [взгляд радость] [тебе]
+T|Ngủ xong vẫn nhớ bạn. Cầm đi. [взгляд радость] [тебе]
+T|Đây là phần chặt trước khi ngủ. [взгляд обычный] [тебе]
+#FILE wood_thanks_more
+H1|# Bạn ném thêm món hữu ích khác
+T|Cảm ơn! Còn rìu thì sao? [взгляд вопрос] [тебе]
+T|Có ích đấy. Nhưng rìu đâu... [взгляд вопрос] [тебе]
+T|Tốt quá. Có rìu không? [взгляд вопрос] [тебе]
+T|Nhận. Nhưng tôi hỏi rìu cơ. [взгляд прищур] [тебе]
+T|Cảm ơn! Cái này không chặt được đâu. [взгляд прищур] [тебе]
+T|Dễ chịu. Còn rìu thì sao? [взгляд вопрос] [тебе]
+#FILE foe_arrows
+H1|# Skeleton bắn
+T|Nó bắn! [взгляд испуг]
+T|Tên! Cúi xuống! [взгляд испуг] [тебе]
+T|Ái, bắn tôi! [взгляд испуг]
+T|Bắn vào tôi! [взгляд испуг]
+T|Đừng bắn! [взгляд испуг]
+T|Chỗ nấp! Cần chỗ nấp! [взгляд испуг]
+T|Nó nhắm vào tôi! [взгляд испуг]
+#FILE foe_hurt
+H1|# Bị thương và thấy quái
+T|Không, không, đau quá rồi! [взгляд испуг]
+T|Đừng lại nữa! [взгляд испуг]
+T|Đủ rồi! Tôi trốn đây! [взгляд испуг]
+T|Tôi bị thương, đừng đụng vào! [взгляд испуг]
+T|Ôi, sườn đau... Phải trốn thôi. [взгляд грусть]
+T|Thêm một đòn nữa là tôi không chịu nổi! [взгляд испуг]
+T|Tôi cần nằm nghỉ! [взгляд грусть]
+#FILE foe_with_you
+H1|# Ban đêm trong hang, không có nhà: xin đi cùng bạn
+T|Tôi đi với bạn được không? [взгляд грусть] [тебе]
+T|Một mình sợ quá... Tôi đi với bạn được không? [взгляд грусть] [тебе]
+T|Bạn dẫn tôi theo nhé? [взгляд грусть] [тебе]
+T|Tôi đi với bạn, được không? [взгляд грусть] [тебе]
+T|Đừng bỏ tôi ở đây. [взгляд грусть] [тебе]
+T|Tôi đi quanh bạn được không? Đến sáng thôi. [взгляд грусть] [тебе]
+T|Đi cùng bạn không sợ. Tôi đi với bạn được không? [взгляд грусть] [тебе]
+#FILE mine_trial_start
+H1|# Thử thách bắt đầu
+T|Ồ, có chuyện gì đó bắt đầu rồi!
+T|Chúng chui ra từ cái này! [тебе]
+T|Cẩn thận, chúng đang leo lên! [тебе]
+T|Đây là bẫy! Chuẩn bị đi! [тебе]
+T|Nó sống lại rồi! Đứng gần tôi! [тебе]
+T|Sắp nóng rồi đây!
+T|Bắt đầu rồi đấy! [взгляд удивление]
+#FILE wood_axe_too_good
+H1|# Chưa dùng được rìu này
+T|Ồ, rìu đẹp! Tôi chưa dùng được. Có cái nào đơn giản hơn không? [взгляд удивление] [тебе]
+T|Cái này sớm quá với tôi. Đưa tôi cái nào dễ hơn? [взгляд вопрос] [тебе]
+T|Rìu tốt, nhưng tôi chưa xứng. Cho tôi cái đơn giản? [взгляд вопрос] [тебе]
+T|Sợ làm hỏng. Có cái nào dễ hơn không? [взгляд вопрос] [тебе]
+T|Rìu này quý quá. Cho tôi cái bình thường. [взгляд прищур] [тебе]
+T|Trả lại bạn. Tôi chưa đủ sức. [взгляд грусть] [тебе]
+T|Tôi còn chẳng nhấc nổi! Có cái nào dễ hơn không? [взгляд удивление] [тебе]
+#FILE wood_by_hand
+H1|# Chặt bằng tay
+T|Được rồi. Chặt bằng tay vậy. [взгляд недовольный]
+T|Sẽ lâu đấy. Nhưng vẫn làm được. [взгляд недовольный]
+T|Chà, đôi chân của tôi... [взгляд грусть]
+T|Bằng tay à? Được thôi. [взгляд удивление]
+T|Đành phải làm kiểu cũ. [взгляд недовольный]
+T|Không sao. Tay tôi khỏe. [взгляд обычный]
+T|Chỉ là đừng mong sớm xong. [взгляд недовольный]
+#FILE wood_help_give
+H1|# Bạn ngừng chặt — đưa hết
+T|Đây, phần tôi vừa chặt! [взгляд радость] [тебе]
+T|Cầm phần của tôi. [взгляд обычный] [тебе]
+T|Cầm đi, của tôi đấy. [взгляд радость] [тебе]
+T|Đây là phần của tôi. [взгляд обычный] [тебе]
+T|Cầm đi. Làm việc với bạn vui lắm. [взгляд радость] [тебе]
+T|Chặt xong rồi, trong lúc bạn chặt. [взгляд обычный] [тебе]
+T|Chúng ta giỏi quá! [взгляд радость] [тебе]
+#FILE wood_rain_near_give
+H1|# Bạn ở gần khi trời mưa
+T|Mưa rồi! Cầm lấy những gì có. [взгляд недовольный] [тебе]
+T|Lấy đi, tôi không muốn ướt. [взгляд недовольный] [тебе]
+T|Đây là phần tôi kịp chặt. Trời mưa mà. [взгляд обычный] [тебе]
+T|Lấy nhanh đi, trời đang nhỏ giọt! [взгляд недовольный] [тебе]
+T|Cầm đi, rồi vào mái che. [взгляд обычный] [тебе]
+T|Mưa rồi. Đây là số tôi kịp làm. [взгляд грусть] [тебе]
+T|Lấy đi, kẻo ướt hết. [взгляд обычный] [тебе]
+#FILE wood_search_far
+H1|# Gần đây không có cây — tìm xa hơn
+T|Ở đây trống trơn. Tôi đi xa hơn. [взгляд обычный]
+T|Không có cây. Tôi đi tìm rừng. [взгляд обычный]
+T|Không có cây nào gần đây. Tôi đi đến rừng. [взгляд обычный]
+T|Phải đi dạo một vòng rồi. [взгляд недовольный]
+T|Rừng xa quá. Tôi sẽ về muộn. [взгляд недовольный]
+T|Ở đây trống quá. Tôi tìm tiếp. [взгляд обычный]
+T|Không sao, tôi chạy tới rừng. [взгляд недовольный]
+#FILE wood_toss_from
+H1|# Không tới gần được — ném từ dưới
+T|Tôi không leo tới chỗ bạn. Bắt nhé! [взгляд обычный] [тебе]
+T|Cầm đi, ném từ đây! [взгляд радость] [тебе]
+T|Bạn không xuống à? Vậy bắt nhé. [взгляд вопрос] [тебе]
+T|Ném đây! Đừng làm rơi. [взгляд радость] [тебе]
+T|Từ đây ném tới được. Cầm nhé! [взгляд прищур] [тебе]
+T|Bạn leo cao quá! Bắt nhé! [взгляд удивление] [тебе]
+T|Bắt được không? Ném đây! [взгляд вопрос] [тебе]
+#FILE allay
+H1|# Allay
+T|Thiên thần nhỏ này là gì vậy?!
+T|Phát sáng.
+T|Mang đồ nếu được nhờ.
+T|Bay lượn. Thú vị đấy.
+T|Hiếm khi thấy mấy con này.
+T|Xanh xanh nhỏ nhỏ.
+T|Dễ thương ghê.
+T|Nghe nói hữu ích. Nhưng tôi còn hữu ích hơn.
+#FILE armadillo
+H1|# Armadillo
+T|Tatu. Mang áo giáp.
+T|Nó có thể cuộn thành quả bóng.
+T|Người ta làm giáp từ nó cho chó.
+T|Vỏ cứng thật.
+T|Con này còn gọi là armadillo. Tên buồn cười.
+T|Dễ thương ghê. Đồ quỷ.
+T|Sợ quá là cuộn lại.
+T|Vảy của nó ngầu quá.
+#FILE axolotl
+H1|# Axolotl
+T|Axolotl!
+T|Dễ thương quá.
+T|Nhỏ và kỳ lạ. Nhưng đáng yêu.
+T|Chúng ăn gì nhỉ? Tò mò quá.
+T|Axolotl. Tên khó đọc, khó phát âm.
+T|Axolotl! Cái tên không hợp với sinh vật đáng yêu này. Đặt tên khác đi, ví dụ Akaky.
+T|Axolotl! Con cá duy nhất tôi không ăn.
+T|Buồn cười.
+#FILE bat
+H1|# Dơi
+T|Dơi.
+T|Kêu chít chít khó chịu quá. [взгляд прищур] [голос ворчит]
+T|Tôi cũng nhìn rõ trong bóng tối. Như mấy con dơi này. [взгляд прищур] [голос спокойно]
+T|Chúng có cắn không nhỉ?
+T|Nhỏ xíu, chỉ vướng thôi. [взгляд прищур] [голос ворчит]
+T|Nếu bị dơi cắn, tôi có thành ma cà rồng không? Hay mèo dơi?
+T|Bay loạn xạ như điên. [летает]
+T|Ban đêm có nhiều lắm.
+#FILE bed_broken
+H1|# Giường của cậu ấy bị phá
+T|Giường tôi đâu?!
+T|Ở đây có giường! Giường CỦA TÔI!
+T|Ai phá giường tôi?!
+T|Giường tôi... đâu rồi?
+T|Vừa nãy còn ở đây. Giường....
+T|Giờ tôi ngủ ở đâu? Giường đâu?
+T|Đùa dai quá. Trả giường lại đi.
+T|Mất giường... Điềm xấu.
+#FILE bed_villager_other
+H1|# Dân làng ngủ trên giường người khác, Borya không có chỗ ngủ
+T|Nhường chỗ đi! Tôi cũng cần ngủ. [взгляд недовольный]
+T|Dậy đi, hàng xóm! Hôm nay tôi ngủ ở đây. [взгляд прищур]
+T|Dậy! Đến lượt tôi ngủ. [взгляд недовольный]
+T|Này! Đây không phải giường của bạn. [взгляд злость]
+T|Xì! Tôi không có chỗ ngủ. [взгляд злость]
+T|Làm ơn nhường giường. Tôi hết chỗ rồi. [взгляд грусть]
+T|Hm... Bạn nhích ra được không? [взгляд вопрос]
+T|Về giường của bạn đi. Tôi ngủ ở đây. [взгляд недовольный]
+#FILE bee
+H1|# Ong
+T|ÁÁÁÁ! ONG!
+T|ĐI CHỖ KHÁC ĐI!
+T|ĐỪNG BÁM THEO TÔI!
+T|GHÉT BỌN CHẾT TIỆT NÀY!
+T|ĐỪNG ĐỤNG TÔI! TÔI CŨNG KHÔNG ĐỤNG BẠN! [пятится]
+T|KHÔNG! KHÔNG!
+T|GHÉT ONG!
+T|IM ĐI! IM ĐI!
+#FILE camel
+H1|# Lạc đà
+T|Lạc đà.
+T|Cao ghê.
+T|Lạc đà nè! Hiểu chứ? Kiểu như lạc đà và... [пауза 2] [взгляд прищур] [голос ворчит] Thôi! [тебе]
+T|Tôi chưa từng cưỡi con nào.
+T|Lạc đà. Tôi nể.
+T|Bướu gì mà kỳ quá. Không phải lạc đà nào cũng kỳ, nhưng con này thì kỳ thật. [взгляд прищур]
+T|Nhổ như llama đấy.
+T|Bướu đẹp đấy.
+#FILE cat
+H1|# Mèo
+T|Mèo.
+T|Mèo ơi!
+T|Tự đi dạo đấy. [не сидит]
+T|Thích cá. Tôi cũng thích.
+T|Mèo. Tôi cũng là mèo... chắc vậy.
+T|Chắc mềm lắm.
+T|Ước gì được vuốt ve nó...
+T|Gừ gừ à? Hay tôi tưởng thế?
+#FILE chicken
+H1|# Gà
+T|Gà.
+T|Không thích gà lắm. Có lần gà trống mổ tôi. [тебе]
+T|Có trứng không? Nếu tìm được thì sao nhỉ?
+T|Nhỏ xíu...
+T|Nhìn cái gì thế?
+T|Gà thì là gà thôi.
+T|Rơi từ trên cao xuống mà không chết. Tôi đã thử. Đừng hỏi vì sao... [тебе]
+T|Lông vũ.
+#FILE cow
+H1|# Bò
+T|Ồ, bò! MUUUU!
+T|Muuuu! Không biết nó có hiểu tôi không nhỉ?
+T|Chào bò con! Tôi thích bò! Chúng ngon lắm!
+T|Giá có sữa thì tốt. Tôi thích sữa.
+T|Khỏe thật. Không biết lấy được bao nhiêu thịt nhỉ?
+T|Sao bạn ở đây một mình thế? [нет других]
+T|Bò! Tôi thích bò.
+T|Hay ghê! Có làm bạn với bò được không nhỉ? Nhưng làm bạn rồi thì không ăn thịt được nữa. Tiếc quá.
+#FILE dolphin
+H1|# Cá heo
+T|Cá heo!
+T|Cá heo xinh quá.
+T|Nghe nói cá heo thông minh.
+T|Cá heo có ăn được không?
+T|Cá heo. Tôi thích chúng.
+T|Ồ, dễ thương quá!
+T|Đừng cho nó cá! Cho tôi!
+T|Đang chơi đùa.
+#FILE donkey
+H1|# Lừa
+T|Lừa.
+T|Nghe nói bướng lắm.
+T|Lừa-lam alaikum!
+T|Tai to thế.
+T|Lừa. Chăm chỉ.
+T|Đừng la nó.
+T|Chậm nhưng đáng tin.
+T|Cũng là ngựa đấy, chỉ là theo kiểu riêng.
+#FILE fight_gear_fists
+H1|# Đánh bằng tay không
+T|Được, đánh tay không vậy. [взгляд обычный] [меч]
+T|Tay không cũng ổn. [взгляд обычный] [меч]
+T|Được. Dùng chân thì dùng chân. [взгляд недовольный] [меч]
+T|Thôi cũng được. Đâu có muốn lắm. [взгляд обида] [тебе] [меч]
+T|Đánh kiểu cũ vậy. [взгляд недовольный] [меч]
+T|Được, đi bộ vậy. [взгляд обычный] [броня]
+T|Lông cũng ấm. [взгляд обычный] [броня]
+T|Như vậy cũng được. [взгляд обычный] [броня]
+#FILE fight_shield_arrow
+H1|# Tên trúng khiên
+T|Ha! Trúng khiên! [взгляд радость]
+T|Khiên giữ được! [взгляд прищур]
+T|Không xuyên được đâu! [взгляд прищур]
+T|Ngay vào khiên! [взгляд радость]
+T|Cảm ơn khiên! [взгляд радость]
+T|May có cái khiên này. [взгляд обычный]
+T|Bật ra rồi! [взгляд удивление]
+T|Bắn bao nhiêu cũng được! [взгляд прищур]
+#FILE fish
+H1|# Cá
+T|Cá! Muốn ăn.
+T|Đói quá.
+T|Tôi thích cá. Nhưng muốn ăn thì phải xuống nước. Mà tôi không muốn xuống nước. Khó xử thật.
+T|Bùm!
+T|Chiên lên ăn thì ngon.
+T|Cá thở dưới nước như thế nào nhỉ? Tôi từng thử rồi nhưng không được. Dù đã cố gắng rất nhiều. [тебе]
+T|Tôi sẽ ăn bạn khi bạn lơ là cảnh giác.
+T|Bỏ vào xô thì được này.
+#FILE foe_escort_morning
+H1|# Đưa về: trời sáng
+T|Sáng rồi! Từ đây tôi tự đi, cảm ơn! [взгляд радость] [тебе]
+T|Trời sáng rồi! Cảm ơn bạn đã ở cạnh. [взгляд радость] [тебе]
+T|Mặt trời! Giờ không sợ nữa. [взгляд радость] [ясно] [не под крышей]
+T|Sáng rồi! Từ đây tôi tự đi, cảm ơn! [взгляд радость] [тебе]
+T|Sáng rồi! Bạn đã cứu tôi đêm nay. [взгляд радость] [тебе]
+T|Sáng rồi, không sợ nữa! [взгляд радость]
+T|Hết đêm rồi, cảm ơn bạn đã ở cùng! [взгляд радость] [тебе]
+T|Đêm qua hết rồi! [взгляд радость] [тебе]
+#FILE foe_escort_no
+H1|# Trả lời «Không»
+T|Thôi... Tôi ngồi đây đến sáng. [взгляд обида]
+T|Vậy thì thôi. Sáng tôi tự về. [взгляд обида]
+T|Thôi. Tôi lại chui xuống đất. [взгляд грусть]
+T|Được rồi. Tôi ngồi đây. [взгляд обида]
+T|Cảm ơn nhé. [взгляд обида] [тебе]
+T|Thôi, tôi không giận đâu. Thật. [взгляд обида] [тебе]
+T|Hẹn sáng mai, nếu còn sống. [взгляд грусть] [тебе]
+T|Được... Tôi ở trong hang. [взгляд грусть]
+#FILE foe_no_sleep
+H1|# Không ngủ được vì quái gần
+T|Không ngủ được khi chúng vẫn lang thang. [взгляд недовольный]
+T|Có ai đó đi lại... Tôi không nằm đâu. [взгляд настороженный]
+T|Ngủ sao được khi quái ở dưới cửa sổ? [взгляд недовольный]
+T|Chúng còn ở gần thì tôi không chợp mắt. [взгляд настороженный]
+T|Ai đó sau tường... [взгляд настороженный]
+T|Để chúng đi trước đã. [взгляд недовольный]
+T|Ngủ cạnh quái à? Không đâu. [взгляд злость]
+T|Không nằm được. Sợ quá. [взгляд грусть]
+#FILE foe_pillar
+H1|# Ngồi trên cột, quái ở dưới
+T|Không với tới được đâu! [взгляд не испугался]
+T|Ê! [взгляд испуг] [тебе]
+T|Tôi ngồi đây một lát được không? [взгляд испуг]
+T|Cao đây, nhìn xa lắm! [взгляд не испугался]
+T|Đi đi, tôi không xuống đâu! [взгляд злость]
+T|Cứu tôi! Nó rình tôi! [взгляд испуг] [тебе]
+T|Để nó đi đã. [взгляд настороженный]
+T|Ha! Không leo lên được đâu! [взгляд не испугался]
+#FILE foe_warn
+H1|# Sau lưng!
+T|Sau lưng! [взгляд испуг] [тебе]
+T|Quay lại! [взгляд испуг] [тебе]
+T|Sau lưng bạn! [взгляд испуг] [тебе]
+T|Cẩn thận, sau lưng! [взгляд испуг] [тебе]
+T|Nó đứng sau lưng bạn! [взгляд испуг] [тебе]
+T|Sau lưng, sau lưng! [взгляд испуг] [тебе]
+T|Quay nhanh lên! [взгляд испуг] [тебе]
+T|Coi chừng! [взгляд испуг] [тебе]
+#FILE fox
+H1|# Cáo
+T|Cáo!
+T|Màu đỏ. Gian xảo.
+T|Tôi thích cáo. Chúng ăn gà. Gà thì tôi không thích.
+T|Mặt gian thật.
+T|Cáo. Đẹp quá.
+T|Cáo con!
+T|Cáo! Ăn quả mọng, tôi thấy rồi.
+T|Cáo kêu thế nào nhỉ?

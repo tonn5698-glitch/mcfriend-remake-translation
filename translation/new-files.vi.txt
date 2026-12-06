@@ -1,0 +1,159 @@
+#FILE boredom
+H1|# Chán
+L5|Hm... làm gì bây giờ nhỉ. [голос ворчит]
+L6|Chán đến nổi da gà. [тебе] [взгляд грусть]
+L7|Để tôi nhìn quanh xem có gì không.
+L8|Chơi vòng tròn, vòng tròn... vô ích cả. [взгляд прищур]
+L9|Bạn ở đây mà tôi vẫn chán. [тебе] [взгляд радость]
+L10|Ối!.. Không sao, tôi không đau. [взгляд испуг] [голос испуг]
+L11|Tôi đang nghĩ ngợi thôi. Bạn cứ đi đi, tôi sẽ đuổi kịp. [тебе]
+L12|Chán là khi đến chuột cũng chẳng muốn bắt. [голос ворчит]
+#FILE breed_help
+H1|# Giúp nuôi thú sinh sản
+L4|Nhìn kìa, tụi nó sắp đến lúc rồi! [тебе]
+L5|Để tôi cho một cặp ăn nhé. [взгляд радость]
+L6|Đây, để tôi cho tụi bây... [взгляд обычный]
+L7|Sắp có con mới rồi đấy, nhìn xem. [тебе]
+L8|Chúng tìm được nhau rồi, để tôi giúp. [взгляд радость]
+L9|Đừng lo, tôi sẽ cho chúng ăn. [тебе]
+L10|Đây, mỗi con một miếng nhé? [взгляд прищур]
+L11|Chẳng mấy chốc sẽ có con nhỏ xuất hiện đấy. [тебе]
+L12|Nhìn kìa, dê con đang đi về phía bạn. [тебе] [взгляд радость]
+L13|Tôi cho chúng cỏ khô rồi, giờ con nào cũng vui vẻ. [взгляд обычный]
+#FILE build_ask
+H1|# Xin nguyên liệu xây dựng
+L4|Tôi thiếu nguyên liệu để xây. Bỏ vào rương giúp tôi nhé? [тебе]
+L5|Rương trống trơn — bỏ vào đó những thứ tôi đã nhờ. [тебе]
+L6|Tôi định xây tiếp mà thiếu nguyên liệu. Bổ sung vào rương đi. [тебе]
+L7|Công trình đang dừng: trong rương thiếu khối. [тебе]
+L8|Đưa nguyên liệu cho tôi, tôi sẽ xây xong. [тебе]
+L9|Không tiếp tục được: rương trống rỗng. [тебе]
+L10|Cần khối để xây nhà/nông trại. Bỏ vào rương đi. [тебе]
+L11|Tôi chờ nguyên liệu trong rương, rồi tự xây tiếp. [тебе]
+#FILE build_done
+H1|# Công trình đã xong
+L4|Xong rồi! Xem tôi làm được gì nè. [тебе]
+L5|Công trình xong rồi — vào xem đi. [тебе]
+L6|Tôi xây xong rồi. Theo tôi thấy cũng khá đẹp. [тебе]
+L7|Đã đủ hết! Cảm ơn nguyên liệu nhé. [тебе]
+L8|Xong — nông trại/nhà/khu buôn bán đang chờ chủ nhân. [тебе]
+L9|Tôi làm xong rồi. Hy vọng bạn thích. [тебе]
+#FILE dungeon_loot
+H1|# Lục soát hầm ngục
+L5|Nhìn kìa, có rương! Để tôi xem trong đó có gì. [тебе]
+L6|Cẩn thận, ở đây tối... Tôi ở ngay bên cạnh. [тебе] [голос испуг]
+L7|Ồ, có thứ hay ho đây! Tôi mang đến cho bạn. [тебе] [взгляд радость]
+L8|Đừng đụng vào vội, để tôi tự xử lý. [тебе] [взгляд прищур]
+L9|Đây, tôi tìm thấy trong hầm ngục này. [тебе]
+L10|Mọi thứ trong hộp đều là của bạn. [тебе] [взгляд радость]
+#FILE farm_help
+H1|# Giúp việc trên luống
+L4|Nhìn kìa, chín rồi! Để tôi thu hoạch. [взгляд обычный]
+L5|Để tôi giúp bạn với mấy luống nhé. [тебе]
+L6|Thêm một hàng nữa là xong. [взгляд прищур]
+L7|Tôi trồng thêm hạt giống nhé, bạn không phiền chứ? [тебе]
+L8|Mùa màng tự đòi được hái rồi. [взгляд радость]
+L9|Tới lúc thu hoạch rồi. [взгляд обычный]
+L10|Luống đã gọn gàng — tôi ở đây. [тебе]
+L11|Tôi trồng nốt đây, đợi chút. [взгляд обычный]
+L12|Hạt xếp hàng — tối là có salad. [взгляд радость]
+L13|Đừng giẫm lên luống nhé. [тебе] [взгляд прищур]
+#FILE find_help
+H1|# Đồ nhặt được
+L4|Nhìn này, tôi tìm được cái này! Bạn sẽ dùng được. [тебе]
+L5|Trong mỏ lúc nào cũng có thứ gì đó, ngoài quặng. [взгляд прищур]
+L6|Cái này cho bạn, thật đấy. Tôi đã no đồ nhặt rồi. [тебе]
+L7|Mèo thì tha chuột, còn tôi thì tha cái này. Đừng hỏi tại sao. [взгляд радость]
+L8|Tôi để gần đây, bạn tự lấy nhé? [тебе] [взгляд обычный]
+L9|Có vẻ đây là mạch quặng thú vị nhất. [тебе]
+#FILE fishing_help
+H1|# Câu cá
+L5|Nhìn này, tôi câu được cá! Bữa tối cho bạn đây. [тебе]
+L6|Mặt nước lặng — nghĩa là cá đang cắn câu. [взгляд прищур]
+L7|Tôi không thích ướt chân, nhưng vì bạn thì tôi chịu. [тебе]
+L8|Lại cắn câu! Để tôi kéo lên cái gì đó. [тебе] [взгляд радость]
+L9|Cá tự nhảy vào giỏ rồi. [голос мурчит]
+L10|Đây, cá tươi đấy. [тебе]
+L11|Trước đây chủ nhân cũng hay câu cạnh tôi. Tôi nhớ. [взгляд грусть]
+L12|Đừng lo, tôi không làm rơi cần câu xuống nước đâu. [тебе]
+#FILE go_block
+H1|# Đi đến khối
+L5|Hiểu rồi, tôi đi đến chỗ bạn đang nhìn. [тебе]
+L6|Đừng đánh nó — tôi chỉ đến đứng cạnh thôi. [тебе] [взгляд прищур]
+L7|Bạn nhìn đâu, tôi đi đó. [тебе] [взгляд радость]
+L8|Tôi đi. Không đụng vào khối đâu, thật đấy. [тебе]
+L9|Đi tới rồi đứng cạnh, được không? [тебе] [взгляд радость]
+L10|Bạn dắt tôi đi vòng vòng hả?... Thôi, đùa thôi. Tôi đi. [тебе] [голос ворчит]
+#FILE growth
+H1|# Luyện tập thực tế
+L5|Meo! Hình như tôi đã dai sức hơn. [тебе]
+L6|Giờ tôi không mệt lâu nữa, thật đấy! [тебе] [взгляд радость]
+L7|Tôi có thêm sức lực! Cảm ơn bạn đã ở bên. [тебе]
+L8|Chân không đau nữa. Tôi còn làm tiếp được! [тебе] [голос радость]
+L9|No lâu hơn — nên không cần chạy đi tìm đồ ăn. [тебе]
+L10|Tôi đã khỏe hơn. Giờ đánh nhau cũng không sợ nữa. [тебе] [взгляд обычный]
+#FILE hostess
+H1|# Bà chủ cũ
+L5|Bà chủ đi rồi, nhưng để lại cho tôi cái cuốc. Tôi vẫn giữ kỹ. [тебе]
+L6|Bà gọi tôi là Borka. Bạn cũng gọi vậy nếu muốn. [тебе] [взгляд радость]
+L7|Tay bà thơm mùi đất và bánh mì mới nướng. Tôi nhớ. [взгляд грусть]
+L8|Bà hay nói: «Đào từ từ thôi, Borka, đừng vội.» [голос спокойно]
+L9|Tôi đã lâu mới hiểu sao bà để lại cái cuốc cho tôi. [тебе]
+L10|Mỗi khi mưa, tôi lại lấy cuốc của bà ra và cầm trong tay. [взгляд грусть]
+L11|Bà chưa bao giờ mắng tôi vì bẩn. Bà chỉ cười thôi. [тебе] [взгляд радость]
+L12|Cái cuốc đã cũ từ lúc đó rồi. Bà vẫn không đổi. [взгляд прищур]
+L13|Tôi đã hứa đào cẩn thận. Gần như làm được rồi. [тебе] [взгляд грусть]
+L14|Biết không, bà không bỏ tôi đâu. Bà chỉ đi xa thôi. [тебе]
+L15|Khi cầm cuốc của bà, tôi cảm thấy như bà đang ở đây. [взгляд радость]
+L16|Bà nhỏ nhắn, còn cái cuốc thì gần bằng tôi. [тебе] [взгляд удивление]
+L17|Bà ơi, cuối cùng tôi cũng học được rồi. Bà sẽ tự hào lắm. [тебе] [взгляд радость]
+L18|Đừng lấy cuốc của bà khi chưa hỏi nhé. Nó quý với tôi lắm. [тебе] [голос ворчит]
+#FILE mine_order_done
+H1|# Khai thác theo đơn xong
+L4|Xong rồi, tôi đã lấy đủ những gì bạn yêu cầu! [тебе]
+L5|Đủ số lượng rồi — xem trong túi của tôi. [тебе]
+L6|Đơn đã xong. Còn cần gì nữa không? [тебе]
+#FILE mine_order_none
+H1|# Không thấy khối quanh đây
+L4|Không thấy khối nào như vậy quanh đây. Dẫn tôi lại gần đi. [тебе]
+L5|Quanh đây không có đá như vậy. Dẫn tôi đến đó nhé? [тебе]
+L6|Tìm mãi chẳng thấy gì. Ở đây không có khối này. [тебе]
+#FILE mine_order_unknown
+H1|# Không biết khối này
+L4|Không biết khối này là gì. Bạn gõ lại cách khác được không? [тебе]
+L5|Tôi không thấy khối như vậy. Kiểm tra lại tên nhé. [тебе]
+L6|Tôi không hiểu nên đào gì. Đưa cho tôi khối đó hoặc tên chuẩn. [тебе]
+#FILE night_guard
+H1|# Canh gác ban đêm
+L5|Đêm rồi. Tôi canh ở ngoài nhà, bạn cứ ngủ yên. [тебе]
+L6|Nghe thấy tiếng sột soạt... Chắc chỉ là con chuột thôi. Chắc vậy. [взгляд испуг]
+L7|Có ai đi lại quanh đây. Tôi sẽ không để ai đến gần. [голос ворчит]
+L8|Đi vòng quanh — như vậy yên tâm hơn. [мурчит]
+L9|Nhà vẫn ổn. Bạn có thể nghỉ. [тебе] [взгляд радость]
+L10|Sắp sáng rồi, tôi sẽ chịu được. [взгляд прищур]
+L11|Tôi canh cho. Bạn sẽ không để ý đâu. [тебе]
+L12|Có gì thì tôi đánh thức bạn. Hứa đấy. [тебе] [голос спокойно]
+#FILE offline
+H1|# Không có bạn
+L5|Bạn đi rồi... Tôi đi dạo quanh sân một chút. [голос ворчит]
+L6|Không sao, tôi không buồn. Thật đấy. [взгляд грусть]
+L7|Trong lúc bạn vắng, tôi tập luyện chút đỉnh. [мурчит]
+L8|Không có bạn thì hầm mỏ cũng chẳng còn là hầm mỏ. Nhưng tôi vẫn sẽ xem. [взгляд прищур]
+L9|Quay lại sớm nhé, được không? [тебе] [взгляд радость]
+L10|Tôi ở đây. Chỉ đi dạo thôi. [голос спокойно]
+#FILE relations_bad
+H1|# Quan hệ xấu
+L5|Bạn làm tôi tổn thương. Tôi không muốn chia sẻ với bạn nữa. [тебе]
+L6|Tôi tự đi tìm đồ ăn, tự ăn đi. [тебе] [голос злой]
+L7|Bây giờ bạn không đáng được tôi giúp. [тебе] [взгляд обида]
+L8|Xin lỗi trước đã, rồi hãy nhờ vả. [тебе] [голос ворчит]
+L9|Tôi nhớ cách bạn đối xử với tôi. [тебе] [взгляд грусть]
+L10|Chờ đi. Đến khi nào tôi chưa giúp được. [тебе]
+#FILE relations_good
+H1|# Quan hệ tốt
+L5|Gì cho bạn tôi cũng làm, thật đấy. [тебе]
+L6|Bạn là người của tôi. Tôi nhớ điều đó. [тебе] [взгляд радость]
+L7|Để tôi tự lo, bạn cứ nghỉ ngơi. [тебе] [голос спокойно]
+L8|Luống thì tôi sẽ xem, bạn đừng lo. [тебе]
+L9|Đây, cầm lấy. Tôi đã chọn cho bạn. [тебе] [взгляд радость]
+L10|Bạn tốt lắm. Ở bên bạn thật dễ chịu. [тебе] [мурчит]

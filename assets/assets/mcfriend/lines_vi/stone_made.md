@@ -1,0 +1,21 @@
+# Làm đồ bằng đá
+взгляд радость
+голос радость
+1. Nhìn kìa, nhìn kìa! Đó là một {thứ}! [взгляд радость]
+2. Ai có {thứ}? Tôi có! [взгляд радость]
+3. Bạn có biết tôi đã làm gì không? Đó là một {thứ}! [взгляд радость]
+4. Và đây là {thứ}, ngay từ hòn đá. [взгляд радость]
+5. Hãy nhìn xem, bây giờ tôi đã có {thứ} giống như một bậc thầy thực sự! [взгляд радость]
+6. Bạn sẽ không tin đâu, giờ tôi đã có {thứ}! [взгляд радость]
+7. Hãy gặp {thứ} này! [взгляд радость]
+8. Vâng, đây là một {vật}! Tôi đã tự mình làm điều đó, một cách trung thực. [взгляд прищур]
+9. Hoan hô, giờ chúng ta đã có {thing}! [взгляд радость]
+10. Nếu có thì {thing} hiện đã ở đó. Liên hệ với chúng tôi! [взгляд прищур]
+11. Bao nhiêu đá đã ra đi mà giờ lại có {thứ}! [взгляд обычный]
+12. Ai tuyệt vời ở đây? Tôi tuyệt vời! Tôi có {thứ}! [взгляд радость]
+13. Hãy xem tôi có thể làm được gì này! Đó là một {thứ}. [взгляд прищур]
+14. Đoán xem tôi có gì nào. Đúng vậy, {thứ}! [взгляд прищур]
+15. Cuối cùng, tôi cũng có {thứ}! [взгляд радость]
+16. Hãy nhìn vào thứ vừa xuất hiện! Đó là một {thứ}. [взгляд радость]
+17. Viên đá rất hữu ích! Bây giờ có {thứ}. [взгляд радость]
+18. Ôi! Tôi có {thứ}! [взгляд удивление]

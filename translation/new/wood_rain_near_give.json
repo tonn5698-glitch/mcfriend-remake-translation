@@ -1,0 +1,14 @@
+{
+  "_source": "assets/assets/mcfriend/lines/wood_rain_near_give.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Bạn ở gần khi trời mưa",
+    "L4": "Mưa rồi! Cầm lấy những gì có. [взгляд недовольный] [тебе]",
+    "L5": "Lấy đi, mình không muốn ướt. [взгляд недовольный] [тебе]",
+    "L6": "Đây là phần mình kịp chặt. Trời mưa mà. [взгляд обычный] [тебе]",
+    "L7": "Lấy nhanh đi, trời đang nhỏ giọt! [взгляд недовольный] [тебе]",
+    "L8": "Cầm đi, rồi vào mái che. [взгляд обычный] [тебе]",
+    "L9": "Mưa rồi. Đây là số mình kịp làm. [взгляд грусть] [тебе]",
+    "L10": "Lấy đi, kẻo ướt hết. [взгляд обычный] [тебе]"
+  }
+}

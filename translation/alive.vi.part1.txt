@@ -1,0 +1,321 @@
+H1|# Lời thoại về sinh vật
+L2|O, bò kìa! MUUUU!
+L3|Muuuu! Không biết nó có hiểu tôi nói gì không nhỉ?
+L4|Chào bé bò! Tôi thích bò lắm! Chúng ngon lắm!
+L5|Giá có sữa thì tốt quá. Tôi thích sữa.
+L6|Khỏe thật. Không biết lấy được bao nhiêu thịt nhỉ?
+L7|Sao bạn ở đây một mình thế? [нет других]
+L8|Bò kìa! Tôi thích bò.
+L9|Hay ghê! Có làm bạn với bò được không nhỉ? Nhưng nếu làm bạn thì không ăn thịt nó được nữa. Tiếc quá.
+L10|Trên lưng nó là cái gì thế? Thật sự là sao vậy? [впервые]
+L11|Nấm. Đúng là điên rồ.
+L12|Cái này cũng tính là bò à? [один раз]
+L13|Lần đầu tôi thấy kiểu này. Thật ra cũng không hẳn là lần đầu... [уже видел]
+L14|Nấm mọc ngay trên lưng bò là thế nào nhỉ?
+L15|Vắt sữa được không ta?
+L16|Đỏ quá nhỉ.
+L17|MuuuuHài! HE-HE! Tôi tự nghĩ ra đấy.
+L18|Lợn.
+L19|Khịt, khịt.
+L20|Béo tròn, có vẻ thoải mái.
+L21|Cho nó củ cà rốt nhỉ. Lợn ăn cà rốt đúng không? (chỉ nói khi chưa mở khóa chăn nuôi)
+L22|Lợn! Hay quá.
+L23|Oai ghê. Như con lợn giấy vậy. Hay không phải thế nhỉ?
+L24|Tôi thích lợn, chúng không nói dối. Ít nhất là chưa ai nói dối tôi. Không hẳn tôi hiểu chúng. Nhưng con này thì tôi lại đang lừa nó đấy!
+L25|Đang làm gì thế?
+L26|Cừu.
+L27|Lông dài ra rồi. (chỉ khi lông thật sự đã dài)
+L28|Đến lúc xén lông rồi. (chỉ khi lông thật sự đã dài)
+L29|Be be!
+L30|Cừu trọc lốc... (chỉ khi thật sự không còn lông)
+L31|Lông này làm nệm giường thì tốt. (chỉ khi chưa có giường)
+L32|Ăn cỏ không? Tôi có cỏ.
+L33|Xoăn tít.
+L34|Gà.
+L35|Không thích gà lắm. Có lần bị gà trống mổ.
+L36|Có trứng không? Nếu tôi tìm được thì sao nhỉ?
+L37|Nhỏ xíu...
+L38|Nhìn cái gì thế?
+L39|Gà thì là gà thôi.
+L40|Rơi từ trên cao mà không chết. Tôi đã thử. Đừng hỏi vì sao...
+L41|Lông vũ.
+L42|Thỏ!
+L43|Nhìn kìa, nhỏ xíu.
+L44|Im nào! Có thỏ kìa! Dọa nó chạy mất!
+L45|Tai dài.
+L46|Dễ thương ghê. Tiếc là không lại gần được.
+L47|Thỏ. Dễ thương quá.
+L48|Thỏ! Nhanh thật đấy!
+L49|Thích cà rốt, chắc chắn. À thôi, không chắc...
+L50|Dê.
+L51|Con này húc được đấy.
+L52|Kỳ quặc.
+L53|Thấy sừng không? Tôi đứng xa ra.
+L54|Dê. Tôi nể.
+L55|Đôi khi kêu to đến mức ù tai.
+L56|Cứ chui vào chỗ không nên chui.
+L57|Hình như cũng có sữa. Nhưng thôi, không dám đâu...
+L58|Sói.
+L59|Chó ngoan. Chắc vậy.
+L60|Hoang dã nhưng có vẻ không hung dữ.
+L61|Cho bạn khúc xương nhé.
+L62|Đừng gầm, tôi là người nhà. Gần như vậy.
+L63|Sói. Tôi tuy là mèo nhưng bạn đừng ăn tôi nhé!
+L64|Gâu?
+L65|Có khi mình thuần hóa nó được nhỉ?
+L66|Mèo.
+L67|Mèo ơi mèo.
+L68|Tự đi dạo một mình. (chỉ khi không được người chơi buộc)
+L69|Thích cá.
+L70|Mèo. Tôi cũng là mèo... chắc vậy.
+L71|Chắc mềm lắm.
+L72|Ước gì được vuốt ve nó...
+L73|Đang kêu gừ gừ à? Hay tôi tưởng thế?
+L74|Mèo rừng.
+L75|Mèo rừng hoang dã.
+L76|Con mèo rừng đẹp quá.
+L77|Có mèo rừng kìa. Họ hàng của tôi! Tôi chắc chắn.
+L78|Mèo đốm nhỏ.
+L79|Có mèo rừng kìa! Không cho cá đâu. Có cá thì tôi ăn rồi.
+L80|Mèo rừng! Có mèo rừng kìa! Đừng làm nó sợ!
+L81|Ôi trời! Mèo rừng!
+L82|Vẹt!
+L83|Nhiều màu quá.
+L84|Không thích vẹt lắm.
+L85|Nói chung tôi không thích chim lắm.
+L86|Bay đi!
+L87|Vẹt. Hiếm khi thấy.
+L88|Bánh quy thì không được cho nó. Chắc chắn không được.
+L89|Hót líu lo.
+L90|Ngựa.
+L91|Được cưỡi thì tốt. Tiếc là tôi không biết.
+L92|Khỏe ghê.
+L93|Cưỡi nó thì tôi không làm đâu.
+L94|Ngựa. Đẹp quá.
+L95|Bờm đẹp quá!
+L96|Chắc nhanh lắm nhỉ.
+L97|Thích táo.
+L98|Lừa.
+L99|Nghe nói bướng lắm.
+L100|Người ta dùng nó chở rương.
+L101|Tai to thế.
+L102|Lừa. Chăm chỉ.
+L103|Đừng la nó.
+L104|Chậm nhưng đáng tin.
+L105|Cũng là ngựa đấy, chỉ là theo kiểu riêng.
+L106|La.
+L107|Con lai. Nhưng khỏe.
+L108|Chở hàng được.
+L109|La. Chăm chỉ.
+L110|Nhìn thản nhiên quá.
+L111|Chẳng gì làm nó ngạc nhiên được.
+L112|Đứng yên đó thôi.
+L113|Con vật tốt.
+L114|Llama.
+L115|Đừng nhổ tôi nhé! (nói với giọng sợ và tiếng trúng đòn)
+L116|Hừm, phì.
+L117|Bạn chưa tìm được thương nhân của mình à.
+L118|Llama. Tôi nể.
+L119|Đáng yêu đấy. Nhưng nhổ nước bọt thì không đáng yêu nữa.
+L120|Nhìn từ trên xuống. Thật sự là từ trên xuống.
+L121|Có lần tôi thi nhìn chằm chằm với llama. Tôi thua vì nó nhổ. Tôi thấy không công bằng. Nhưng tôi không chắc...
+L122|Llama! Chỉ để chở hàng.
+L123|Tại sao thương nhân cần llama? Để chở hàng à? Hợp lý đấy.
+L124|Tôi chưa từng ăn llama. Và sẽ không ăn. Chúng nhổ nước bọt.
+L125|Sao các bạn cứ hiện ra rồi biến mất vậy?
+L126|Hừm, phì! Đây là lời chào kiểu llama.
+L127|Thế chủ nhân đâu rồi? (nếu llama không có thương nhân)
+L128|Chắc làm llama khó lắm. Phải nhổ vào mọi người.
+L129|Chỉ cần nhổ là tôi cho bạn ăn đòn đó!
+L130|Cáo!
+L131|Màu cam.
+L132|Đang tha gì trong miệng kia.
+L133|Mặt gian ghê.
+L134|Cáo. Đẹp quá.
+L135|Ban đêm chạy, ban ngày ngủ.
+L136|Ăn quả mọng, tôi thấy rồi.
+L137|Vụt đi mất.
+L138|Gấu trúc!
+L139|Mập, lười, nhưng đẹp.
+L140|Ăn tre.
+L141|Lăn lộn trên đất.
+L142|Gấu trúc. Hiếm khi gặp.
+L143|Hắt xì!
+L144|Ngồi như người vậy.
+L145|Mắt buồn quá.
+L146|Gấu.
+L147|Im nào, im nào.
+L148|Trắng. Chắc là phương bắc.
+L149|Có gấu con gần đây à? Vậy chắc chắn tôi không lại gần.
+L150|To quá.
+L151|Đứng bằng hai chân.
+L152|Đẹp. Và đáng sợ.
+L153|Đi rồi. Thế thì tốt.
+L154|Dơi.
+L155|Kêu chít chít.
+L156|Bay đi đâu thế không biết.
+L157|Sống trong hang.
+L158|Nhỏ xíu. Chỉ tổ vướng.
+L159|Treo ngược người.
+L160|Bay loạn xạ như điên.
+L161|Ban đêm thì có nhiều lắm.
+L162|Rùa.
+L163|Chậm quá.
+L164|Bò ra phía nước.
+L165|Đẻ trứng trong cát.
+L166|Rùa. Đừng làm phiền nó.
+L167|Mai cứng chắc.
+L168|Bơi giỏi hơn đi bộ.
+L169|Nhìn từ dưới mai.
+L170|Ếch.
+L171|Ộp.
+L172|Nhảy giỏi.
+L173|Lưỡi dài hơn cả thân.
+L174|Ếch. Vui ghê.
+L175|Ở đầm lầy thì nhiều lắm.
+L176|Ăn đom đóm.
+L177|Phồng má rồi kìa.
+L178|Nòng nọc.
+L179|Nhỏ xíu.
+L180|Lớn lên sẽ thành ếch.
+L181|Lượn lờ trong nước.
+L182|Chỉ có cái đuôi thôi.
+L183|Nòng nọc. Không đụng vào.
+L184|Bơi vòng vòng.
+L185|Bé tí.
+L186|A! ONG!
+L187|TRÁNH XA TÔI RA!
+L188|ĐỪNG BÁM THEO TÔI!
+L189|GHÉT BỌN CHẾT TIỆT NÀY!
+L190|ĐỪNG ĐỤNG TÔI! TÔI CŨNG KHÔNG ĐỤNG BẠN! (ở đây nó không bỏ chạy. Giữ Shift thì lùi nhẹ ra sau)
+L191|KHÔNG! KHÔNG!
+L192|GHÉT ONG!
+L193|IM ĐI! IM ĐI!
+L194|Sniffer!
+L195|To đùng thế.
+L196|Nghe nói là loài thú cổ đại.
+L197|Đang ngửi đất.
+L198|Sniffer. Hiếm mà đáng sợ.
+L199|Đào hạt giống ra.
+L200|Chậm chạp, điềm tĩnh.
+L201|Như từ thế giới khác đến.
+L202|Armadillo!
+L203|Cuộn tròn như quả bóng.
+L204|Người ta làm áo giáp từ nó. Cho chó.
+L205|Mai đẹp thật.
+L206|Armadillo. Từ nghe buồn cười.
+L207|Chạy khắp xavan.
+L208|Sợ là cuộn lại.
+L209|Có vảy.
+L210|Lạc đà!
+L211|Cao quá.
+L212|Hai người cưỡi chung con này.
+L213|Sống ở sa mạc.
+L214|Lạc đà. Tôi nể.
+L215|Ngồi nhai.
+L216|Cũng nhổ như llama.
+L217|Bướu.
+L218|Cá heo!
+L219|Bơi đẹp quá.
+L220|Nghe nói thông minh.
+L221|Đuổi theo thuyền.
+L222|Cá heo. Tôi thích chúng.
+L223|Nhảy lên rồi!
+L224|Cho nó con cá đi.
+L225|Đang chơi đùa.
+L226|Axolotl.
+L227|Hồng.
+L228|Nhỏ và kỳ lạ.
+L229|Sống trong hang cạnh nước.
+L230|Axolotl. Tên gì mà lạ thế.
+L231|Giả chết!
+L232|Nghe nói giúp đỡ dưới nước đấy.
+L233|Buồn cười.
+L234|Mực.
+L235|Phun mực từ nó.
+L236|Bơi đi đâu đó.
+L237|Có xúc tu.
+L238|Mực. Thì là mực.
+L239|Chậm rãi, lười biếng.
+L240|Dưới nước có nhiều lắm.
+L241|Nó đang nhìn không nhỉ? Không biết nhìn cái gì.
+L242|Phát sáng!
+L243|Ghê thật.
+L244|Sáng rực trong bóng tối.
+L245|Phát sáng. Hiếm.
+L246|Đẹp quá.
+L247|Sống sâu.
+L248|Mực phát sáng là từ nó đấy.
+L249|Bơi như đèn lồng vậy.
+L250|Cá tuyết.
+L251|Cá thì vẫn là cá.
+L252|Ăn gì đi.
+L253|Bơi.
+L254|Cá tuyết. Bình thường.
+L255|Đi thành đàn.
+L256|Nhỏ.
+L257|Qua lại qua lại.
+L258|Cá hồi.
+L259|Bơi ngược dòng sông.
+L260|To hơn cá tuyết.
+L261|Nướng thì ngon.
+L262|Cá hồi. Cá ngon.
+L263|Bơi ngược dòng.
+L264|Bướng bỉnh.
+L265|Bạc óng.
+L266|Đẹp quá!
+L267|Sọc sỡ.
+L268|Sống ở nước ấm.
+L269|Đẹp nhưng nguy hiểm đấy.
+L270|Cá nhiệt đới. Có cả trăm loài.
+L271|Lượn lách liên tục.
+L272|Màu sắc lạ quá.
+L273|Bỏ cái này vào xô thì được đấy.
+L274|Cá nóc.
+L275|Phồng lên rồi!
+L276|Gai nhọn. Không lại gần đâu.
+L277|Có độc đấy.
+L278|Cá nóc. Cá nguy hiểm.
+L279|Có gai nhọn.
+L280|Xẹp lại rồi.
+L281|Tránh xa thì hơn.
+L282|Dân làng.
+L283|Ừm, nói gì đó.
+L284|Bán cái gì đó.
+L285|Đánh hơi khắp nơi.
+L286|Dân làng. Có muốn trao đổi không?
+L287|Chạy đi đâu đó có việc.
+L288|Nhìn như nhìn không khí.
+L289|Hay đi lại quanh đây.
+L290|Thương nhân!
+L291|Có llama của họ.
+L292|Bán cái gì nhỉ?
+L293|Đến từ xa.
+L294|Thương nhân. Hiếm khi thấy.
+L295|Toàn xanh.
+L296|Đứng một lúc rồi đi.
+L297|Xem hàng thì được.
+L298|Golem. To quá! Ngầu quá.
+L299|Khổng lồ. Bằng sắt.
+L300|Bạn nghĩ mình mạnh nhất ở đây à? Có khi đúng thật.
+L301|Trong người nó nhiều sắt quá!
+L302|Golem. Tốt nhất đừng chọc nó.
+L303|Nếu tôi ăn nhiều cá thì có thành như vậy không?
+L304|Oai ghê.
+L305|Của mình à. Chắc vậy.
+L306|Người tuyết!
+L307|Ném tuyết.
+L308|Để lại dấu chân trên tuyết.
+L309|Nóng là khó chịu.
+L310|Golem tuyết. Vui quá.
+L311|Có bí ngô trên đầu.
+L312|Lăn đi đâu đó.
+L313|Lạnh.
+L314|Allay!
+L315|Phát sáng.
+L316|Mang đồ nếu được nhờ.
+L317|Bay quanh mình.
+L318|Allay. Khách hiếm.
+L319|Xanh nhỏ.
+L320|Leng keng.
+L321|Nghe nói hữu ích.

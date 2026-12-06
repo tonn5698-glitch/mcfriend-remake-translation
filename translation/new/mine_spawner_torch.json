@@ -1,0 +1,13 @@
+{
+  "_source": "assets/assets/mcfriend/lines/mine_spawner_torch.md",
+  "_status": "draft",
+  "lines": {
+    "H1": "# Từ spawner chui ra quái, đặt đuốc",
+    "L4": "Đặt đuốc cạnh spawner, nó sẽ thôi chui ra! [тебе]",
+    "L5": "Thắp sáng spawner bằng đuốc, không ai chui ra nữa! [тебе]",
+    "L6": "Đặt đuốc quanh spawner, chúng thích bóng tối! [тебе]",
+    "L7": "Sáng lên! Đặt đuốc cạnh spawner đi! [тебе]",
+    "L8": "Đuốc cạnh spawner là chúng dừng lại! [тебе]",
+    "L9": "Chúng cần bóng tối, đặt đuốc cạnh spawner! [тебе]"
+  }
+}

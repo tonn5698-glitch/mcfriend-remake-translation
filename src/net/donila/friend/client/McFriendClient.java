@@ -104,14 +104,9 @@ implements ClientModInitializer {
     }
 
     public void onInitializeClient() {
-        // Нельзя читать MinecraftClient.getInstance().options прямо здесь:
-        // клиентский entrypoint вызывается из конструктора MinecraftClient,
-        // когда поле options ещё null (краш 1.5.8). Ставим язык на первом тике.
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (client.options != null) {
-                net.donila.friend.talk.Язык.установить(client.options.language);
-            }
-        });
+        // Язык GUI приходит от сервера через LangPick; не перезаписываем выбор клиента локалью Minecraft.
+        ClientPlayNetworking.registerGlobalReceiver(net.donila.friend.talk.LangPick.TYPE, (пакет, context) ->
+            context.client().execute(() -> net.donila.friend.talk.Язык.установить(пакет.lang())));
         EntityRendererRegistry.register(ModEntities.FRIEND, FriendRenderer::new);
         EntityRendererRegistry.register(ModEntities.WALKER, WalkerRenderer::new);
         EntityRendererRegistry.register(ModEntities.BORYA, BoryaRenderer::new);

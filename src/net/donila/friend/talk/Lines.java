@@ -20,6 +20,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import net.donila.friend.McFriend;
+import net.donila.friend.mind.Settings;
 import net.donila.friend.entity.BoryaEntity;
 import net.donila.friend.face.Trick;
 import net.donila.friend.home.HomeEvents;
@@ -497,6 +498,7 @@ public final class Lines {
     private static int отложено;
     private static final String ПАПКА = "assets/mcfriend/lines/";
     private static final String ПАПКА_АНГЛ = "assets/mcfriend/lines_en/";
+    private static final String ПАПКА_VI = "assets/mcfriend/lines_vi/";
     private static final Pattern С_НОМЕРОМ;
     private static final Pattern ПРИОРИТЕТ_СТРОКА;
     private static final Pattern ВЗГЛЯД_СТРОКА;
@@ -618,11 +620,13 @@ public final class Lines {
      * Enabled aggressive exception aggregation
      */
     private static List<String> прочитать(String имя) {
+        if ("vi".equals(Settings.get().language())) {
+            List<String> вьетнамские = Lines.прочитатьИз(ПАПКА_VI, имя);
+            if (вьетнамские != null) return вьетнамские;
+        }
         if (Язык.английский()) {
             List<String> английские = Lines.прочитатьИз(ПАПКА_АНГЛ, имя);
-            if (английские != null) {
-                return английские;
-            }
+            if (английские != null) return английские;
         }
         return Lines.прочитатьИз(ПАПКА, имя);
     }

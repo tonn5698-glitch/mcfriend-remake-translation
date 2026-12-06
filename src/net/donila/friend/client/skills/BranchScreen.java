@@ -60,7 +60,7 @@ extends Screen {
     private long подсказкаС;
 
     public BranchScreen(Screen родитель, Branches.Ветка ветка) {
-        super((Text)Text.literal((String)ветка.название()));
+        super((Text)Text.literal((String)net.donila.friend.talk.Язык.т(ветка.название())));
         this.родитель = родитель;
         this.ветка = ветка;
     }
@@ -215,7 +215,7 @@ extends Screen {
         g.fill(x1, y1, x2, y2, 0xFF1B1409);
         g.drawBorder(x1, y1, x2 - x1, y2 - y1, 0xFFC9A24A);
         g.drawBorder(x1 + 1, y1 + 1, x2 - x1 - 2, y2 - y1 - 2, 0xFF5A4520);
-        String имя = this.ветка.название();
+        String имя = net.donila.friend.talk.Язык.т(this.ветка.название());
         g.drawCenteredTextWithShadow(this.textRenderer, имя, (x1 + x2) / 2, (y1 + y2) / 2 - 4, 0xFFFFD966);
     }
 
@@ -371,7 +371,7 @@ extends Screen {
         Branches.Узел пред = this.узел(n.ряд(), n.ст() - 1);
         // Не понижаем регистр: в «Дружбе» римские цифры должны оставаться
         // заглавными — «Сначала: Сердце II», как и название ступени.
-        return пред == null ? "" : пред.имя();
+        return пред == null ? "" : net.donila.friend.talk.Язык.т(пред.имя());
     }
 
     /**
@@ -407,10 +407,10 @@ extends Screen {
     private List<FightScreen.Строка> строки(Branches.Узел n) {
         FightScreen.Строка как;
         if (n.вид() == Branches.Вид.ПУСТО) {
-            return List.of(new FightScreen.Строка(net.donila.friend.talk.Язык.т(this.ветка.ряды().get(n.ряд())) + net.donila.friend.talk.Язык.т(" — ступень ") + n.ст(), 0xFFFFFF), new FightScreen.Строка("Что здесь будет — решим.", 0xAAAAAA));
+            return List.of(new FightScreen.Строка(net.donila.friend.talk.Язык.т(this.ветка.ряды().get(n.ряд())) + net.donila.friend.talk.Язык.т(" — ступень ") + n.ст(), 0xFFFFFF), new FightScreen.Строка(net.donila.friend.talk.Язык.т("Что здесь будет — решим."), 0xAAAAAA));
         }
         if (this.вид(n) == Branches.Вид.ЕСТЬ) {
-            как = new FightScreen.Строка("Взято", 0x55FF55);
+            как = new FightScreen.Строка(net.donila.friend.talk.Язык.т("Взято"), 0x55FF55);
         } else if (!this.можно(n)) {
             как = new FightScreen.Строка(net.donila.friend.talk.Язык.т("Сначала: ") + this.предыдущий(n), 0x8A8A8A);
         } else {
@@ -425,7 +425,7 @@ extends Screen {
                 });
                 как = new FightScreen.Строка(net.donila.friend.talk.Язык.т("Нужно очко — ") + чем, 0xFFAA00);
             } else {
-                как = new FightScreen.Строка("Можно взять — нужно очко", 0xFFAA00);
+                как = new FightScreen.Строка(net.donila.friend.talk.Язык.т("Можно взять — нужно очко"), 0xFFAA00);
                 как.хвост = net.donila.friend.talk.Язык.т("твое");
                 как.хвост2 = net.donila.friend.talk.Язык.т(". Нагибайся");
             }
@@ -434,7 +434,7 @@ extends Screen {
         стр.add(new FightScreen.Строка(n.имя(), 0xFFFFFF));
         // Длинные описания (особенно «Строительство») не влезали в 370 px
         // и уезжали за край экрана — переносим по словам.
-        for (net.minecraft.text.OrderedText кусок : this.textRenderer.wrapLines(Text.literal(n.что()), 220)) {
+        for (net.minecraft.text.OrderedText кусок : this.textRenderer.wrapLines(Text.literal(net.donila.friend.talk.Язык.т(n.что())), 220)) {
             стр.add(new FightScreen.Строка(BranchScreen.строка(кусок), 0xAAAAAA));
         }
         // В ветке Бори навыки идут по рядам, но сами ряды друг от друга

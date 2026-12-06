@@ -96,6 +96,8 @@ extends Screen {
     public static KeyBinding клавиша;
     private static boolean ждётОтпускания;
     private boolean клавишаОтпущена;
+    private boolean langOpen;
+    private static final String[][] ЯЗЫКИ = {{"vi", "Tiếng Việt"}, {"ru", "Русский"}};
     public static volatile boolean шахтуСразу;
     private SkillArt арт;
     private SkillClip клип;
@@ -170,6 +172,10 @@ extends Screen {
     }
 
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (this.langOpen && keyCode == 256) {
+            this.langOpen = false;
+            return true;
+        }
         if (клавиша != null && клавиша.matchesKey(keyCode, scanCode)) {
             if (this.клавишаОтпущена && !this.заперто()) {
                 ждётОтпускания = true;
@@ -310,6 +316,54 @@ extends Screen {
         return (float)(Math.floor(v * (double)this.s + 0.5) / (double)this.s);
     }
 
+    private boolean нажатьЯзык() {
+        this.масштаб();
+        double[] м = this.мышь();
+        int bx = (this.W - 200) / 2;
+        int by = this.H - 51;
+        if (м[0] >= bx && м[0] < bx + 200 && м[1] >= by && м[1] < by + 20) {
+            this.client.getSoundManager().play((SoundInstance)PositionedSoundInstance.master((RegistryEntry)SoundEvents.UI_BUTTON_CLICK, 1.0f));
+            this.langOpen = true;
+            return true;
+        }
+        return false;
+    }
+
+    private boolean щелчокЯзыка(double mouseX, double mouseY, int button) {
+        if (button != 0) return true;
+        for (int i = 0; i < ЯЗЫКИ.length; i++) {
+            int x = this.width / 2 - 100;
+            int y = this.height / 2 - 30 + i * 28;
+            if (mouseX >= x && mouseX < x + 200 && mouseY >= y && mouseY < y + 20) {
+                this.client.getSoundManager().play((SoundInstance)PositionedSoundInstance.master((RegistryEntry)SoundEvents.UI_BUTTON_CLICK, 1.0f));
+                net.donila.friend.talk.Язык.установить(ЯЗЫКИ[i][0]);
+                net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(
+                    new net.donila.friend.talk.LangPick(ЯЗЫКИ[i][0]));
+                this.langOpen = false;
+                return true;
+            }
+        }
+        this.langOpen = false;
+        return true;
+    }
+
+    private void рисоватьЯзык(DrawContext g, int mouseX, int mouseY) {
+        if (!this.langOpen) return;
+        // Modal UI: disable depth testing so the dialog is never covered by the 3D Borya model.
+        RenderSystem.disableDepthTest();
+        g.fill(0, 0, this.width, this.height, 0x99000000);
+        g.drawCenteredTextWithShadow(this.textRenderer, "Ngôn ngữ / Язык", this.width / 2, this.height / 2 - 58, 0xFFFFFF);
+        for (int i = 0; i < ЯЗЫКИ.length; i++) {
+            int x = this.width / 2 - 100;
+            int y = this.height / 2 - 30 + i * 28;
+            boolean hover = mouseX >= x && mouseX < x + 200 && mouseY >= y && mouseY < y + 20;
+            g.fill(x, y, x + 200, y + 20, hover ? 0xFF777777 : 0xFF333333);
+            g.drawCenteredTextWithShadow(this.textRenderer, ЯЗЫКИ[i][1], this.width / 2, y + 6, 0xFFFFFF);
+        }
+        g.drawCenteredTextWithShadow(this.textRenderer, "Esc — quay lại", this.width / 2, this.height / 2 + 42, 0xAAAAAA);
+        RenderSystem.enableDepthTest();
+    }
+
     private Раскладка раскладка() {
         double ry;
         double yT = 46.0;
@@ -331,7 +385,7 @@ extends Screen {
 
     private boolean надВеткой(Место м, SkillHover h, double мx, double мy) {
         int з = h.былНад ? 3 : 0;
-        double пол = Math.max((double)this.textRenderer.getWidth(м.ветка().название()) / 2.0 + 2.0, 10.5) + (double)з;
+        double пол = Math.max((double)this.textRenderer.getWidth(net.donila.friend.talk.Язык.т(м.ветка().название())) / 2.0 + 2.0, 10.5) + (double)з;
         return Math.hypot(мx - (double)м.x(), мy - (double)м.y()) <= (double)(19 + з) || Math.abs(мx - (double)м.x()) <= пол && мy >= (double)м.y() && мy <= (double)(м.y() + 15 + 16 + з);
     }
 
@@ -472,21 +526,28 @@ extends Screen {
         for (Место м : L.места()) {
             this.надписи(context, м, now);
         }
-        context.drawCenteredTextWithShadow(this.textRenderer, this.title, this.W / 2, 6, 0xFFFFFF);
+        context.drawCenteredTextWithShadow(this.textRenderer, net.donila.friend.talk.Язык.т("Навыки Бори"), this.W / 2, 6, 0xFFFFFF);
         int bx = (this.W - 200) / 2;
         int by = this.H - 27;
         boolean наКнопке = мышь[0] >= (double)bx && мышь[0] < (double)(bx + 200) && мышь[1] >= (double)by && мышь[1] < (double)(by + 20);
         boolean заперто = this.заперто();
         context.drawGuiTexture(заперто ? КНОПКА_НЕЛЬЗЯ : (наКнопке ? КНОПКА_НАД : КНОПКА), bx, by, 200, 20);
         context.drawCenteredTextWithShadow(this.textRenderer, ScreenTexts.DONE, bx + 100, by + 6, заперто ? 0xA0A0A0 : 0xFFFFFF);
+        int lby = this.H - 51;
+        boolean наЯзыке = мышь[0] >= bx && мышь[0] < bx + 200 && мышь[1] >= lby && мышь[1] < lby + 20;
+        context.drawGuiTexture(наЯзыке ? КНОПКА_НАД : КНОПКА, bx, lby, 200, 20);
+        context.drawCenteredTextWithShadow(this.textRenderer, net.donila.friend.talk.Язык.т("Язык"), bx + 100, lby + 6, 0xFFFFFF);
         pose.pop();
         pose.pop();
-        this.боря(context, L, ростБори);
+        if (!this.langOpen) this.боря(context, L, ростБори);
+        this.рисоватьЯзык(context, mouseX, mouseY);
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableBlend();
     }
 
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (this.langOpen) return this.щелчокЯзыка(mouseX, mouseY, button);
+        if (button == 0 && this.нажатьЯзык()) return true;
         if (button == 0) {
             this.масштаб();
             double[] мышь = this.мышь();
@@ -582,7 +643,7 @@ extends Screen {
         if (h.пов != null && !h.пов.разбит && now - h.пов.t0 < 690L && (тр = this.трещиныКруга(в.id(), h.пов.старая, рост, SkillsScreen.стадияТрещин(now - h.пов.t0))) != null) {
             SkillArt.квадУмножить(g.getMatrices().peek().getPositionMatrix(), тр, x0, y0, x0 + 48, y0 + 48);
         }
-        g.drawCenteredTextWithShadow(this.textRenderer, в.название(), м.x(), м.y() + 15 + 7, над ? 0xFFFF55 : (тёмный ? 0x8A8A8A : 0xFFFFFF));
+        g.drawCenteredTextWithShadow(this.textRenderer, net.donila.friend.talk.Язык.т(в.название()), м.x(), м.y() + 15 + 7, над ? 0xFFFF55 : (тёмный ? 0x8A8A8A : 0xFFFFFF));
         if (SkillsScreen.заперта(в.id()) && Boolean.TRUE.equals(this.надЗапертой.get(в.id()))) {
             g.drawCenteredTextWithShadow(this.textRenderer, net.donila.friend.talk.Язык.т("Откроется позже"), м.x(), м.y() + 15 + 18, 0xAAAAAA);
         }

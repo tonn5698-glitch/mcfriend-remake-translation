@@ -30,8 +30,9 @@ public record LangPick(String lang) implements CustomPayload {
     /** Server side: store the language in config/mcfriend.json and reload dialogue. Call on the server thread. */
     public static void установить(String язык) {
         Settings s = Settings.get();
-        s.language = "vi".equals(язык) ? "vi" : "ru";
+        s.language = "vi".equalsIgnoreCase(язык) ? "vi" : "ru";
         s.save();
+        Язык.установить(s.language());
         Lines.load();
     }
 
@@ -45,7 +46,11 @@ public record LangPick(String lang) implements CustomPayload {
 
     private static int задать(CommandContext<ServerCommandSource> c, String язык) {
         установить(язык);
-        c.getSource().sendFeedback(() -> Text.literal("Ngôn ngữ lời thoại Borya: " + язык), true);
+        net.minecraft.server.MinecraftServer сервер = c.getSource().getServer();
+        LangPick ответ = new LangPick(Settings.get().language());
+        сервер.getPlayerManager().getPlayerList().forEach(игрок ->
+            net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(игрок, ответ));
+        c.getSource().sendFeedback(() -> Text.literal("Ngôn ngữ lời thoại Borya: " + Settings.get().language()), true);
         return 1;
     }
 }

@@ -49,6 +49,7 @@ import net.donila.friend.skills.WorldSkills;
 import net.donila.friend.skills.ОкноШахты;
 import net.donila.friend.talk.ChatWithBorya;
 import net.donila.friend.talk.Lines;
+import net.donila.friend.talk.LangPick;
 import net.donila.friend.talk.Sounds;
 import net.donila.friend.talk.Talk;
 import net.donila.friend.talk.TalkCommand;
@@ -119,8 +120,10 @@ implements ModInitializer {
         VillagerInBed.register();
         SkillsCommand.register();
         BoryaCommand.register();
+        LangPick.register();
         net.donila.friend.build.СтройкаКоманда.register();
         BugReport.register();
+        net.donila.friend.talk.Язык.установить(Settings.get().language());
         Lines.load();
         ChatWithBorya.register();
         PayloadTypeRegistry.playS2C().register(PathReport.TYPE, PathReport.CODEC);
@@ -142,6 +145,15 @@ implements ModInitializer {
             ServerPlayNetworking.send((ServerPlayerEntity)игрок, (CustomPayload)HomeZones.из(HomeGuess.оценить(игрок.getServerWorld(), игрок.getBlockPos(), радиус, игрок), боря == null ? null : боря.дом().дом()));
         }));
         ServerTickEvents.START_SERVER_TICK.register(server -> safeTick("разметка", () -> Placed.сброс()));
+        PayloadTypeRegistry.playC2S().register(LangPick.TYPE, LangPick.CODEC);
+        PayloadTypeRegistry.playS2C().register(LangPick.TYPE, LangPick.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(LangPick.TYPE, (пакет, context) -> context.server().execute(() -> {
+            LangPick.установить(пакет.lang());
+            LangPick ответ = new LangPick(Settings.get().language());
+            context.server().getPlayerManager().getPlayerList().forEach(игрок -> ServerPlayNetworking.send(игрок, ответ));
+        }));
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
+            ServerPlayNetworking.send(handler.getPlayer(), new LangPick(Settings.get().language())));
         PayloadTypeRegistry.playC2S().register(WheelAsk.TYPE, WheelAsk.CODEC);
         PayloadTypeRegistry.playC2S().register(WheelPick.TYPE, WheelPick.CODEC);
         PayloadTypeRegistry.playS2C().register(WheelShow.TYPE, WheelShow.CODEC);

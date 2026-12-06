@@ -470,7 +470,10 @@ implements ScreenHandlerProvider<ОкноБори> {
             return "in " + n + (n == 1L ? " block" : " blocks") + " from you";
         }
         boolean одном = n % 10L == 1L && n % 100L != 11L;
-        return "в " + n + (одном ? " блоке" : " блоках") + " от тебя";
+        if (net.donila.friend.talk.Язык.вьетнамский()) {
+            return "cách bạn " + n + " khối";
+        }
+        return "в " + n + net.donila.friend.talk.Язык.т(одном ? " блоке" : " блоках") + net.donila.friend.talk.Язык.т(" от тебя");
     }
 
     private void ящик(DrawContext g, int x1, int y1, int x2, int y2) {

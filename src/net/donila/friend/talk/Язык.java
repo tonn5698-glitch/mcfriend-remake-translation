@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package net.donila.friend.talk;
 
 import com.google.gson.Gson;
@@ -13,70 +10,59 @@ import java.util.HashMap;
 import java.util.Map;
 import net.donila.friend.McFriend;
 
-/**
- * Язык интерфейса и реплик.
- *
- * <p>Игра сама присылает выбранный язык клиента. Если это английский,
- * {@link #т(String)} подставляет перевод из {@code lang/ui_en.json}, а
- * {@link Lines} читает реплики из папки {@code lines_en}. Русский остаётся
- * языком по умолчанию: незнакомые строки возвращаются как есть.
- */
+/** Central GUI translation lookup. Russian is the source language. */
 public final class Язык {
     private static final Gson GSON = new Gson();
-    private static volatile String код = "ru_ru";
-    private static volatile Map<String, String> словарь;
+    private static volatile String код = "ru";
+    private static volatile String загруженныйКод;
+    private static volatile Map<String, String> словарь = Collections.emptyMap();
 
-    private Язык() {
-    }
+    private Язык() {}
 
     public static void установить(String язык) {
-        if (язык == null || язык.isBlank()) {
-            return;
-        }
-        String новый = язык.trim().toLowerCase();
+        if (язык == null || язык.isBlank()) return;
+        String raw = язык.trim().toLowerCase(java.util.Locale.ROOT);
+        String новый = raw.startsWith("en") ? "en" : (raw.startsWith("vi") ? "vi" : "ru");
         if (!новый.equals(код)) {
             код = новый;
+            загруженныйКод = null;
+            словарь = Collections.emptyMap();
             McFriend.LOGGER.info("Боря: язык интерфейса — {}", новый);
         }
     }
 
-    public static String код() {
-        return код;
-    }
+    public static String код() { return код; }
+    public static boolean английский() { return "en".equals(код); }
+    public static boolean вьетнамский() { return "vi".equals(код); }
 
-    public static boolean английский() {
-        return код.startsWith("en");
-    }
-
-    /** Перевод строки интерфейса. Неизвестные строки не трогаем. */
+    /** Translate a Russian source string; unknown strings are returned unchanged. */
     public static String т(String русский) {
-        if (русский == null || русский.isEmpty() || !английский()) {
-            return русский;
-        }
-        Map<String, String> карта = словарь();
-        String перевод = карта.get(русский);
+        if (русский == null || русский.isEmpty() || "ru".equals(код)) return русский;
+        String перевод = словарь().get(русский);
         return перевод == null || перевод.isEmpty() ? русский : перевод;
     }
 
     private static Map<String, String> словарь() {
+        String язык = код;
         Map<String, String> готовый = словарь;
-        if (готовый != null) {
-            return готовый;
-        }
-        HashMap<String, String> новый = new HashMap<>();
-        try (InputStream in = Язык.class.getResourceAsStream("/assets/mcfriend/lang/ui_en.json")) {
-            if (in != null) {
-                Map<String, String> прочитанный = GSON.fromJson(
-                    new InputStreamReader(in, StandardCharsets.UTF_8),
-                    new TypeToken<Map<String, String>>() {}.getType());
-                if (прочитанный != null) {
-                    новый.putAll(прочитанный);
+        if (язык.equals(загруженныйКод)) return готовый;
+        synchronized (Язык.class) {
+            if (язык.equals(загруженныйКод)) return словарь;
+            HashMap<String, String> новый = new HashMap<>();
+            String файл = "/assets/mcfriend/lang/ui_" + язык + ".json";
+            try (InputStream in = Язык.class.getResourceAsStream(файл)) {
+                if (in != null) {
+                    Map<String, String> прочитанный = GSON.fromJson(
+                        new InputStreamReader(in, StandardCharsets.UTF_8),
+                        new TypeToken<Map<String, String>>() {}.getType());
+                    if (прочитанный != null) новый.putAll(прочитанный);
                 }
+            } catch (Exception беда) {
+                McFriend.LOGGER.warn("Боря: {} не прочитался — {}", файл, беда.toString());
             }
-        } catch (Exception беда) {
-            McFriend.LOGGER.warn("Боря: ui_en.json не прочитался — {}", беда.toString());
+            словарь = Collections.unmodifiableMap(новый);
+            загруженныйКод = язык;
+            return словарь;
         }
-        словарь = Collections.unmodifiableMap(новый);
-        return словарь;
     }
 }

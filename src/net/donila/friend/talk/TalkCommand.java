@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Comparator;
 import net.donila.friend.entity.BoryaEntity;
 import net.donila.friend.entity.ModEntities;
+import net.donila.friend.entity.Появление;
 import net.donila.friend.task.RecallText;
 import net.donila.friend.talk.Talk;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -80,8 +81,15 @@ public final class TalkCommand {
             ModEntities.BORYA, one -> one.isAlive() && one.мой(player)
         ).stream().min(Comparator.comparingDouble(one -> one.squaredDistanceTo(player))).orElse(null);
         if (who == null) {
-            player.sendMessage(RecallText.none(), false);
-            return 0;
+            who = Появление.вернуть(player);
+            if (who == null) {
+                player.sendMessage(RecallText.none(), false);
+                return 0;
+            }
+            if (who.getWorld() != player.getWorld()) {
+                player.sendMessage(RecallText.otherDimension(), false);
+                return 0;
+            }
         }
         if (who.isSleeping() || who.вОбмороке()) {
             player.sendMessage(RecallText.cant(), false);

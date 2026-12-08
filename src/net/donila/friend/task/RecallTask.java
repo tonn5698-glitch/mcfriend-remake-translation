@@ -1,12 +1,8 @@
 package net.donila.friend.task;
 
-import net.donila.friend.drop.Toss;
 import net.donila.friend.entity.BoryaEntity;
-import net.donila.friend.entity.МешокБори;
 import net.donila.friend.mind.Settings;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.inventory.Inventory;
-import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
 
 public final class RecallTask implements Task {
@@ -24,9 +20,10 @@ public final class RecallTask implements Task {
 
     @Override
     public String name() {
-        return "vi".equals(Settings.get().language())
-            ? "\u0110ang quay v\u1ec1 ch\u1ed7 b\u1ea1n"
-            : "\u0412\u043e\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442\u0441\u044f \u043a \u0438\u0433\u0440\u043e\u043a\u0443";
+        String language = Settings.get().language();
+        if (language != null && language.startsWith("vi")) return "Đang quay về chỗ bạn";
+        if (language != null && language.startsWith("en")) return "Returning to you";
+        return "Возвращается к игроку";
     }
 
     @Override
@@ -76,13 +73,8 @@ public final class RecallTask implements Task {
         double distance = who.distanceTo(this.player);
         if (distance <= 2.5) {
             who.stop();
-            int dropped = this.dropLoot(who);
             this.arrived = true;
-            if (dropped > 0) {
-                this.player.sendMessage(RecallText.arrived(dropped), false);
-            } else {
-                this.player.sendMessage(RecallText.arrivedEmpty(), false);
-            }
+            this.player.sendMessage(RecallText.arrivedEmpty(), false);
             return;
         }
 
@@ -109,30 +101,6 @@ public final class RecallTask implements Task {
         who.hurry(distance > 8.0);
         who.догоняет(true);
         who.вплавь(true);
-    }
-
-    private int dropLoot(BoryaEntity who) {
-        Inventory bag = who.bag();
-        int dropped = 0;
-        for (int slot = 0; slot < 27; ++slot) {
-            dropped += this.dropSlot(who, bag, slot);
-        }
-        for (int slot : МешокБори.БЛОКИ) {
-            dropped += this.dropSlot(who, bag, slot);
-        }
-        return dropped;
-    }
-
-    private int dropSlot(BoryaEntity who, Inventory bag, int slot) {
-        ItemStack stack = bag.getStack(slot);
-        if (stack.isEmpty()) {
-            return 0;
-        }
-        if (Toss.подНоги(who, stack.copy(), this.player.getPos()) == null) {
-            return 0;
-        }
-        bag.setStack(slot, ItemStack.EMPTY);
-        return 1;
     }
 
     @Override

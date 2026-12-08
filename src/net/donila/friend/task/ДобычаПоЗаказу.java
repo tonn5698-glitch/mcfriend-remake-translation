@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.UUID;
+import net.donila.friend.McFriend;
 import net.donila.friend.entity.BoryaEntity;
 import net.donila.friend.home.Placed;
 import net.donila.friend.move.Breaking;
@@ -26,7 +27,12 @@ import net.minecraft.util.math.Vec3d;
 
 /** Выполняет заказ игрока «добыть N блоков этого типа». */
 public final class ДобычаПоЗаказу implements Task {
-    private static final int РАДИУС = 48;
+    // Ближе этого от заказчика блоки не искали и раньше (лимит 32 блока
+    // отбрасывал всё дальнее), поэтому сразу ограничиваем зону поиска: скан
+    // обходит её от ближних клеток к дальним и не тратит минуту на дальний
+    // угол куба, пока рядом лежит то, что просили (issue #21).
+    private static final int РАДИУС = 32;
+    private static final int ГЛУБИНА = 32;
     // Бюджет скана за один проход (проход раз в 4 тика). 20k позиций давали
     // заметный лаг-спайк, 8k — всё ещё тяжёлый тик. 1500 позиций укладываются
     // в доли миллисекунды, а нужные блоки обычно находятся в первых сотнях.
@@ -35,8 +41,16 @@ public final class ДобычаПоЗаказу implements Task {
     // чем Боря честно сдастся. Раньше недостижимые цели гонялись по кругу и
     // «добывает по заказу» висело вечно (issue #5).
     private static final long ПРЕДЕЛ_БЕЗ_ДОБЫЧИ = 3600L;
+    // К цели, к которой десять секунд не приближаемся, дороги нет — сразу
+    // берём следующую, а не стоим над ней целую минуту (issue #21).
+    private static final long БЕЗ_ПРОДВИЖЕНИЯ = 200L;
+    // Дольше этого к одной цели не идём.
+    private static final long ЖДАТЬ_ДОРОГИ = 600L;
+    // Рука достаёт примерно на 4,5 блока от глаз.
+    private static final double ДОТЯНУТЬСЯ = 20.25;
 
     private Iterator<BlockPos> сканер;
+    private BlockPos центрСкана;
     private final List<BlockPos> цели = new ArrayList<BlockPos>();
     private long следующая = -1L;
     private long идтиДо = -1L;
@@ -47,6 +61,10 @@ public final class ДобычаПоЗаказу implements Task {
     private double сделано;
     private int взмах;
     private long последнийДобыт;
+    private double ближе = Double.MAX_VALUE;
+    private long ближеС;
+    private int нечем;
+    private boolean сказалЦель;
     private Block отдаюБлок;
     private int отдаюСколько;
 
@@ -81,7 +99,12 @@ public final class ДобычаПоЗаказу implements Task {
         this.сделано = 0.0;
         this.взмах = 0;
         this.следующая = -1L;
+        this.нечем = 0;
+        this.сказалЦель = false;
+        this.ближе = Double.MAX_VALUE;
         this.последнийДобыт = who.getWorld().getTime();
+        this.ближеС = this.последнийДобыт;
+        McFriend.LOGGER.info("Боря: заказ — {} × {}, ищу рядом", who.заказДобычи().блок(), this.отдаюСколько);
     }
 
     @Override
@@ -136,6 +159,7 @@ public final class ДобычаПоЗаказу implements Task {
             this.искать(who, мир, нужный);
             if (this.цели.isEmpty()) {
                 if (this.сканер == null || !this.сканер.hasNext()) {
+                    McFriend.LOGGER.info("Боря: заказ — {} рядом не нашёл, сдаюсь", заказ.блок());
                     Remark.сказать(who, Lines.ЗАКАЗ_НЕТ, null);
                     заказ.сбросить();
                 }
@@ -148,14 +172,32 @@ public final class ДобычаПоЗаказу implements Task {
             this.сброситьУдар();
             return;
         }
-        if (!(who.squaredDistanceTo(Vec3d.ofCenter(цель)) <= 16.0)) {
+        double дотянуться = who.getEyePos().squaredDistanceTo(Vec3d.ofCenter(цель));
+        if (дотянуться > ДОТЯНУТЬСЯ) {
             if (!цель.equals(this.цельПлан)) {
                 this.цельПлан = цель;
-                this.дойтиДо = сейчас + 1200L;
+                this.дойтиДо = сейчас + ЖДАТЬ_ДОРОГИ;
+                this.ближе = дотянуться;
+                this.ближеС = сейчас;
             }
-            // Если блок недостижим (в стене, под лавой, за забором), не стоим
-            // над ним вечно: через минуту выкидываем цель и ищем следующую.
+            // Десять секунд без приближения и без движения — дороги к блоку
+            // нет. Раньше Боря стоял над такой целью целую минуту (issue #21).
+            boolean шевелится = who.getVelocity().lengthSquared() > 0.01;
+            if (дотянуться < this.ближе - 1.0 || шевелится) {
+                this.ближе = Math.min(this.ближе, дотянуться);
+                this.ближеС = сейчас;
+            } else if (сейчас - this.ближеС > БЕЗ_ПРОДВИЖЕНИЯ) {
+                McFriend.LOGGER.info("Боря: заказ — к {} не подойти, беру следующую цель", цель.toShortString());
+                who.stop();
+                this.убратьЦель(who);
+                this.сброситьУдар();
+                this.цельПлан = null;
+                this.дойтиДо = -1L;
+                return;
+            }
             if (сейчас > this.дойтиДо) {
+                McFriend.LOGGER.info("Боря: заказ — до {} не дошёл за полминуты, беру следующую цель", цель.toShortString());
+                who.stop();
                 this.убратьЦель(who);
                 this.сброситьУдар();
                 this.цельПлан = null;
@@ -196,8 +238,15 @@ public final class ДобычаПоЗаказу implements Task {
         if (!Breaking.сДобычей(состояние, инструмент)) {
             this.убратьЦель(who);
             this.сброситьУдар();
+            if (++this.нечем >= 3) {
+                McFriend.LOGGER.info("Боря: заказ — {} нечем добыть, прошу инструмент", заказ.блок());
+                Remark.сказать(who, Lines.ШАХТА_ДАЙ_КИРКУ, null);
+                заказ.сбросить();
+            }
             return;
         }
+        this.нечем = 0;
+        Gaze.глазами(who, Vec3d.ofCenter(цель));
         who.копаетДелом();
         if (this.взмах++ % 6 == 0) {
             who.swingHand(Hand.MAIN_HAND);
@@ -247,10 +296,10 @@ public final class ДобычаПоЗаказу implements Task {
         if (владелец != null && владелец.getServerWorld() == who.getWorld()) {
             центр = владелец.getBlockPos();
         }
-        int низ = Math.max(-64, центр.getY() - 32);
-        int вверх = Math.min(320, центр.getY() + 32);
-        this.сканер = BlockPos.iterate(центр.getX() - РАДИУС, низ, центр.getZ() - РАДИУС,
-                центр.getX() + РАДИУС, вверх, центр.getZ() + РАДИУС).iterator();
+        // Обход идёт от ближних клеток к дальним: первый же найденный блок
+        // можно добывать сразу, а не после полного перебора куба (issue #21).
+        this.центрСкана = центр;
+        this.сканер = BlockPos.iterateOutwards(центр, РАДИУС, ГЛУБИНА, РАДИУС).iterator();
     }
 
     private void отдатьДобытое(BoryaEntity who) {
@@ -294,9 +343,14 @@ public final class ДобычаПоЗаказу implements Task {
         Placed отметки = Placed.of(мир);
         ServerPlayerEntity владелец = ДобычаПоЗаказу.владелец(who);
         BlockPos рядом = владелец != null && владелец.getServerWorld() == who.getWorld() ? владелец.getBlockPos() : null;
+        int низМира = мир.getBottomY();
+        int верхМира = мир.getTopY();
         int просканировано = 0;
         while (this.сканер != null && this.сканер.hasNext() && просканировано++ < СКАНИРОВАНИЕ_ЗА_ТИК) {
             BlockPos где = this.сканер.next();
+            if (где.getY() < низМира || где.getY() >= верхМира) {
+                continue;
+            }
             if (отметки.есть(где) || !мир.isChunkLoaded(где.getX() >> 4, где.getZ() >> 4)) {
                 continue;
             }
@@ -305,9 +359,13 @@ public final class ДобычаПоЗаказу implements Task {
             }
             if (мир.getBlockState(где).getBlock() == нужный) {
                 this.цели.add(где.toImmutable());
-                if (this.цели.size() >= who.заказДобычи().надо()) {
-                    break;
+                if (!this.сказалЦель) {
+                    this.сказалЦель = true;
+                    McFriend.LOGGER.info("Боря: заказ — нашёл {} в {}, иду", who.заказДобычи().блок(), где.toShortString());
                 }
+                // Хватает одной цели: пока идём к ней, сканер запомнил, где
+                // остановился, и следующий блок возьмём уже на ходу (issue #21).
+                break;
             }
         }
         if (!this.цели.isEmpty()) {

@@ -90,6 +90,8 @@ public final class ЗаказДобычиМеню extends ScreenHandler {
     }
 
     public static void register() {
-        // Регистрация типа меню уже выполнена статическим полем ТИП.
+        // Вызов из McFriend.onInitialize загружает класс, и статический ТИП
+        // попадает в реестр до заморозки. Без вызова класс на выделенном
+        // сервере загружался только по Shift+ПКМ — «Registry is already frozen».
     }
 }

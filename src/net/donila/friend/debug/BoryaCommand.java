@@ -13,6 +13,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import java.util.ArrayList;
 import net.donila.friend.entity.BoryaEntity;
 import net.donila.friend.entity.ModEntities;
+import net.donila.friend.entity.Появление;
 import net.donila.friend.task.Burrow;
 import net.donila.friend.task.Spots;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -35,6 +36,7 @@ import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.command.SummonCommand;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
@@ -57,7 +59,37 @@ public final class BoryaCommand {
     }
 
     public static void register() {
-        CommandRegistrationCallback.EVENT.register((dispatcher, registry, environment) -> dispatcher.register((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)CommandManager.literal((String)"боря").requires(кто -> ДЛЯ_РЕБЯТ || кто.hasPermissionLevel(2))).then(CommandManager.literal((String)"очнись").executes(c -> BoryaCommand.очнись((ServerCommandSource)c.getSource())))).then(((LiteralArgumentBuilder)CommandManager.literal((String)"моб").requires(кто -> кто.hasPermissionLevel(2))).then(((RequiredArgumentBuilder)BoryaCommand.места(CommandManager.argument((String)"кто", (ArgumentType)RegistryEntryReferenceArgumentType.registryEntry((CommandRegistryAccess)registry, (RegistryKey)RegistryKeys.ENTITY_TYPE)).suggests(SuggestionProviders.SUMMONABLE_ENTITIES), false).then(BoryaCommand.слово("дома", false, Где.ДОМА))).then((ArgumentBuilder)BoryaCommand.места(CommandManager.argument((String)"блоков", (ArgumentType)IntegerArgumentType.integer((int)1, (int)64)), true))))));
+        CommandRegistrationCallback.EVENT.register((dispatcher, registry, environment) -> dispatcher.register(
+            CommandManager.literal("боря")
+                .then(CommandManager.literal("верни").executes(c -> BoryaCommand.верни(c.getSource())))
+                .then(CommandManager.literal("очнись")
+                    .requires(кто -> ДЛЯ_РЕБЯТ || кто.hasPermissionLevel(2))
+                    .executes(c -> BoryaCommand.очнись(c.getSource())))
+                .then(CommandManager.literal("моб")
+                    .requires(кто -> кто.hasPermissionLevel(2))
+                    .then(BoryaCommand.места(CommandManager.argument("кто", (ArgumentType)RegistryEntryReferenceArgumentType.registryEntry((CommandRegistryAccess)registry, (RegistryKey)RegistryKeys.ENTITY_TYPE)).suggests(SuggestionProviders.SUMMONABLE_ENTITIES), false)
+                        .then(BoryaCommand.слово("дома", false, Где.ДОМА)))
+                    .then(BoryaCommand.места(CommandManager.argument("блоков", (ArgumentType)IntegerArgumentType.integer(1, 64)), true)))));
+    }
+
+    /**
+     * `/боря верни` — позвать Борю назад, если он «ушёл навсегда» из-за
+     * заложенного прохода (issue #14). Флаг ухода переживает перезапуск,
+     * так что без этой команды игрок оставался без Бори навсегда.
+     */
+    private static int верни(ServerCommandSource откуда) {
+        ServerPlayerEntity игрок = откуда.getPlayer();
+        if (игрок == null) {
+            откуда.sendError(Text.literal("Позвать Борю может только игрок."));
+            return 0;
+        }
+        BoryaEntity боря = Появление.вернуть(игрок);
+        if (боря == null) {
+            откуда.sendError(Text.literal("Боря не смог появиться: попробуй в верхнем мире, не в аду и не в Краю."));
+            return 0;
+        }
+        откуда.sendFeedback(() -> Text.literal("Боря вернулся."), false);
+        return 1;
     }
 
     private static <T extends ArgumentBuilder<ServerCommandSource, T>> T места(T узел, boolean сЧислом) {

@@ -101,6 +101,7 @@ public final class SkillTiers {
     }
 
     public static void показать(String ветка, int n) {
+        WorldSkills.наСервер("tiers.show", ветка, n);
         int ст = Math.max(1, Math.min(SkillTiers.ступень(ветка), n));
         if ("fight".equals(ветка)) {
             FightProgress.показатьСтупень(ст);

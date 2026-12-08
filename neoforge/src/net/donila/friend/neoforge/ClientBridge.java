@@ -4,7 +4,9 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -13,6 +15,7 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -33,9 +36,21 @@ public final class ClientBridge {
     public static final List<net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.Disconnect> CLIENT_DISCONNECT = new ArrayList<>();
     public static final List<KeyMapping> KEY_MAPPINGS = new ArrayList<>();
     public static final List<RendererRegistration> RENDERERS = new ArrayList<>();
+    public static final List<Consumer<RegisterMenuScreensEvent>> SCREENS = new ArrayList<>();
 
     public interface RendererRegistration {
         void register(EntityRenderersEvent.RegisterRenderers event);
+    }
+
+    /**
+     * Экраны контейнеров. На Fabric они идут через публичный
+     * {@code HandledScreens.register}, а в Mojang-маппингах этот метод
+     * приватный, поэтому NeoForge-порт переводит вызов сюда (ref-redirects.tsv)
+     * и регистрирует экраны событием {@link RegisterMenuScreensEvent}.
+     */
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    public static void registerScreen(MenuType type, MenuScreens.ScreenConstructor factory) {
+        SCREENS.add(event -> event.register(type, factory));
     }
 
     public static void init() {
@@ -78,6 +93,12 @@ public final class ClientBridge {
 
         var modBus = ModLoadingContext.get().getActiveContainer().getEventBus();
         modBus.addListener(RegisterKeyMappingsEvent.class, e -> KEY_MAPPINGS.forEach(e::register));
+        modBus.addListener(RegisterMenuScreensEvent.class, e -> {
+            for (var s : SCREENS) {
+                try { s.accept(e); }
+                catch (Throwable t) { McFriendNeoForge.LOGGER.error("mcfriend screen registration failed", t); }
+            }
+        });
         modBus.addListener(EntityRenderersEvent.RegisterRenderers.class, e -> {
             for (var r : RENDERERS) {
                 try { r.register(e); }

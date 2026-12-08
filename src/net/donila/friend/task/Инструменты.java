@@ -19,6 +19,7 @@ import net.donila.friend.entity.BoryaEntity;
 import net.donila.friend.entity.МешокБори;
 import net.donila.friend.item.КиркаХозяйки;
 import net.donila.friend.mind.Settings;
+import net.donila.friend.skills.BoryaSkills;
 import net.donila.friend.skills.OpenSkills;
 import net.donila.friend.talk.Lines;
 import net.donila.friend.task.Follow;
@@ -309,7 +310,8 @@ public final class Инструменты {
             Итог итог;
             ItemStack s = (ItemStack)чьё.get(п);
             if (s == null) continue;
-            if (п.род() == Род.УДОЧКА) {
+            if (п.род() == Род.УДОЧКА && !BoryaSkills.есть(BoryaSkills.РЫБАЛКА)) {
+                // Удочку без навыка не берём: он и правда не умеет ловить.
                 итог = Итог.УДОЧКА;
             } else if (!МешокБори.поСилам(s)) {
                 итог = Итог.НЕ_ПО_СИЛАМ;

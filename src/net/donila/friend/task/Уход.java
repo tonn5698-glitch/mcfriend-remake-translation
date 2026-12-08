@@ -70,6 +70,23 @@ extends PersistentState {
         у.markDirty();
     }
 
+    /**
+     * Снять «ушёл навсегда». Нужно для честной ошибки: игрок может заложить
+     * проход, не желая обидеть Борю (issue #14), а флаг переживает перезапуск
+     * и весь мир остаётся без Бори. Команда {@code /боря верни} зовёт его
+     * обратно.
+     */
+    public static boolean вернуть(ServerWorld мир) {
+        Уход у = Уход.of(мир.getServer());
+        if (!у.ушёл) {
+            return false;
+        }
+        у.ушёл = false;
+        у.markDirty();
+        McFriend.LOGGER.info("Боря: «ушёл навсегда» снято — возвращаю");
+        return true;
+    }
+
     public static void register() {
         ServerEntityEvents.ENTITY_LOAD.register((сущность, мир) -> {
             if (сущность instanceof BoryaEntity && Уход.ушёл((World)мир)) {
@@ -118,6 +135,10 @@ extends PersistentState {
         у.ушёл = true;
         у.markDirty();
         McFriend.LOGGER.info("Боря: ушёл из этого мира навсегда, у {} {} {}", new Object[]{Math.round(где.x), Math.round(где.y), Math.round(где.z)});
+        // Без этого в сохранении оставалась запись «у игрока есть Боря»:
+        // яйцо отвечало «Боря уже с тобой», хотя сущности в мире нет, и
+        // вернуть его было нечем (issue #14).
+        net.donila.friend.entity.Появление.забыть(who);
         who.discard();
     }
 }

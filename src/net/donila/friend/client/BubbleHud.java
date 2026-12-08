@@ -99,6 +99,11 @@ public final class BubbleHud {
         double нужно = 0.0;
         int верх = высота - 62 - 2;
         int низПлашки = высота - 62 + строка;
+        if (!(игра.inGameHud instanceof GuiTexts)) {
+            // Клиентский миксин GuiTexts не подключён (порты без него) —
+            // не читаем поля интерфейса напрямую, иначе краш (issue #20).
+            return 0.0;
+        }
         GuiTexts гуи = (GuiTexts)игра.inGameHud;
         if (гуи.mcfriend$таймерИмени() > 0 && !гуи.mcfriend$предметИмени().isEmpty() && низПлашки > (имя = высота - 59 + (игра.interactionManager != null && !игра.interactionManager.hasStatusBars() ? 14 : 0)) - 3 && верх < имя + строка + 2) {
             нужно = Math.max(нужно, (double)(низПлашки - (имя - 3)));

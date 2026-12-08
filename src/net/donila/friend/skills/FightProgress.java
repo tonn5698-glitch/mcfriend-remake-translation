@@ -39,6 +39,7 @@ public final class FightProgress {
         --н.очкиБоя;
         OpenSkills.открыть("fight", id);
         н.изменено();
+        WorldSkills.наСервер("fight.take", id);
         return true;
     }
 
@@ -113,6 +114,7 @@ public final class FightProgress {
         WorldSkills н = WorldSkills.get();
         н.ступеньБояПоказана = n;
         н.изменено();
+        WorldSkills.наСервер("fight.tier", n);
     }
 
     public static List<Integer> показСтенки() {
@@ -128,6 +130,7 @@ public final class FightProgress {
         н.стенкиПоказаны = List.copyOf(стенки);
         н.узлыПоказаны = List.copyOf(узлы);
         н.изменено();
+        WorldSkills.наСервер("fight.shown", НавыкиСеть.числа(стенки), НавыкиСеть.строки(узлы));
     }
 
     public static boolean замокСломан() {
@@ -139,6 +142,7 @@ public final class FightProgress {
         if (н.замокБояСломан != сломан) {
             н.замокБояСломан = сломан;
             н.изменено();
+            WorldSkills.наСервер("fight.lock", сломан);
         }
     }
 }

@@ -3,7 +3,6 @@
  */
 package net.donila.friend.client;
 
-import java.util.Iterator;
 import net.donila.friend.client.mixin.ModelHeads;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -60,9 +59,15 @@ public final class Heads {
             Heads.обойти(дерево.getPart(), стек, лучший, true);
         } else if (модель instanceof AnimalModel) {
             AnimalModel список = (AnimalModel)модель;
-            Iterator<ModelPart> головы = ((ModelHeads)список).mcfriend$headParts().iterator();
-            while (головы.hasNext()) {
-                Heads.обойти(головы.next(), стек, лучший, false);
+            // Миксин ModelHeads есть только там, где подключён клиентский
+            // конфиг миксинов. На портах Forge/NeoForge он раньше не
+            // грузился, и приведение падало с ClassCastException прямо в
+            // отрисовке (issue #20). Без миксина просто не ищем голову:
+            // взгляд останется прежним, но клиент не упадёт.
+            if (список instanceof ModelHeads) {
+                for (ModelPart часть : ((ModelHeads)список).mcfriend$headParts()) {
+                    Heads.обойти(часть, стек, лучший, false);
+                }
             }
         }
         if (лучший.объём < 0.0f) {

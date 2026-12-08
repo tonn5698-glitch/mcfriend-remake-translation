@@ -67,6 +67,7 @@ public final class Wheel {
     public static final String ШАХТА_НЕТ = "шахта_нет";
     public static final String ОТДАЙ_РУДУ = "отдай_руду";
     public static final String В_ШАХТУ = "в_шахту";
+    public static final String ШАХТА_ХВАТИТ = "шахта_хватит";
     public static final String РЫБАЛКА = "рыбалка";
     public static String ПОПРОСИТЬ() {
         return WheelText.t("Попросить…");
@@ -224,6 +225,12 @@ public final class Wheel {
             ответы.add(new WheelShow.Ответ(ЭТО_ТЕБЕ, WheelText.t("Это тебе"), ждёшь.isEmpty(), ждёшь));
         }
         Wheel.дрова(боря, ответы, ждёшь);
+        // «Хватит» посреди похода в свою шахту: раньше остановить его было
+        // нечем — «Хватит» было только у дров и пропадало, как только Боря
+        // уходил в шахту (issue #15). Кнопка видна сразу, пока идёт поход.
+        if (боря.свояШахта().вПоходе()) {
+            ответы.add(new WheelShow.Ответ(ШАХТА_ХВАТИТ, "Хватит", true, ""));
+        }
         return ответы;
     }
 
@@ -659,6 +666,16 @@ public final class Wheel {
             }
             case "в_шахту": {
                 return Wheel.вШахтуНачать(игрок, боря);
+            }
+            case "шахта_хватит": {
+                СвояШахта.Поход поход = боря.свояШахта().поход();
+                if (поход != null) {
+                    поход.заМной = true;
+                    поход.бросил = "хватит";
+                }
+                боря.ответить(Lines.ШАХТА_ХВАТИТ, (PlayerEntity)игрок);
+                McFriend.LOGGER.info("Боря: колесо — «Хватит» в шахте: поднимаюсь и иду к тебе (руды {} из {})", поход == null ? 0 : поход.всего(), поход == null ? 0 : поход.норма);
+                break;
             }
             case "рыбалка": {
                 боря.flip("ходить за мной", false);

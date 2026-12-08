@@ -1,1 +1,6 @@
 # kind	owner	oldName	newOwner	newName	descriptor
+# HandledScreens.register в Yarn публичный, а MenuScreens.register в
+# Mojang-маппингах приватный — прямой вызов падал с IllegalAccessError
+# (issue #18). Уводим его в ClientBridge, а тот регистрирует экраны
+# через RegisterMenuScreensEvent.
+m	net/minecraft/client/gui/screens/MenuScreens	register	net/donila/friend/neoforge/ClientBridge	registerScreen	(Lnet/minecraft/world/inventory/MenuType;Lnet/minecraft/client/gui/screens/MenuScreens$ScreenConstructor;)V

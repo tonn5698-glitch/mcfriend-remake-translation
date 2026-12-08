@@ -6,7 +6,7 @@
 
 A Fabric mod for **Minecraft 1.21.1 (Java 21)**. The original mod was made by
 **DoNila**; this repository is a community reverse-engineering, cleanup and
-porting effort. `fabric.mod.json`: id `mcfriend`, version **1.5.17**, name
+porting effort. `fabric.mod.json`: id `mcfriend`, version **1.5.18**, name
 **Borya** (`Боря` in Russian). License: **All-Rights-Reserved**, but the author
 allowed the community to extend and port the mod for free — see
 `docs/AUTHOR_PERMISSION.md`.

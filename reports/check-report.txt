@@ -1,5 +1,5 @@
 === Проверка кода mcfriend ===
-Исходников: 425
+Исходников: 426
 
 === Паттерны после декомпиляции ===
 [инфо] raw ArrayList: 10
@@ -33,7 +33,7 @@
   src/net/donila/friend/mixin/MobTargetsBorya.java:49: List бори = this.mob.getWorld().getEntitiesByClass(BoryaEntity.class, this.getSearchBox(this.getFollowRange()), боря -> Foe.прячетсяЗа(боря) == null);
   src/net/donila/friend/task/Burrow.java:290: List злые = мир.getEntitiesByClass(MobEntity.class, new Box(где), кто -> кто.isAlive() && Enemies.злой(кто));
   src/net/donila/friend/task/Sights.java:303: List взяли = (List)по.get(i);
-  src/net/donila/friend/task/Инструменты.java:301: for (List все : было.values()) {
+  src/net/donila/friend/task/Инструменты.java:302: for (List все : было.values()) {
   ... и ещё 3
 [инфо] raw Optional: 3
   src/net/donila/friend/client/skills/SkillArt.java:50: Optional r = MinecraftClient.getInstance().getResourceManager().getResource(где);

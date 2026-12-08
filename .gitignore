@@ -2,6 +2,7 @@
 .gradle/
 **/.gradle/
 /build/
+/build.stale/
 /forge/build/
 /neoforge/build/
 !gradle/wrapper/gradle-wrapper.jar

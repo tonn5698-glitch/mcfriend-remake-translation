@@ -180,6 +180,7 @@ public final class BranchPoints {
         SkillTiers.повысить(ветка);
         п.изменено();
         McFriend.LOGGER.info("Боря: прокачка {}.{} взята за очко этой ветки", ветка, id);
+        WorldSkills.наСервер("branch.take", ветка, id, предыдущий);
         return true;
     }
 }

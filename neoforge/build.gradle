@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.149'
 }
 
-version = '1.5.17'
+version = '1.5.18'
 group = 'net.donila'
 
 base {
@@ -92,7 +92,7 @@ def fixedGame = layout.buildDirectory.file('remapped/mcfriend-fixed.jar')
 tasks.register('remapGame', JavaExec) {
     classpath = configurations.tinyRemapper
     mainClass = 'net.fabricmc.tinyremapper.Main'
-    inputs.file file('tools/mcfriend-1.5.17-named.jar')
+    inputs.file file('tools/mcfriend-1.5.18-named.jar')
     inputs.file file('tools/yarn-to-mojang.tiny')
     inputs.file file('tools/minecraft-named-stubs-1.21.1.jar')
     outputs.file remappedGame
@@ -100,11 +100,14 @@ tasks.register('remapGame', JavaExec) {
     // Classpath обязателен: без него tiny-remapper переименовывает только классы,
     // а поля и методы остаются в именах Yarn.
     args = [
-        file('tools/mcfriend-1.5.17-named.jar').absolutePath,
+        file('tools/mcfriend-1.5.18-named.jar').absolutePath,
         remappedGame.get().asFile.absolutePath,
         file('tools/yarn-to-mojang.tiny').absolutePath,
         'named', 'mojang',
-        file('tools/minecraft-named-stubs-1.21.1.jar').absolutePath
+        file('tools/minecraft-named-stubs-1.21.1.jar').absolutePath,
+        // Без --mixin аннотации @Mixin/@Invoker/@Accessor остаются в Yarn-именах,
+        // и клиентские миксины не находят цели (issue #20).
+        '--mixin'
     ]
 }
 

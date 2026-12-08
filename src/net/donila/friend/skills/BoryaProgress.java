@@ -115,6 +115,7 @@ public final class BoryaProgress {
         ++п.очкиБориВзято;
         OpenSkills.открыть(ветка, id);
         п.изменено();
+        WorldSkills.наСервер("borya.take", ветка, id);
         return true;
     }
 

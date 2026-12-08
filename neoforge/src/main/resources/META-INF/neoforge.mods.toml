@@ -25,3 +25,7 @@ side = "BOTH"
 
 [[mixins]]
 config = "mcfriend-neoforge.mixins.json"
+
+# Клиентские миксины общие с Fabric: без них ломается отрисовка (issue #20).
+[[mixins]]
+config = "mcfriend.client.mixins.json"

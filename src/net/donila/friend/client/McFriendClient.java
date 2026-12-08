@@ -104,9 +104,15 @@ implements ClientModInitializer {
     }
 
     public void onInitializeClient() {
-        // Язык GUI приходит от сервера через LangPick; не перезаписываем выбор клиента локалью Minecraft.
+// Язык GUI приходит от сервера через LangPick; не перезаписываем выбор клиента локалью Minecraft.
         ClientPlayNetworking.registerGlobalReceiver(net.donila.friend.talk.LangPick.TYPE, (пакет, context) ->
             context.client().execute(() -> net.donila.friend.talk.Язык.установить(пакет.lang())));
+        // Перечитываем реплики, когда серверный выбор языка изменился, не сбрасывая его локалью клиента.
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (client.options != null && net.donila.friend.talk.Lines.нужноПеречитать()) {
+                net.donila.friend.talk.Lines.load();
+            }
+        });
         EntityRendererRegistry.register(ModEntities.FRIEND, FriendRenderer::new);
         EntityRendererRegistry.register(ModEntities.WALKER, WalkerRenderer::new);
         EntityRendererRegistry.register(ModEntities.BORYA, BoryaRenderer::new);
@@ -126,6 +132,13 @@ implements ClientModInitializer {
         lowGraphicsKey = KeyBindingHelper.registerKeyBinding((KeyBinding)new KeyBinding("key.mcfriend.low_graphics", InputUtil.Type.KEYSYM, 71, "category.mcfriend"));
         revealSkillsKey = KeyBindingHelper.registerKeyBinding((KeyBinding)new KeyBinding("key.mcfriend.reveal_skills", InputUtil.Type.KEYSYM, 80, "category.mcfriend"));
         ОкноБориКлиент.register();
+        ClientPlayNetworking.registerGlobalReceiver(net.donila.friend.skills.НавыкиСеть.Зеркало.TYPE, (payload, context) -> context.client().execute(() -> WorldSkills.принятьЗеркало(payload.тег())));
+        WorldSkills.ОТПРАВКА = (что, арг) -> {
+            if (ClientPlayNetworking.canSend(net.donila.friend.skills.НавыкиСеть.Действие.TYPE)) {
+                ClientPlayNetworking.send(new net.donila.friend.skills.НавыкиСеть.Действие(что, арг));
+            }
+        };
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(WorldSkills::сброситьЗеркало));
         ClientPlayNetworking.registerGlobalReceiver(ОкноШахты.TYPE, (payload, context) -> context.client().execute(() -> {
             SkillsScreen.шахтуСразу = true;
         }));
@@ -190,7 +203,13 @@ implements ClientModInitializer {
             // Экраны навыков читают и пишут прогресс хозяина: в одиночке
             // это локальный игрок, чей сервер и Боря живут в том же JVM.
             if (client.player != null) {
-                WorldSkills.держать(client.player.getUuid());
+                if (client.getServer() != null) {
+                    WorldSkills.держать(client.player.getUuid());
+                } else {
+                    // Выделенный сервер или чужой LAN: профиля в этом JVM нет,
+                    // экраны работают с копией, которую шлёт сервер.
+                    WorldSkills.держатьЗеркало();
+                }
             }
             WalkerWatch.tick(client);
             Tracer.tick(client);

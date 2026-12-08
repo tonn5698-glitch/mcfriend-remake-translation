@@ -64,6 +64,7 @@ public final class MineProgress {
         --н.очкиШахты;
         OpenSkills.открыть("mine", id);
         н.изменено();
+        WorldSkills.наСервер("mine.take", id);
         return true;
     }
 
@@ -145,6 +146,7 @@ public final class MineProgress {
         WorldSkills н = WorldSkills.get();
         н.ступеньШахтыПоказана = n;
         н.изменено();
+        WorldSkills.наСервер("mine.tier", n);
     }
 
     public static List<Integer> показСтенки() {
@@ -160,6 +162,7 @@ public final class MineProgress {
         н.стенкиШахтыПоказаны = List.copyOf(стенки);
         н.узлыШахтыПоказаны = List.copyOf(узлы);
         н.изменено();
+        WorldSkills.наСервер("mine.shown", НавыкиСеть.числа(стенки), НавыкиСеть.строки(узлы));
     }
 
     public static boolean киркаПоказана() {
@@ -203,6 +206,7 @@ public final class MineProgress {
         if (н != null && н.первоеКопаниеЖдёт) {
             н.окноШахтыОткрылосьМс = System.currentTimeMillis();
             н.вернулсяВИгру = false;
+            WorldSkills.наСервер("mine.window");
         }
     }
 
@@ -210,6 +214,7 @@ public final class MineProgress {
         WorldSkills н = WorldSkills.get();
         if (н != null && н.первоеКопаниеЖдёт && н.окноШахтыОткрылосьМс > 0L && !н.вернулсяВИгру) {
             н.вернулсяВИгру = true;
+            WorldSkills.наСервер("mine.back");
         }
     }
 
@@ -218,6 +223,7 @@ public final class MineProgress {
         if (!н.киркаШахтыПоказана) {
             н.киркаШахтыПоказана = true;
             н.изменено();
+            WorldSkills.наСервер("mine.pick");
         }
     }
 

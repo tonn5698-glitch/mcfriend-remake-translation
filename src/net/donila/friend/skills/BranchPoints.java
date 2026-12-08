@@ -136,10 +136,10 @@ public final class BranchPoints {
             if (!((double)игрок.distanceTo((Entity)who) <= 32.0)) {
                 continue;
             }
-            игрок.sendMessage(Text.translatable("mcfriend.branch.point", имя), true);
+            игрок.sendMessage(Text.translatable("mcfriend.branch.point", Text.literal(net.donila.friend.talk.Язык.т(имя))), true);
             игрок.playSoundToPlayer(SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, SoundCategory.PLAYERS, 0.9f, 1.1f);
             игрок.playSoundToPlayer((SoundEvent)SoundEvents.BLOCK_NOTE_BLOCK_BELL.value(), SoundCategory.PLAYERS, 0.7f, 1.2f);
-            игрок.sendMessage(Text.translatable("mcfriend.branch.point_chat", имя, Text.keybind("key.mcfriend.skills")).formatted(Formatting.GREEN), false);
+            игрок.sendMessage(Text.translatable("mcfriend.branch.point_chat", Text.literal(net.donila.friend.talk.Язык.т(имя)), Text.keybind("key.mcfriend.skills")).formatted(Formatting.GREEN), false);
         }
     }
 

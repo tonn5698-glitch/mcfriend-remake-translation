@@ -90,5 +90,11 @@
   "mcfriend.mine.learned": "Borya has learned to use a pickaxe",
   "item.mcfriend.borya_egg": "Borya Egg",
   "key.mcfriend.low_graphics": "Low graphics (weak PC)",
-  "key.mcfriend.reveal_skills": "Show unlocked skills"
+  "key.mcfriend.reveal_skills": "Show unlocked skills",
+  "mcfriend.recall.started": "Borya is cancelling his tasks and returning to you.",
+  "mcfriend.recall.none": "Your Borya could not be found in this world.",
+  "mcfriend.recall.cant": "Borya cannot move right now.",
+  "mcfriend.recall.other_dimension": "Borya cannot follow you to another dimension.",
+  "mcfriend.recall.arrived": "Borya has returned with all his items.",
+  "mcfriend.recall.arrived_empty": "Borya has returned."
 }

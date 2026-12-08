@@ -7,6 +7,7 @@ import net.donila.friend.mind.Settings;
 /** Тексты ответов колеса на языке из config (language). Ключ — русский оригинал. */
 public final class WheelText {
     private static final Map<String, String> VI = new HashMap<>();
+    private static final Map<String, String> EN = new HashMap<>();
 
     static {
         String[] пары = {
@@ -83,21 +84,96 @@ public final class WheelText {
         for (int i = 0; i < пары.length; i += 2) {
             VI.put(пары[i], пары[i + 1]);
         }
+        String[] english = {
+        "Иди за мной", "Follow me",
+        "Можешь не ходить за мной", "You can stop following me",
+        "Иди домой", "Go home",
+        "Иди к этому блоку", "Go to this block",
+        "Лутай данж и неси лут", "Loot the dungeon and bring it back",
+        "Отдай мне руду", "Give me the ore",
+        "Разбудить Борю", "Wake Borya",
+        "Это твоя кровать", "This is your bed",
+        "Это тебе", "This is for you",
+        "Пошли", "Let's go",
+        "Нет", "No",
+        "Добудь дерева", "Get some wood",
+        "Руби руками", "Chop it by hand",
+        "Можно рубить", "You can chop it",
+        "Не трогай", "Don't touch it",
+        "Отдай", "Give it to me",
+        "Пусть лежит", "Leave it there",
+        "Сейчас покажу", "I'll show you",
+        "Ставь где хочешь", "Place it wherever you want",
+        "Сходи в шахту", "Go to the mine",
+        "Найди еды", "Find some food",
+        "Поймай рыбы", "Catch some fish",
+        "Попросить…", "Ask…",
+        "Попросить…/Добудь дерева", "Ask…/Get some wood",
+        "Провожу", "I'll escort you",
+        "Пока так", "That's enough for now",
+        "Пока кулаками", "Use your fists for now",
+        "Не надо", "Don't",
+        "Хватит", "That's enough",
+        "Пойдёт после дождя", "Go after the rain",
+        "Идёт дождь", "It's raining",
+        "Нужна удочка", "A fishing rod is needed",
+        "Рядом нет воды", "There is no water nearby",
+        "Дома нет", "There is no home",
+        "Кровать не в доме", "The bed isn't inside the house",
+        "Мы глубоко в шахте", "We're deep in the mine",
+        "Сначала выйдите из шахты", "Leave the mine first",
+        "Ничего не делает", "Doing nothing",
+        "Сначала вернитесь к дому", "Return home first",
+        "Сначала ты, потом Боря", "You first, then Borya",
+        "Сначала проводи Борю", "Escort Borya first",
+        "Сначала покажи место", "Show me the place first",
+        "Сначала ответь Боре", "Answer Borya first",
+        "Сначала докажи, что ты не лентяй", "Prove you're not lazy first",
+        "Сначала выучи «Рыбалку»", "Learn Fishing first",
+        "Сначала покажи, как ты умеешь", "Show me what you can do first",
+        "Сначала сам хоть что-нибудь сделай", "Do something yourself first",
+        "Начни сам, просьбы подождут", "Start yourself; requests can wait",
+        "Ты тут главный, вот и начни", "You're in charge here, so you start",
+        "Руки есть? Вот и начни", "You've got hands, so get started",
+        "Только пришёл, а уже просишь?", "You just got here and you're already asking?",
+        "Хоть пару минут без просьб", "A few minutes without requests, please",
+        "Пару минут поиграй сам", "Play on your own for a few minutes",
+        "Отстань от Бори, он и так уже это делает", "Leave Borya alone; he's already doing that",
+        "Боря и так рядом", "Borya is already nearby",
+        "Боря и так уже это делает", "Borya is already doing that",
+        "Боря пока посмотрит, как ты сам", "Borya will watch you do it yourself for now",
+        "Боря ранен", "Borya is injured",
+        "Боря спит", "Borya is sleeping",
+        "Боря в обмороке", "Borya is unconscious",
+        "Боря замурован", "Borya is trapped",
+        "Боря устал", "Borya is tired",
+        "Боря без сил", "Borya is exhausted",
+        "Боря злится", "Borya is angry",
+        "Бори рядом нет", "Borya isn't nearby",
+        "У Бори нет руды", "Borya has no ore",
+        "У Бори нет кирки", "Borya has no pickaxe",
+        "Она и так его", "It's already his",
+        "Подойди к нему", "Go over to him"
+        };
+        for (int i = 0; i < english.length; i += 2) {
+            EN.put(english[i], english[i + 1]);
+        }
     }
 
     private WheelText() {
     }
 
     public static String returnToPlayer() {
-        return "vi".equals(Settings.get().language())
-            ? "D\u1eebng m\u1ecdi vi\u1ec7c v\u00e0 v\u1ec1 \u0111\u00e2y"
-            : "\u041e\u0442\u043c\u0435\u043d\u0438 \u0432\u0441\u0435 \u0434\u0435\u043b\u0430 \u0438 \u0432\u0435\u0440\u043d\u0438\u0441\u044c \u043a\u043e \u043c\u043d\u0435";
+        String language = Settings.get().language();
+        if (language != null && language.startsWith("vi")) return "Dừng mọi việc và về đây";
+        if (language != null && language.startsWith("en")) return "Cancel your tasks and come back";
+        return "Отмени все дела и вернись ко мне";
     }
 
     public static String t(String ru) {
-        if (!"vi".equals(Settings.get().language())) {
-            return ru;
-        }
-        return VI.getOrDefault(ru, ru);
+        String language = Settings.get().language();
+        if (language != null && language.startsWith("vi")) return VI.getOrDefault(ru, ru);
+        if (language != null && language.startsWith("en")) return EN.getOrDefault(ru, ru);
+        return ru;
     }
 }

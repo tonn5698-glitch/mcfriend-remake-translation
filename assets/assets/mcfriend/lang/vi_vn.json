@@ -82,6 +82,19 @@
   "mcfriend.recall.none": "Không tìm thấy Borya của bạn trong thế giới này.",
   "mcfriend.recall.cant": "Borya hiện không thể di chuyển.",
   "mcfriend.recall.other_dimension": "Borya không thể theo bạn sang thế giới khác.",
-  "mcfriend.recall.arrived": "Borya đã trở về và thả xuống %s chồng vật phẩm.",
-  "mcfriend.recall.arrived_empty": "Borya đã trở về."
+  "mcfriend.recall.arrived": "Borya đã trở về cùng toàn bộ vật phẩm.",
+  "mcfriend.recall.arrived_empty": "Borya đã trở về.",
+  "mcfriend.ask.mine.1": "Borya muốn học cách đào quặng. Hãy cùng cậu ấy xuống mỏ: cậu ấy sẽ tiến bộ như một thợ mỏ. Cuốc chim mới, nhiều quặng hơn cho bạn! Nhấn %1$s và chọn «Đi thôi».",
+  "mcfriend.ask.mine.2": "Borya muốn trở thành thợ mỏ. Hãy đưa cậu ấy xuống lòng đất: mỗi chuyến đi giúp cậu ấy đào tốt hơn. Bạn sẽ nhận được nhiều quặng hơn! Nhấn %1$s và chọn «Đi thôi».",
+  "mcfriend.ask.mine.3": "Nghe thấy không? Borya đang xin xuống mỏ. Cậu ấy muốn học cách khai thác quặng. Hãy đi cùng cậu ấy: sau này cậu ấy sẽ khai thác quặng cho bạn. Nhấn %1$s và chọn «Đi thôi».",
+  "mcfriend.ask.mine.4": "Borya nóng lòng muốn cầm cuốc chim. Hãy cùng cậu ấy xuống mỏ: cậu ấy học hỏi, còn quặng sẽ thuộc về bạn. Nhấn %1$s và chọn «Đi thôi».",
+  "mcfriend.ask.mine.5": "Borya muốn xuống lòng đất để học đào quặng. Đừng trì hoãn: hai bạn càng xuống mỏ thường xuyên, cuốc chim của cậu ấy càng tốt. Nhấn %1$s và chọn «Đi thôi».",
+  "mcfriend.ask.mine.6": "Borya mơ có được quặng của riêng mình. Hãy cùng cậu ấy xuống mỏ: cậu ấy sẽ tiến bộ như một thợ mỏ và mang chiến lợi phẩm về cho bạn. Nhấn %1$s và chọn «Đi thôi».",
+  "mcfriend.ask.fight.1": "Borya muốn học chiến đấu. Hãy cùng cậu ấy ra ngoài vào ban đêm để đánh quái vật: cậu ấy sẽ tiến bộ qua mỗi trận chiến. Kiếm mới và khả năng bảo vệ bạn tốt hơn!",
+  "mcfriend.ask.fight.2": "Borya muốn trở thành chiến binh. Hãy đưa cậu ấy đi săn vào ban đêm: mỗi quái vật giúp cậu ấy chiến đấu giỏi hơn. Bạn sẽ được bảo vệ tốt hơn!",
+  "mcfriend.ask.fight.3": "Nghe thấy không? Borya đang rủ bạn đi đánh quái vật. Cậu ấy muốn học chiến đấu. Hãy ra ngoài cùng cậu ấy vào ban đêm: sau này cậu ấy sẽ bảo vệ bạn trong trận chiến.",
+  "mcfriend.ask.fight.4": "Borya nóng lòng muốn cầm kiếm. Hãy cùng cậu ấy ra ngoài gặp quái vật vào ban đêm: cậu ấy sẽ học hỏi và trở thành người bảo vệ bạn.",
+  "mcfriend.ask.fight.5": "Borya muốn chiến đấu và học cách đánh nhau. Đừng trì hoãn: hai bạn đánh bại càng nhiều quái vật, kiếm của cậu ấy càng tốt.",
+  "mcfriend.ask.fight.6": "Borya mơ có một thanh kiếm thực thụ. Hãy cùng cậu ấy đánh quái vật tối nay: cậu ấy sẽ tiến bộ như một chiến binh và bảo vệ bạn.",
+  "mcfriend.gear.no_mace": "Borya chưa biết sử dụng chùy. Cậu ấy cần kỹ năng trong cửa sổ chiến đấu (K)."
 }

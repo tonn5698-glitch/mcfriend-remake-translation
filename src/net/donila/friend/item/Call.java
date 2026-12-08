@@ -5,6 +5,8 @@ package net.donila.friend.item;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
+import net.donila.friend.talk.Язык;
 import net.donila.friend.entity.WalkerEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -66,7 +68,7 @@ extends Item {
         server.teleport(world, x, walker.getY(), z, server.getYaw(), server.getPitch());
         this.puff(level, walker.getBlockPos());
         this.puff(level, BlockPos.ofFloored((double)x, (double)walker.getY(), (double)z));
-        Call.say(player, "Ты у Ходока (было " + away + " бл)");
+        Call.say(player, String.format(Locale.ROOT, Язык.т("Ты у Ходока (было %d бл)"), away));
     }
 
     private void bring(World level, PlayerEntity player, WalkerEntity walker, int away) {
@@ -74,7 +76,7 @@ extends Item {
         walker.stop();
         walker.requestTeleport((double)where.getX() + 0.5, where.getY(), (double)where.getZ() + 0.5);
         this.puff(level, where);
-        Call.say(player, "Ходок здесь (был в " + away + " бл), приказ снят");
+        Call.say(player, String.format(Locale.ROOT, Язык.т("Ходок здесь (был в %d бл), приказ снят"), away));
     }
 
     private void puff(World level, BlockPos where) {
@@ -82,7 +84,7 @@ extends Item {
     }
 
     private static void say(PlayerEntity player, String text) {
-        player.sendMessage((Text)Text.literal((String)("[зов] " + text)), true);
+        player.sendMessage((Text)Text.literal((String)("[зов] " + Язык.т(text))), true);
     }
 }
 

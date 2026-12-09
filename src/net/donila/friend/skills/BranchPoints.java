@@ -83,8 +83,41 @@ public final class BranchPoints {
         return BranchPoints.очки(ветка) + куплено;
     }
 
+    /** У ветки куплены все пять узлов — очки ей больше не нужны. */
+    public static boolean всёКуплено(String ветка) {
+        int куплено = 0;
+        for (String ключ : WorldSkills.get().открытые) {
+            if (ключ.startsWith(ветка + ".")) {
+                ++куплено;
+            }
+        }
+        return куплено >= 5;
+    }
+
+    /** Сбрасывает очки законченной ветки, чтобы не висели «лишние». */
+    public static void подрезать(String ветка) {
+        WorldSkills п = WorldSkills.get();
+        switch (ветка) {
+            case "garden" -> п.очкиСада = 0;
+            case "herd" -> п.очкиСтада = 0;
+            case "friend" -> п.очкиДружбы = 0;
+            case "build" -> п.очкиСтройки = 0;
+            default -> {
+                return;
+            }
+        }
+        п.изменено();
+    }
+
     public static void заработать(String ветка, int сколько) {
         if (сколько <= 0 || !BranchPoints.своя(ветка)) {
+            return;
+        }
+        // Когда все узлы ветки куплены, очки больше не нужны. Раньше они
+        // продолжали копиться, и в окне висели «лишние очки», которые некуда
+        // потратить (issue #29).
+        if (BranchPoints.всёКуплено(ветка)) {
+            BranchPoints.подрезать(ветка);
             return;
         }
         WorldSkills п = WorldSkills.get();

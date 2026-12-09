@@ -13,16 +13,25 @@ public final class ServerPlayNetworking {
         void receive(T payload, Context context);
     }
 
-    public static final class Context {
-        private final IPayloadContext delegate;
-        public Context(IPayloadContext delegate) { this.delegate = delegate; }
-        public MinecraftServer server() { return player().server; }
+    /**
+     * В настоящей Fabric API это интерфейс; класс ломал все серверные
+     * обработчики с IncompatibleClassChangeError (issue #25).
+     */
+    public interface Context {
+        MinecraftServer server();
+        ServerPlayer player();
+        IPayloadContext delegate();
+    }
+
+    private record Контекст(IPayloadContext delegate) implements Context {
+        @Override
+        public MinecraftServer server() { return ((ServerPlayer) delegate.player()).server; }
+        @Override
         public ServerPlayer player() { return (ServerPlayer) delegate.player(); }
-        public IPayloadContext delegate() { return delegate; }
     }
 
     public static <T extends CustomPacketPayload> boolean registerGlobalReceiver(CustomPacketPayload.Type<T> type, PlayPayloadHandler<T> handler) {
-        return Bridge.registerHandler(type, h -> handler.receive(h.payload, new Context(h.context)), false);
+        return Bridge.registerHandler(type, h -> handler.receive(h.payload, new Контекст(h.context)), false);
     }
 
     public static void send(ServerPlayer player, CustomPacketPayload payload) {

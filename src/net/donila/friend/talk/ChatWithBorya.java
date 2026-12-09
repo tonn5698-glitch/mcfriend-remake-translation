@@ -42,7 +42,7 @@ public final class ChatWithBorya {
     public static void register() {
         ServerMessageEvents.CHAT_MESSAGE.register((message, sender, params) -> {
             Settings s = Settings.get();
-            if (!s.enabled || !s.boryaAi) {
+            if (!s.enabled || !s.boryaAi || !s.настроен()) {
                 return;
             }
             String текст = message.getContent().getString().trim();
@@ -84,7 +84,13 @@ public final class ChatWithBorya {
                     цель.bubble().сказать(коротко, "спокойно", ChatWithBorya.class);
                     McFriend.LOGGER.info("Боря: ответил на чат: {}", коротко);
                 }),
-                ошибка -> { /* уже залогировано в Llm */ });
+                ошибка -> мир.getServer().execute(() -> {
+                    // Раньше ошибка только логировалась, а пауза «одна реплика
+                    // в aiPauseSeconds» оставалась — казалось, что Боря
+                    // замолчал навсегда (issue #27). Даём попробовать снова.
+                    ПОСЛЕДНИЙ.remove(sender.getUuid());
+                    McFriend.LOGGER.info("Боря: не смог ответить в чат — {}", ошибка.toString());
+                }));
         });
     }
 }

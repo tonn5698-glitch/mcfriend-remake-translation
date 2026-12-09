@@ -320,6 +320,9 @@ public final class Wheel {
     }
 
     private static boolean естьУдочка(BoryaEntity боря) {
+        if (боря.getMainHandStack().isOf(Items.FISHING_ROD) || боря.getOffHandStack().isOf(Items.FISHING_ROD)) {
+            return true;
+        }
         for (int i = 0; i < боря.bag().size(); ++i) {
             ItemStack стек = боря.bag().getStack(i);
             if (!стек.isEmpty() && стек.isOf(Items.FISHING_ROD)) {
@@ -344,11 +347,11 @@ public final class Wheel {
     }
 
     private static void вШахту(BoryaEntity боря, List<WheelShow.Ответ> ответы, String проводы, String ждёшь) {
-        String нельзя;
-        if (!MineProgress.взят("сам")) {
-            return;
-        }
-        String string = нельзя = !проводы.isEmpty() ? проводы : Wheel.вШахтуНельзя(боря);
+        // Раньше без узла «Сам в шахту» пункт просто исчезал, и игрок решал,
+        // что кнопки нет вовсе (issue #31). Показываем серым с причиной.
+        String нельзя = !MineProgress.взят("сам")
+            ? "Сначала выучи «Сам в шахту»"
+            : (!проводы.isEmpty() ? проводы : Wheel.вШахтуНельзя(боря));
         if (нельзя.isEmpty()) {
             нельзя = боря.свояШахта().ждётДождя() ? В_ШАХТУ_ПОСЛЕ_ДОЖДЯ() : ждёшь;
         }

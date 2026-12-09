@@ -5,7 +5,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '[7.0.3,8)'
 }
 
-version = '1.5.18'
+version = '1.5.19'
 group = 'net.donila'
 
 base {
@@ -80,12 +80,12 @@ def remappedGame = layout.buildDirectory.file('remapped/mcfriend-game.jar')
 tasks.register('remapGame', JavaExec) {
     classpath = configurations.tinyRemapper
     mainClass = 'net.fabricmc.tinyremapper.Main'
-    inputs.file file('tools/mcfriend-1.5.18-named.jar')
+    inputs.file file('tools/mcfriend-1.5.19-named.jar')
     inputs.file file('tools/yarn-to-mojang-full.tiny')
     outputs.file remappedGame
     doFirst { remappedGame.get().asFile.parentFile.mkdirs() }
     args = [
-        file('tools/mcfriend-1.5.18-named.jar').absolutePath,
+        file('tools/mcfriend-1.5.19-named.jar').absolutePath,
         remappedGame.get().asFile.absolutePath,
         file('tools/yarn-to-mojang-full.tiny').absolutePath,
         'named', 'mojang',

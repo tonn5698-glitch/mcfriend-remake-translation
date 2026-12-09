@@ -12,15 +12,23 @@ public final class ClientPlayNetworking {
         void receive(T payload, Context context);
     }
 
-    public static final class Context {
-        private final IPayloadContext delegate;
-        public Context(IPayloadContext delegate) { this.delegate = delegate; }
+    /**
+     * В настоящей Fabric API это интерфейс, и код мода скомпилирован под
+     * интерфейс. Класс здесь давал IncompatibleClassChangeError на каждом
+     * пакете (issue #25), поэтому Context — интерфейс, а реализация скрыта.
+     */
+    public interface Context {
+        Minecraft client();
+        IPayloadContext delegate();
+    }
+
+    private record Контекст(IPayloadContext delegate) implements Context {
+        @Override
         public Minecraft client() { return Minecraft.getInstance(); }
-        public IPayloadContext delegate() { return delegate; }
     }
 
     public static <T extends CustomPacketPayload> boolean registerGlobalReceiver(CustomPacketPayload.Type<T> type, PlayPayloadHandler<T> handler) {
-        return Bridge.registerHandler(type, h -> handler.receive(h.payload, new Context(h.context)), true);
+        return Bridge.registerHandler(type, h -> handler.receive(h.payload, new Контекст(h.context)), true);
     }
 
     public static void send(CustomPacketPayload payload) {

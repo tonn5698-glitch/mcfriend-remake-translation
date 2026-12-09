@@ -6,7 +6,7 @@
 
 A Fabric mod for **Minecraft 1.21.1 (Java 21)**. The original mod was made by
 **DoNila**; this repository is a community reverse-engineering, cleanup and
-porting effort. `fabric.mod.json`: id `mcfriend`, version **1.5.18**, name
+porting effort. `fabric.mod.json`: id `mcfriend`, version **1.5.19**, name
 **Borya** (`Боря` in Russian). License: **All-Rights-Reserved**, but the author
 allowed the community to extend and port the mod for free — see
 `docs/AUTHOR_PERMISSION.md`.
@@ -116,10 +116,10 @@ For reproducibility: `remap.sh` (requires Java 21 and curl), the remapped JAR is
 ## Key mechanics
 
 ### Mind and dialogue
-- `mind/Llm.java` — POST to an OpenAI-compatible endpoint. The endpoint, key and
-  model are embedded in the mod; `enabled` and `boryaAi` in
-  `config/mcfriend.json` toggle it. Requests run on a separate daemon thread, so
-  the server tick never blocks.
+- `mind/Llm.java` — POST to an OpenAI-compatible endpoint. The address, key and
+  model come from `config/mcfriend.json` / environment variables (never embedded
+  in the JAR); `enabled` and `boryaAi` in the same config toggle it. Requests run
+  on a separate daemon thread, so the server tick never blocks.
 - `mind/Prompt.java` — a large system prompt: Borya is "not an assistant", does
   not know item names, describes appearance and colour, speaks at most 1–2
   sentences plus one question.
@@ -319,14 +319,28 @@ yourself.
 
 ## AI chat replies
 
-Borya replies to normal player chat via `am/nemotron-3-ultra-550b-a55b` (an
-OpenAI-compatible endpoint at `https://anymodel.org/v1`). The address, key and
-model are embedded in `mind/Llm.java`; toggle with `enabled` and `boryaAi` in
-`config/mcfriend.json`. Requests run on a separate thread, the server tick is not
-blocked; the pause between replies is `aiPauseSeconds`.
+Borya replies to normal player chat via any OpenAI-compatible model. The
+address, key and model are **not embedded in the JAR**: the pack owner sets them
+in `config/mcfriend.json` (`url`, `apiKey`, `model`) or via the
+`MCFRIEND_LLM_URL`, `MCFRIEND_LLM_KEY`, `MCFRIEND_LLM_MODEL` environment
+variables. Toggle with `enabled` and `boryaAi` in the same config.
 
-**Warning:** the key is stored inside the JAR, so anyone who downloads the mod
-can see it. For public distribution, move the key to your own proxy server.
+In game the settings are changed with a client command:
+
+- `/ии` — show the address, model and whether a key is set;
+- `/ии адрес https://openrouter.ai/api/v1/chat/completions` — change the endpoint;
+- `/ии модель <name>` — change the model;
+- `/ии ключ <key>` — save a key (no argument removes it);
+- `/ии проверь` — send a test request.
+
+Any OpenAI-compatible server works: OpenRouter, anymodel, Ollama, LM Studio,
+llama.cpp, vLLM. A local server needs no key — an address like
+`http://localhost:11434/v1/chat/completions` is enough. Requests run on a
+separate thread, the server tick is not blocked; the pause between replies is
+`aiPauseSeconds`.
+
+**No key is stored in the repository.** Do not commit `config/mcfriend.json`
+with a key; `BugReport` strips `sk-…` from reports.
 
 ## Gameplay-affecting upgrades
 
@@ -364,5 +378,6 @@ In practice: ports, sources and builds here may be freely improved and published
 for free, but there will be no paid access, mod sales or in-build advertising in
 this repository. Contributions are recorded in git history.
 
-Warning: the sources (`mind/Llm.java`) contain an embedded API key for AI
-replies. It belongs to the repository owner; do not use it in your own projects.
+No API key is stored in the repository: `mind/Llm.java` reads the address, key
+and model from `config/mcfriend.json` and environment variables. Each user sets
+their own key with `/ии ключ …` or in the config.

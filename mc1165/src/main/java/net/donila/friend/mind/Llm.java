@@ -14,11 +14,11 @@ import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 import net.donila.friend.McFriend;
 
-/** OpenAI-совместимый клиент. Endpoint, ключ и модель зашиты в мод. */
+/** OpenAI-совместимый клиент. Адрес, ключ и модель берутся из окружения/конфига. */
 public final class Llm {
-    public static final String URL = "https://anymodel.org/v1/chat/completions";
-    public static final String KEY = "sk-dc9d4b7df36ba555-cw6qlz-b110066d";
-    public static final String MODEL = "am/nemotron-3-ultra-550b-a55b";
+    public static final String URL = System.getenv().getOrDefault("MCFRIEND_LLM_URL", "https://anymodel.org/v1/chat/completions");
+    public static final String KEY = System.getenv().getOrDefault("MCFRIEND_LLM_KEY", "");
+    public static final String MODEL = System.getenv().getOrDefault("MCFRIEND_LLM_MODEL", "am/nemotron-3-ultra-550b-a55b");
 
     private static final Gson GSON = new Gson();
     private static final HttpClient CLIENT = HttpClient.newBuilder()
@@ -58,12 +58,14 @@ public final class Llm {
         тело.addProperty("temperature", Math.max(0.0, Math.min(2.0, s.temperature)));
         тело.addProperty("max_tokens", Math.max(16, Math.min(512, s.maxTokens)));
 
-        HttpRequest запрос = HttpRequest.newBuilder(URI.create(URL))
+        HttpRequest.Builder сборка = HttpRequest.newBuilder(URI.create(URL))
             .timeout(Duration.ofSeconds(таймаут))
-            .header("Authorization", "Bearer " + KEY)
             .header("Content-Type", "application/json")
-            .POST(HttpRequest.BodyPublishers.ofString(GSON.toJson(тело)))
-            .build();
+            .POST(HttpRequest.BodyPublishers.ofString(GSON.toJson(тело)));
+        if (KEY != null && !KEY.isBlank()) {
+            сборка.header("Authorization", "Bearer " + KEY);
+        }
+        HttpRequest запрос = сборка.build();
 
         POOL.execute(() -> {
             try {

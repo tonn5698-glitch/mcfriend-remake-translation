@@ -16,15 +16,18 @@ import net.donila.friend.McFriend;
 import net.fabricmc.loader.api.FabricLoader;
 
 public class Settings {
-    // Адрес и модель зашиты в мод. Ключ API — только из config/mcfriend.json.
-    public String url = Llm.URL;
+    // AI-настройки живут в config/mcfriend.json: url — любой OpenAI-совместимый
+    // endpoint, apiKey — ключ (можно не задавать локальному серверу), model —
+    // имя модели. Значения по умолчанию только подсказывают формат; ключа в
+    // репозитории больше нет (он был зашит в мод и попал в исходники).
+    public String url = Llm.URL_ПО_УМОЛЧАНИЮ;
     public String apiKey = "";
-    public String model = Llm.MODEL;
+    public String model = Llm.МОДЕЛЬ_ПО_УМОЛЧАНИЮ;
     public double temperature = 0.7;
     public int maxTokens = 160;
     public int timeoutSeconds = 30;
     public boolean enabled = true;
-    public boolean boryaAi = false;
+    public boolean boryaAi = true;
     public int aiPauseSeconds = 90;
     public double hearingRange = 16.0;
     public boolean explain = true;
@@ -108,23 +111,60 @@ public class Settings {
 
     private static Settings load() {
         Path path = Settings.file();
-        if (Files.exists(path, new LinkOption[0])) {
+        boolean был = Files.exists(path, new LinkOption[0]);
+        Settings loaded = null;
+        if (был) {
             try {
                 String json = Files.readString(path, StandardCharsets.UTF_8);
-                Settings loaded = (Settings)GSON.fromJson(json, Settings.class);
-                if (loaded != null) {
-                    // Ключ, endpoint и модель — часть мода, а не пользовательский конфиг.
-                    McFriend.LOGGER.info("Настройки прочитаны: {}", path);
-                    return loaded;
-                }
+                loaded = (Settings)GSON.fromJson(json, Settings.class);
             }
             catch (Exception e) {
                 McFriend.LOGGER.warn("Не смог прочитать {}, беру значения по умолчанию: {}", path, e.getMessage());
             }
         }
-        Settings fresh = new Settings();
-        fresh.save();
-        return fresh;
+        if (loaded == null) {
+            loaded = new Settings();
+        }
+        // Старые конфиги писали пустые url/model — подставляем подсказки,
+        // а ключ можно держать и в переменной окружения, чтобы не хранить
+        // его в файле (MCFRIEND_LLM_KEY / _URL / _MODEL).
+        loaded.url = Settings.выбрать(System.getenv("MCFRIEND_LLM_URL"), loaded.url, Llm.URL_ПО_УМОЛЧАНИЮ);
+        loaded.model = Settings.выбрать(System.getenv("MCFRIEND_LLM_MODEL"), loaded.model, Llm.МОДЕЛЬ_ПО_УМОЛЧАНИЮ);
+        loaded.apiKey = Settings.выбрать(System.getenv("MCFRIEND_LLM_KEY"), loaded.apiKey, "");
+        // Файл создаём только при первом запуске; правки пользователя не
+        // перезаписываем — иначе неудачный разбор JSON затирал бы конфиг.
+        if (!был) {
+            loaded.save();
+        }
+        McFriend.LOGGER.info("Настройки прочитаны: {} (AI {})", path, loaded.настроен() ? "включён" : "не настроен");
+        return loaded;
+    }
+
+    private static String выбрать(String сверху, String изФайла, String по_умолчанию) {
+        if (сверху != null && !сверху.isBlank()) {
+            return сверху.trim();
+        }
+        if (изФайла != null && !изФайла.isBlank()) {
+            return изФайла.trim();
+        }
+        return по_умолчанию;
+    }
+
+    /** Есть endpoint и модель; ключ нужен всем, кроме локальных серверов. */
+    public boolean настроен() {
+        if (this.url == null || this.url.isBlank() || this.model == null || this.model.isBlank()) {
+            return false;
+        }
+        if (this.apiKey != null && !this.apiKey.isBlank()) {
+            return true;
+        }
+        try {
+            String хост = java.net.URI.create(this.url).getHost();
+            return хост != null && (хост.equals("localhost") || хост.equals("127.0.0.1") || хост.equals("::1"));
+        }
+        catch (RuntimeException беда) {
+            return false;
+        }
     }
 
     public void save() {

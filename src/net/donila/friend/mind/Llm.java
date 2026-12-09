@@ -14,14 +14,12 @@ import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 import net.donila.friend.McFriend;
 
-/** OpenAI-совместимый клиент. Endpoint и модель зашиты в мод; ключ API задаётся в config/mcfriend.json (apiKey). */
+/** OpenAI-совместимый клиент. Адрес, ключ и модель берутся из config/mcfriend.json. */
 public final class Llm {
-    /** Endpoint не зашит: задаётся владельцем в config/mcfriend.json (url). Пусто = ИИ выключен. */
-    public static final String URL = "";
-    /** Ключ не хранится в коде. Задаётся в config/mcfriend.json, поле apiKey. */
-    public static final String KEY = "";
-    /** Модель задаётся в config/mcfriend.json (model). */
-    public static final String MODEL = "";
+    /** Подсказки для пустого конфига: подойдёт любой OpenAI-совместимый сервер. */
+    public static final String URL_ПО_УМОЛЧАНИЮ = "https://anymodel.org/v1/chat/completions";
+    public static final String МОДЕЛЬ_ПО_УМОЛЧАНИЮ = "am/nemotron-3-ultra-550b-a55b";
+    private static volatile boolean сказалПроКлюч;
 
     private static final Gson GSON = new Gson();
     private static final HttpClient CLIENT = HttpClient.newBuilder()
@@ -44,8 +42,12 @@ public final class Llm {
     public static void спросить(String система, String сообщение,
                                 Consumer<String> наОтвет, Consumer<Throwable> наОшибку) {
         Settings s = Settings.get();
-        if (s.url == null || s.url.isBlank() || s.apiKey == null || s.apiKey.isBlank()) {
-            наОшибку.accept(new IllegalStateException("Нет url/apiKey в config/mcfriend.json"));
+        if (!s.настроен()) {
+            if (!сказалПроКлюч) {
+                сказалПроКлюч = true;
+                McFriend.LOGGER.warn("Боря: AI не настроен — впиши apiKey (и при желании url/model) в config/mcfriend.json");
+            }
+            наОшибку.accept(new IllegalStateException("AI не настроен: нет apiKey в config/mcfriend.json"));
             return;
         }
         int таймаут = Math.max(5, Math.min(120, s.timeoutSeconds));
@@ -65,12 +67,15 @@ public final class Llm {
         тело.addProperty("temperature", Math.max(0.0, Math.min(2.0, s.temperature)));
         тело.addProperty("max_tokens", Math.max(16, Math.min(512, s.maxTokens)));
 
-        HttpRequest запрос = HttpRequest.newBuilder(URI.create(s.url))
+        HttpRequest.Builder сборка = HttpRequest.newBuilder(URI.create(s.url))
             .timeout(Duration.ofSeconds(таймаут))
-            .header("Authorization", "Bearer " + s.apiKey)
             .header("Content-Type", "application/json")
-            .POST(HttpRequest.BodyPublishers.ofString(GSON.toJson(тело)))
-            .build();
+            .POST(HttpRequest.BodyPublishers.ofString(GSON.toJson(тело)));
+        // Локальному серверу (Ollama, LM Studio, llama.cpp) ключ не нужен.
+        if (!s.apiKey.isBlank()) {
+            сборка.header("Authorization", "Bearer " + s.apiKey);
+        }
+        HttpRequest запрос = сборка.build();
 
         POOL.execute(() -> {
             try {

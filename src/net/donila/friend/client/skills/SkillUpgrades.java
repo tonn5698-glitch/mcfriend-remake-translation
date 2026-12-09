@@ -17,6 +17,8 @@ import net.fabricmc.api.Environment;
 @Environment(value=EnvType.CLIENT)
 final class SkillUpgrades {
     static final long ЖДАТЬ_МС = 1845L;
+    /** Страховка: зависшее повышение доигрываем принудительно. */
+    private static final long ПРЕДЕЛ_ПОВЫШЕНИЯ = 6000L;
     private final List<SkillHover> поЧасовой;
     private long открыт = Long.MIN_VALUE;
     private int где;
@@ -27,9 +29,15 @@ final class SkillUpgrades {
     }
 
     boolean занят() {
+        // «Занят» — только пока реально играет повышение. Раньше сюда
+        // попадало и «ждёт» (ступень на сервере выше показанной): если
+        // анимация не успевала доиграть (просадки FPS, экран ушёл в
+        // подэкран), окно запиралось навсегда — и закрыть его было нельзя
+        // (issue #27).
         for (SkillHover h : this.поЧасовой) {
-            if (h.пов == null && !SkillUpgrades.ждёт(h)) continue;
-            return true;
+            if (h.пов != null) {
+                return true;
+            }
         }
         return false;
     }
@@ -46,6 +54,13 @@ final class SkillUpgrades {
         for (SkillHover h : this.поЧасовой) {
             if (h.пов == null) continue;
             String id = h.ветка.id();
+            if (now - h.пов.t0 > ПРЕДЕЛ_ПОВЫШЕНИЯ) {
+                // Анимация зависла (экран долго был позади, просадки FPS) —
+                // доводим ступень без неё, чтобы окно не заперлось.
+                SkillTiers.показать(id, h.пов.в);
+                h.пов = null;
+                continue;
+            }
             if (SkillTiers.показано(id) != h.пов.старая || SkillTiers.ступень(id) < h.пов.в) {
                 h.снятьПовышение();
                 continue;

@@ -13,9 +13,9 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import java.util.ArrayList;
 import net.donila.friend.entity.BoryaEntity;
 import net.donila.friend.entity.ModEntities;
+import net.donila.friend.entity.Появление;
 import net.donila.friend.task.Burrow;
 import net.donila.friend.task.Spots;
-import net.donila.friend.mind.Settings;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.command.CommandRegistryAccess;
 import net.minecraft.command.argument.RegistryEntryReferenceArgumentType;
@@ -60,25 +60,68 @@ public final class BoryaCommand {
 
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registry, environment) -> {
-            String имяКоманды = "vi".equals(Settings.get().language()) ? "borya" : "боря";
-            dispatcher.register(CommandManager.literal(имяКоманды)
-                .then(CommandManager.literal("очнись")
-                    .requires(кто -> ДЛЯ_РЕБЯТ || кто.hasPermissionLevel(2))
-                    .executes(c -> BoryaCommand.очнись(c.getSource())))
-                .then(CommandManager.literal("моб")
-                    .requires(кто -> кто.hasPermissionLevel(2))
-                    .then(BoryaCommand.места(CommandManager.argument("кто", (ArgumentType)RegistryEntryReferenceArgumentType.registryEntry((CommandRegistryAccess)registry, (RegistryKey)RegistryKeys.ENTITY_TYPE)).suggests(SuggestionProviders.SUMMONABLE_ENTITIES), false)
-                        .then(BoryaCommand.слово("дома", false, Где.ДОМА)))
-                    .then(BoryaCommand.места(CommandManager.argument("блоков", (ArgumentType)IntegerArgumentType.integer(1, 64)), true))));
+            dispatcher.register(BoryaCommand.дерево("borya", true, registry));
+            dispatcher.register(BoryaCommand.дерево("боря", false, registry));
         });
     }
 
-    private static <T extends ArgumentBuilder<ServerCommandSource, T>> T места(T узел, boolean сЧислом) {
-        return (T)узел.executes(c -> BoryaCommand.моб((CommandContext<ServerCommandSource>)c, сЧислом, Где.ПЕРЕД, false)).then(CommandManager.literal((String)"шлем").executes(c -> BoryaCommand.моб((CommandContext<ServerCommandSource>)c, сЧислом, Где.ПЕРЕД, true))).then(BoryaCommand.слово("сзади", сЧислом, Где.СЗАДИ)).then(CommandManager.literal((String)"от").then(BoryaCommand.слово("тебя", сЧислом, Где.ОТ_ТЕБЯ))).then(CommandManager.literal((String)"за").then(BoryaCommand.слово("тобой", сЧислом, Где.ЗА_ТОБОЙ))).then(CommandManager.literal((String)"у").then(BoryaCommand.слово("тебя", сЧислом, Где.У_ТЕБЯ)));
+    private static LiteralArgumentBuilder<ServerCommandSource> дерево(String корень, boolean english, CommandRegistryAccess registry) {
+        String вернуть = english ? "return" : "верни";
+        String проснуться = english ? "wakeup" : "очнись";
+        String мобы = english ? "mob" : "моб";
+        String сущность = english ? "entity" : "кто";
+        String блоки = english ? "blocks" : "блоков";
+        String дом = english ? "home" : "дома";
+        return CommandManager.literal(корень)
+            .then(CommandManager.literal(вернуть).executes(c -> BoryaCommand.верни(c.getSource())))
+            .then(CommandManager.literal(проснуться)
+                .requires(кто -> ДЛЯ_РЕБЯТ || кто.hasPermissionLevel(2))
+                .executes(c -> BoryaCommand.очнись(c.getSource())))
+            .then(CommandManager.literal(мобы)
+                .requires(кто -> кто.hasPermissionLevel(2))
+                .then(BoryaCommand.места(CommandManager.argument(сущность, (ArgumentType)RegistryEntryReferenceArgumentType.registryEntry((CommandRegistryAccess)registry, (RegistryKey)RegistryKeys.ENTITY_TYPE)).suggests(SuggestionProviders.SUMMONABLE_ENTITIES), false, english)
+                    .then(BoryaCommand.слово(дом, false, Где.ДОМА, english)))
+                .then(BoryaCommand.места(CommandManager.argument(блоки, (ArgumentType)IntegerArgumentType.integer(1, 64)), true, english)));
     }
 
-    private static LiteralArgumentBuilder<ServerCommandSource> слово(String слово, boolean сЧислом, Где где) {
-        return (LiteralArgumentBuilder)((LiteralArgumentBuilder)CommandManager.literal((String)слово).executes(c -> BoryaCommand.моб((CommandContext<ServerCommandSource>)c, сЧислом, где, false))).then(CommandManager.literal((String)"шлем").executes(c -> BoryaCommand.моб((CommandContext<ServerCommandSource>)c, сЧислом, где, true)));
+    private static <T extends ArgumentBuilder<ServerCommandSource, T>> T места(T узел, boolean сЧислом, boolean english) {
+        String helmet = english ? "helmet" : "шлем";
+        String behind = english ? "behind" : "сзади";
+        String opposite = english ? "opposite" : "от";
+        String you = english ? "you" : "тебя";
+        String behindPrefix = english ? "behind" : "за";
+        String behindSuffix = english ? "you" : "тобой";
+        String near = english ? "near" : "у";
+        return (T)узел
+            .executes(c -> BoryaCommand.моб((CommandContext<ServerCommandSource>)c, сЧислом, Где.ПЕРЕД, false, english))
+            .then(CommandManager.literal(helmet).executes(c -> BoryaCommand.моб((CommandContext<ServerCommandSource>)c, сЧислом, Где.ПЕРЕД, true, english)))
+            .then(BoryaCommand.слово(behind, сЧислом, Где.СЗАДИ, english))
+            .then(CommandManager.literal(opposite).then(BoryaCommand.слово(you, сЧислом, Где.ОТ_ТЕБЯ, english)))
+            .then(CommandManager.literal(behindPrefix).then(BoryaCommand.слово(behindSuffix, сЧислом, Где.ЗА_ТОБОЙ, english)))
+            .then(CommandManager.literal(near).then(BoryaCommand.слово(you, сЧислом, Где.У_ТЕБЯ, english)));
+    }
+
+    private static LiteralArgumentBuilder<ServerCommandSource> слово(String слово, boolean сЧислом, Где где, boolean english) {
+        return (LiteralArgumentBuilder)((LiteralArgumentBuilder)CommandManager.literal((String)слово)
+            .executes(c -> BoryaCommand.моб((CommandContext<ServerCommandSource>)c, сЧислом, где, false, english)))
+            .then(CommandManager.literal(english ? "helmet" : "шлем")
+                .executes(c -> BoryaCommand.моб((CommandContext<ServerCommandSource>)c, сЧислом, где, true, english)));
+    }
+
+    /** `/боря верни` — вернуть Борю, если он ушёл навсегда из-за заложенного прохода. */
+    private static int верни(ServerCommandSource откуда) {
+        ServerPlayerEntity игрок = откуда.getPlayer();
+        if (игрок == null) {
+            откуда.sendError(Text.literal("Позвать Борю может только игрок."));
+            return 0;
+        }
+        BoryaEntity боря = Появление.вернуть(игрок);
+        if (боря == null) {
+            откуда.sendError(Text.literal("Боря не смог появиться: попробуй в верхнем мире, не в аду и не в Краю."));
+            return 0;
+        }
+        откуда.sendFeedback(() -> Text.literal("Боря вернулся."), false);
+        return 1;
     }
 
     private static int очнись(ServerCommandSource откуда) {
@@ -94,12 +137,12 @@ public final class BoryaCommand {
         return всего;
     }
 
-    private static int моб(CommandContext<ServerCommandSource> c, boolean сЧислом, Где где, boolean шлем) throws CommandSyntaxException {
+    private static int моб(CommandContext<ServerCommandSource> c, boolean сЧислом, Где где, boolean шлем, boolean english) throws CommandSyntaxException {
         boolean вШлеме;
         BlockPos ноги;
         ServerCommandSource откуда = (ServerCommandSource)c.getSource();
-        RegistryEntry.Reference кто = RegistryEntryReferenceArgumentType.getSummonableEntityType(c, (String)"кто");
-        int блоков = сЧислом ? IntegerArgumentType.getInteger(c, (String)"блоков") : где.даль;
+        RegistryEntry.Reference кто = RegistryEntryReferenceArgumentType.getSummonableEntityType(c, english ? "entity" : "кто");
+        int блоков = сЧислом ? IntegerArgumentType.getInteger(c, english ? "blocks" : "блоков") : где.даль;
         ServerWorld мир = откуда.getWorld();
         Vec3d я = откуда.getPosition();
         BoryaEntity боря = null;

@@ -107,7 +107,7 @@ For reproducibility: `remap.sh` (requires Java 21 and curl), the remapped JAR is
 ## Entrypoints
 
 - `McFriend.onInitialize()` — `ModInitializer`: entities, items, sounds,
-  settings, commands (`/боря`, `/навыки`, `/mcfriend`), S2C/C2S payloads,
+  settings, commands (`/borya`, `/навыки`, `/mcfriend`), S2C/C2S payloads,
   mixin hooks, skill persistence.
 - `McFriendClient.onInitializeClient()` — renderers, screens, speech-bubble HUD,
   keys (`K` — skills, `R` — wheel, `B` — mark; `F6`–`F9` only in dev), payload
@@ -164,8 +164,17 @@ Frame (`FRAME`), Stamp (`STAMP`), Call (`CALL`), Exit (`EXIT`), Recorder
 
 | Command | Description |
 |---|---|
-| `/боря очнись` | wake Borya up |
-| `/боря mob <entity> [where] [helmet]` | spawn a mob nearby/behind/at you/in Borya's home (operators) |
+| `/borya wakeup` | wake Borya up |
+| `/borya mob <entity>` | spawn a mob in front of Borya (operators) |
+| `/borya mob <entity> helmet` | spawn a mob in front of Borya wearing a helmet |
+| `/borya mob <entity> behind` | spawn a mob behind Borya |
+| `/borya mob <entity> opposite you` | spawn a mob on the far side of Borya from you |
+| `/borya mob <entity> behind you` | spawn a mob behind you |
+| `/borya mob <entity> near you` | spawn a mob near you |
+| `/borya mob <entity> home` | spawn a mob inside Borya's home |
+| `/borya mob <entity> <blocks>` | spawn a mob a specified distance in front of Borya (1–64 blocks) |
+
+| Note | Add `helmet` after any position to equip the spawned mob with a helmet. The `mob` subcommands require operator permissions. |
 | `/навыки уровень [amount]`, `/навыки сброс`, `/навыки шахта ...`, `/навыки опыт ...` | skill management (operators) |
 | `/mcfriend talk`, `/mcfriend answer <line> [index]` | dialogue testing / line selection |
 

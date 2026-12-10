@@ -2251,7 +2251,7 @@ Speaks {
         if (this.isInLava() || this.isOnFire()) {
             this.выбратьсяИзОгня();
         }
-        McFriend.LOGGER.info("Боря: очнулся (/боря очнись)");
+        McFriend.LOGGER.info("Borya: woke up (/borya wakeup)");
     }
 
     private void выбратьсяИзОгня() {

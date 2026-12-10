@@ -4,15 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "New Git tag for this release (for example: v1.5.19-multiloader)"
+        description: "New Git tag for this release (for example: v1.5.18-multiloader)"
         required: true
         type: string
-        default: "v1.5.19-multiloader"
+        default: "v1.5.18-multiloader"
       release_name:
         description: "GitHub Release title"
         required: true
         type: string
-        default: "Borya - Multi-loader"
+        default: "Borya 1.5.18 - Multi-loader"
 
 permissions:
   contents: write
@@ -142,7 +142,7 @@ jobs:
             release-assets/*.jar
             release-assets/SHA256SUMS.txt
           body: |
-            ## Borya - Multi-loader builds
+            ## Borya 1.5.18 - Multi-loader builds
 
             This release contains separate Minecraft 1.21.1 builds for all three mod loaders:
 

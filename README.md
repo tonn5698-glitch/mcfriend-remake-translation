@@ -1,347 +1,112 @@
-# Реверс `mcfriend-1.0.0.jar` (мод «Боря»)
-#Тг чат мода "https://t.me/+JkIBeXW3-i02MGVi"
-## Что это
+# Borya — a cat companion for Minecraft
 
-Fabric-мод для Minecraft 1.21.1 (Java 21) от автора **DoNila**.
-`fabric.mod.json`: id `mcfriend`, версия **1.5.19**, название «Боря» (Borya).
-Лицензия: **All-Rights-Reserved**, но автор разрешил сообществу дописывать
-и портировать мод без монетизации — см. `docs/AUTHOR_PERMISSION.md`.
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-3C8D2F?logo=minecraft&logoColor=white)](https://www.minecraft.net)
+[![Fabric](https://img.shields.io/badge/loader-Fabric-DBD0B4?logo=fabric)](https://fabricmc.net)
+[![NeoForge](https://img.shields.io/badge/loader-NeoForge-F16436)](https://neoforged.net)
+[![Forge](https://img.shields.io/badge/loader-Forge-DEA15E)](https://files.minecraftforge.net)
+[![Java](https://img.shields.io/badge/Java-21-E76F00?logo=openjdk&logoColor=white)](https://adoptium.net)
+[![Version](https://img.shields.io/badge/version-1.5.19-blue)](https://github.com/tonn5698-glitch/mcfriend-remake-translation/releases)
+[![Build](https://github.com/tonn5698-glitch/mcfriend-remake-translation/actions/workflows/multiloader-release.yml/badge.svg)](https://github.com/tonn5698-glitch/mcfriend-remake-translation/actions/workflows/multiloader-release.yml)
+[![Languages](https://img.shields.io/badge/languages-RU%20%7C%20EN%20%7C%20VI-informational)](#languages)
+[![License](https://img.shields.io/badge/license-All%20Rights%20Reserved%20(community%20port%20allowed)-lightgrey)](LICENSE)
+[![Telegram](https://img.shields.io/badge/chat-Telegram-26A5E4?logo=telegram&logoColor=white)](https://t.me/+JkIBeXW3-i02MGVi)
 
-**Языки.** Интерфейс и реплики Бори переключаются сами по языку клиента.
-Английские реплики лежат в `assets/mcfriend/lines_en/`, русские — в
-`assets/mcfriend/lines/`; если английского файла нет, берётся русский.
-Английская версия README — [README.en.md](README.en.md).
+> Bản tiếng Nga: [README.ru.md](README.ru.md) · English version: [README.en.md](README.en.md)
 
-Мод добавляет спутника (сущность `BoryaEntity`), который ходит за игроком,
-учится у него, разговаривает (через встроенные фразы или OpenAI-совместимую модель), помогает
-копать/строить/рубить деревья, спит в кровати, защищается в драке и развивает
-«навыки» (дерево навыков боя, шахты и строительства).
+Borya (Боря) is a cat companion mod. He follows you, learns from you, talks,
+digs, builds, chops trees, fishes, sleeps in a bed and fights mobs while
+developing skill trees. Originally made by **DoNila**; this repository is a
+community reverse-engineering, cleanup, localization and porting effort.
 
-## Строительство (новая механика)
+## Features
 
-У Бори есть три встроенных чертежа: **ферма** (`/строй фарма`), **дом** (`/строй дом`)
-и **торговая зона** (`/строй торг`). Команду пишет хозяин Бори в чат; рядом с игроком
-должен стоять сундук или бочка с материалами — Боря берёт блоки оттуда.
+- **Companion** — follows you, comes when called, sleeps in a bed, gets fed and
+  tired, and can be recalled with his inventory preserved.
+- **Chat & voice** — built-in dialogue, plus an optional OpenAI-compatible model.
+  The AI is **off by default**; the owner sets the endpoint, model and API key in
+  `config/mcfriend.json`.
+- **Skill trees** (`K`) — branches for combat, mining, building, animal husbandry,
+  gardening and friendship. Each owner has their own skill points.
+- **Mining orders** — Shift + right-click Borya, pick a block, and he mines it
+  within 48 blocks and stores the drops in his bag.
+- **Building** — `/build farm`, `/build house`, `/build trade`, with a
+  "Self-mining" branch so he can gather materials on his own.
+- **Fishing, tree chopping** and tool/armor use that follows his skills.
+- **Wheel menu** (`R`) — quick orders such as "Follow me", "Get some wood",
+  "Go to the mine", "Ask…".
+- **Owner-only mode** — the `ownerOnly` setting limits gaze, unloading and some
+  commands to the owner.
+- **Languages** — Russian, English and Vietnamese. The interface and Borya's
+  dialogue switch with the language picker in the `K` window, or with
+  `/mcfriend lang vi|ru` on a server.
 
-- `/строй <фарма|дом|торг>` — заказать постройку площадкой в 4 блока впереди игрока;
-- `/строй стоп` — отменить текущий заказ.
+## Languages
 
-Постройка сохраняется в NBT Бори и переживает перезаход. Боря помечает поставленные
-блоки в `mcfriend_placed`, поэтому потом не разбирает их сам. За каждую готовую
-постройку начисляется **очко строительства** — оно тратится в новой ветке навыков
-«Строительство» (`K` → вкладка «Строительство»).
+| Language | Dialogue | Interface |
+|---|---|---|
+| Русский | `assets/mcfriend/lines/` | ✅ |
+| English | `assets/mcfriend/lines_en/` | ✅ |
+| Tiếng Việt | `assets/mcfriend/lines_vi/` (483 files) | ✅ (dialogue under review) |
 
-Узлы ветки по порядку: `Строитель` → `Скорость` → **`Сам добывает`** → `Склад` → `Торговец`.
-**`Сам добывает`** — тот самый отдельный узел: без него Боря просит материалы в сундуке
-и ждёт; с ним он сам добывает землю, булыжник, брёвна и семена рядом, переделывает
-брёвна в доски и ищет остальное в ближних сундуках. Узел `Склад` увеличивает радиус
-поиска сундуков, `Торговец` селит жителя в готовой торговой зоне.
+If a translated dialogue file is missing, the Russian original is used.
 
-Ограничение честно: сложные предметы (стекло, сундуки, бочки, фонари, ковры, вёдра)
-Боря всё равно берёт из сундука — «сам добывает» покрывает только основные блоки.
+## Install
 
-## Заказ добычи
+1. Install Minecraft 1.21.1 with **Fabric Loader** (≥ 0.16) and **Fabric API**.
+2. Download the jar from the
+   [Releases](https://github.com/tonn5698-glitch/mcfriend-remake-translation/releases)
+   page, or build it (below).
+3. Put the jar in `mods/`. Do not keep two copies of the mod (same mod id).
 
-**Shift + ПКМ по Боре** открывает окно «Заказ добычи»: положи блок-образец в слот
-(или возьми блок в руку — он подставится сам) и нажми «Добыть». Боря ищет такие
-блоки в радиусе **48** блоков (не трогая твой дом и постройки), ходит к ним,
-ломает и кладёт дропы **в свой мешок**, а лишнее потом сортируется в сундук.
-По умолчанию заказ на **64** блока; кнопка «Отменить» снимает заказ. Заказ
-сохраняется в NBT Бори и не теряется при перезаходе.
+NeoForge and Forge builds are produced by the multi-loader workflow; the
+experimental 1.16.5 port lives in `mc1165/`.
 
-## Как получено
+## Configuration
 
-1. Ресурсы извлечены из JAR: 465 диалоговых `.md`, языки, модели, шейдеры, конфиги микшинов → `assets/`.
-2. Выполнен **ремап** `intermediary → named` (см. ниже).
-3. Все 747 `.class` декомпилированы **CFR 0.152** под **Java 21** → 395 `.java` (CFR объединяет внутренние классы).
-4. Все `\uXXXX`‑последовательности заменены на реальную кириллицу.
+`config/mcfriend.json` is created on first start. Useful fields:
 
-### Ремап
-
-Оригинальный JAR собран через Loom и использует **intermediary**-имена (`class_1792`, `method_9247`).
-Сделан полноценный ремап в **Yarn named** (маппинки `1.21.1+build.3`) через `tiny-remapper 0.15.0`:
-
-- Mojang client.jar 1.21.1 → intermediary (маппинки Fabric Intermediary `1.21.1.tiny`), чтобы получить classpath с классами Minecraft;
-- мод → named с этим classpath и флагом `--mixin` (он переименовывает не только байткод, но и строковые цели аннотаций микшинов).
-
-Результат: `src/` содержит читаемые `ServerPlayerEntity`, `BedBlock`, `CommandManager.literal`,
-`SleepManager.canResetTime` и т.п. Непереименованными остались только 10 вызовов Fabric API
-(`method_45421`) — в Yarn-маппингах их нет по определению.
-
-Для воспроизводимости: `remap.sh` (нужны Java 21 и curl), ремапнутый JAR — `mcfriend-1.0.0-named.jar`,
-исходник «как есть» без ремапа — `src-intermediary/`.
-
-Имена в строках-целях аннотаций микшинов также переименованы — это нужно для чтения; при
-пересборке под production-окружение Loom сам превратит их обратно в intermediary через refmap.
-
-## Структура (`src/net/donila/friend/`)
-
-| Пакет | Файлов | Назначение |
-|---|---:|---|
-| `McFriend.java` | 1 | серверный entrypoint, регистрация всего |
-| `client/` | 26 | клиент: рендеры, экраны, HUD, клавиши, networking |
-| `entity/` | 15 | сущности: `FriendEntity`, `WalkerEntity`, `BoryaEntity`,.summon, мешок |
-| `task/` | 126 | поведение/задачи Бори (копание, бой, сон, дождь, дом, деревья и т.д.) |
-| `debug/` | 55 | команды и отладочные панели/оверлеи |
-| `move/`, `nodes/` | 18+9 | навигация, поиск пути, граф узлов |
-| `home/`, `place/` | 14+3 | «дом», кровати, зоны, метки построек |
-| `talk/` | 13 | диалоги: загрузка фраз, звуки, запись, команды |
-| `mind/` | 5 | LLM-клиент, промпт, память, настройки, лог чата |
-| `face/`, `perception/` | 11+4 | «глаза»/зрение, слух, описание блоков, погода |
-| `skills/` | 7 | прогресс и данные дерева навыков |
-| `diary/` | 4 | дневник: что/где/когда запомнил |
-| `item/` | 11 | предметы мода |
-| `okno/` + `client/okno/` | 11+5 | «Окно Бори» — отдельный рендер мира/камеры вокруг него |
-| `wheel/` + `client/wheel/` | 4+2 | радиальное меню взаимодействия |
-| `mixin/` + `client/mixin/` | 18+4 | интеграция в ванильные системы |
-| `box/`, `drop/`, `food/`, `meter/`, `note/`, `wood/` | — | вспомогательные системы |
-
-## Точки входа
-
-- `McFriend.onInitialize()` — `net/fabricmc/api/ModInitializer`:
-  сущности, предметы, звуки, YAML/JSON-настройки, команды (`/боря`, `/навыки`, `/mcfriend`),
-  S2C/C2S payload'ы, mixin-хуки, сохранение навыков в мир.
-- `McFriendClient.onInitializeClient()` — рендеры, экраны, HUD пузырей речи, клавиши
-  (`K` — навыки, `R` — колесо, `B` — метка; `F6`–`F9` только в dev-среде), приём payload'ов.
-
-## Ключевые механики
-
-### Мозг и диалоги
-- `mind/Llm.java` — POST в OpenAI-совместимый endpoint (по умолчанию
-  `http://127.0.0.1:11434/v1/chat/completions`, модель `friend`, temperature 0.7,
-  max_tokens 120, таймаут 60 с). Один daemon-поток `mcfriend-mind`, асинхронный `CompletableFuture`.
-- `mind/Prompt.java` — большой system-промпт: Боря «не ассистент», не знает названий предметов,
-  должен описывать внешний вид, называть цвет, говорить максимум 1–2 предложения и 1 вопрос.
-- `mind/Mind.java` — очередь ответов + блокировка от Concurrent-запросов.
-- `mind/Transcript.java` — лог всех запросов/ответов в HTML: `<game_dir>/mcfriend-chat.html` (обновляется каждые 3 с).
-- `talk/Lines.java` + `assets/mcfriend/lines/*.md` — 465 готовых диалоговых сценариев с
-  пометками (`пауза N`, «тебе», «храбрится», «впервые» и т.п.), включительно с русской и английской озвучкой.
-- `face/Eyes.java`, `perception/Descriptions.java` — что Боря «видит»: блоки и существа вокруг, расстояние, свет.
-
-### Поведение
-- `BoryaEntity` (extends `WalkerEntity`, implements `Faced`, `Speaks`) — память сущности через
-  `TrackedData` (FACE, SAYS, VEIN, LIE, HUNT...), самочувствие (голод/внимание/энергия — `Meters`),
-  усталость, обиды, сон, драку, реакцию на игрока и т.д.
-- `task/Tasks.java` — планировщик задач; `task/` содержит реализации: `Follow`, `Fight`,
-  `Sleep`, `Burrow`, `Wood`, `RainTalk`, `Idle`, `Sights`, `HomeIdle` и множество русскоязычных
-  (`Шахта`, `Цветы`, `УчитсяКопать`, ...).
-- `move/`, `nodes/` — собственный поиск пути: построение графа, обход препятствий, debug-рендеры
-  путей (`PathDebugRenderer`, `RouteDebugRenderer`).
-- `home/` — определяет «дом» по расставленным блокам (`Placed`), кровати (`BoryaBeds`, `BoryaBedSync`), зоны.
-
-### Навыки
-- `skills/WorldSkills.java` — сохранение в `world` (PersistentState, имя `mcfriend_skills`):
-  очки/уровни/опыт боя и шахты, открытые узлы, просмотренные подсказки.
-- `client/skills/SkillsScreen.java`, `FightScreen`, `MineScreen`, `SkillArt`, `BranchScreen` —
-  интерактивные GUI-деревья навыков с анимацией и эффектами.
-
-### «Окно Бори»
-`client/okno/` + `okno/` — отдельная сцена/камера, копия мира (`МирКопия`), рендер существ,
-частиц и шейдер `assets/mcfriend/shaders/core/okno_mir.json`. По сути — «окно в мир Бори».
-
-### Предметы (`item/ModItems.java`)
-Указка (`WAND`), Разметка (`MARKER`), Мерка (`GAUGE`), Зубило (`CHISEL`), Рамка (`FRAME`),
-Оттиск (`STAMP`), Зов (`CALL`), Выход (`EXIT`), Самописец (`RECORDER`), Указка взгляда (`GAZE`).
-
-## Команды
-
-| Команда | Описание |
+| Field | Meaning |
 |---|---|
-| `/боря очнись` | разбудить Борю |
-| `/боря mob <сущность> [где] [шлем]` | заспавнить моба рядом/сзади/у тебя/в доме Бори (операторы) |
-| `/навыки уровень [сколько]`, `/навыки сброс`, `/навыки шахта ...`, `/навыки опыт ...` | управление навыками (операторы) |
-| `/mcfriend talk`, `/mcfriend answer <line> [index]` | тест диалогов/выбор реплики |
+| `language` | `ru`, `en` or `vi` |
+| `boryaAi` | `true` to use the AI model (default `false`) |
+| `url`, `model`, `apiKey` | your OpenAI-compatible endpoint (never committed) |
+| `ownerOnly` | restrict gaze, unloading and commands to the owner |
 
-## Конфиг и данные
+Commands: `/mcfriend lang vi|ru` (dedicated servers and integrated servers).
 
-- `config/mcfriend.json` — URL/модель LLM, флаг `enabled`, скорость голода/энергии/внимания,
-  радиус слышимости, паузы, поведение в простое и т.д. (создаётся при первом запуске).
-- `<game_dir>/mcfriend-chat.html` — лог переписки с моделью.
-- Мир: `mcfriend_skills` (прогресс); сущности хранят FACE/SAYS/VEIN/LIE/HUNT в entity data.
-- Языки: `assets/mcfriend/lang/ru_ru.json`, `en_us.json`.
+## Build
 
-## Сеть (payload'ы)
+```bash
+./gradlew build
+```
 
-C2S: `PlacedAsk`, `WheelAsk`, `WheelPick`.
-S2C: `PathReport`, `RouteReport`, `HoldKeys`, `ChiselMode`, `TraceMode`, `BoxReport`,
-`ВерстакПоказ`, `PlacedMarks`, `HomeZones`, `WheelShow`, `BoryaBeds`, `ОкноШахты`.
-`HoldKeys` позволяет серверу «нажимать» клавиши игрока (W/sprint/jump) — часть механики следования/управления.
+Requires **Java 21**. Output: `build/libs/mcfriend-<version>.jar`.
+The build uses UTF-8 (`options.encoding` / `-Dfile.encoding`).
 
-## Апгрейды в «Дружбе», «Садовничестве» и «Животноводстве»
+## Changelog (since 1.5.6)
 
-В каждой ветке теперь пять узлов: три этапа плюс два дополнительных апгрейда:
-- сад — алмазная мотыга (быстрее), незеритовая (семена не тратятся);
-- стадо — золотая морковь (ещё одна пара), зачарованное яблоко (быстрее);
-- дружба — четвёртое и пятое сердце (подарки чаще, уважение растёт быстрее).
+| Version | Highlights |
+|---|---|
+| 1.5.19 | Own AI provider settings, fishing, skill window, repository cleanup, Vietnamese localization |
+| 1.5.18 | Recall Borya, stop a trip, English dialogue, order mining |
+| 1.5.17 | Per-owner skill points |
+| 1.5.16 | `ownerOnly` setting, gaze and unload limited to the owner |
+| 1.5.15 | "Build route" no longer cancels chopping and mining |
+| 1.5.14 | Long-distance routes only; eats when satiety drops below 3 |
+| 1.5.13 | Mace with wind gust, water and swimming, flowers and gifts |
+| 1.5.12 | Borya no longer stands still when a grove is unreachable |
+| 1.5.11 | Armor slots check the skill |
+| 1.5.10 | Dialogue tone matched to the original; "purr" voice |
+| 1.5.9 | Crash fix on startup; mace node |
+| 1.5.8 | Fights skeletons without the "Skeletons" skill |
+| 1.5.7 | English localization, owner nickname, enclosure |
 
-## Новые апгрейды в дереве «Боря»
+Full history: `git log`.
 
-- **Богатый улов** — за одну рыбалку Боря приносит две рыбы.
-- **Толстая шерсть** — на 25 % меньше получаемого урона.
-- **Щедрый** — вдвое чаще дарит подарки/цветы.
+## Credits and license
 
-Все покупаются за очки навыков в дереве «Боря».
-
-## Лёгкая графика для слабых ПК
-
-Клавиша **G** переключает встроенный режим «лёгкой графики»: отключаются
-blur/framebuffer в меню навыков и шахты/боя и тяжёлый шейдер окна Бори.
-Настройка `lowGraphics` сохраняется в `config/mcfriend.json`.
-
-## Булава и дальние переходы
-
-- Боря умеет драться **булавой** (уровень оружия 5, урон 12) — берёт её как лучшее оружие, если навык «м5» открыт.
-- Долгий путь к игроку строится как **path finding**: `Router` ищет маршрут, Боря идёт по промежуточным точкам и пересчитывает путь каждые 10 секунд.
-- Такой переход включается только когда Боря **без дела** и остался дальше 48 блоков от хозяина. Рубку, шахту и другую работу он больше не бросает — раньше из-за этого на 10–40 блоках был «ступор» с делом «Строит маршрут» (issue #5, #10, #12).
-- В мультиплеере Боря слушается только хозяина: чужие игроки не уводят его с задания. Отключить — `"ownerOnly": false` в `config/mcfriend.json` (issue #10, #11).
-
-## Три этапа прокачек
-
-У «Садовничества», «Животноводства» и «Дружбы» теперь по **три этапа** вместо пяти узлов. Покупка каждого узла повышает этап; эффект усиливается: грядки и звери быстрее, цветочные реплики Бори чаще. Этап виден в дереве навыков и в `/отметка`.
-
-## Рыбалка и дозор
-
-- Навык **«Рыбалка»** (дерево Бори): Боря ловит треску/лосося у ближайшей воды;
-  сырую рыбу сперва жарит в печке и только потом отдаёт тебе готовую.
-- Навык **«Ночной дозор»**: ночью ходит кругами у дома и предупреждает,
-  если рядом появился злой моб.
-
-## Готовка еды
-
-Сырое мясо и рыбу Боря не отдаёт тебе и не ест сам: если в мешке есть сырое,
-он идёт к свободной печке (до 32 блоков), кладёт по паре штук, подкладывает
-уголь или доски и забирает готовое. Игроку уходит только приготовленная еда.
-Если печки рядом нет, сырое просто остаётся в мешке до лучших времён.
-
-## Когда тебя нет
-
-Боря не стоит на месте: гуляет рядом с домом, тренируется и копит очки
-навыков боя и шахты. Как только игрок возвращается, он снова занимается
-своими обычными делами.
-
-## Баг-репорт
-
-Команда `/баг <описание>` собирает диагностику (версию, состояние Бори,
-конфиг и последние 60 строк `latest.log`), **вырезает API-ключ и токены**,
-сохраняет полную копию в `config/mcfriend-last-bugreport.md` и открывает
-короткую форму GitHub Issue в браузере. Полный отчёт в ссылку не влезает,
-поэтому `config/mcfriend-last-bugreport.md` и `logs/latest.log` нужно
-перетащить в окно issue вручную — там уже лежат все подробности.
-
-## Мультиплеер
-
-У каждого игрока свой Боря: при входе он закрепляется за игроком, получает
-имя «Боря · Ник» со своим цветом и не путается с чужими. Колесо, следование,
-кормление, подарки и чат работают **только со своим Борей** — чужими на сервере
-управлять нельзя. На старых мирах ничейный Боря рядом автоматически становится
-твоим. Учёт хозяев хранится в сохранении мира — реконнект не создаёт второго
-Борю, даже если первый в незагруженном чанке. Если Боря действительно пропал,
-новый появится не раньше чем через 5 минут.
-
-## Дальний бой
-
-- Боря умеет стрелять из **арбалета** (навык «Арбалет» в дереве Боя, после «Лука»).
-- Добавлен навык «Меткость» — стрелы летят больнее.
-- Дальний бой прокачивается выстрелами: 20 выстрелов = +1 уровень, до 10 уровней.
-  Каждый уровень даёт +0,25 урона; значения видны в `/отметка`.
-
-## Сортировка склада
-
-Боря выбирает сундук по содержимому вещи: руда и слитки — в один, семена и
-еда — в другой, деревья — в третий, инструменты — отдельно. Пустые сундуки
-используются в последнюю очередь. Так семена пшеницы не попадут в сундук
-с алмазами.
-
-## Взаимоотношения и данжи
-
-- У Бори есть параметры **обида, уважение, доверие** (0–10 каждое) и общая
-  оценка отношения. Обида растёт, если его бьют; уважение — за подарки;
-  доверие — когда он кормит тебя. Значения сохраняются и видны в `/отметка`.
-- При плохом отношении он **не даст еду голодному**, не отдаст руду и не
-  примет подарок. При хорошем — сам ухаживает за огородом у дома, даже если
-  игрок рядом нет.
-- В данже через колёсико появляется пункт **«Лутай данж и неси лут»**: Боря
-  обыскивает ближайший сундук, берёт лут и приносит его тебе, не трогая свои
-  вещи.
-
-## Прокачки от деятельности
-
-- **HP** растёт за драки (30 секунд боя = +2 к макс. здоровью).
-- **Выносливость** растёт за бег и рубку деревьев; замедляет расход энергии.
-- **Выносливость еды** растёт, когда Боря ест; замедляет расход сытости.
-- Уровни и прогресс видны в `/отметка`; при повышении Боря говорит новую реплику.
-
-## Просьба через колёсико
-
-Нажми колесо мыши, глядя на блок — появится пункт **«Иди к этому блоку»**.
-Боря подойдёт к блоку и встанет рядом, не ломая и не трогая его. Удобно,
-чтобы отвести Борю от места, не бей его и не уходя самому.
-
-## Взгляд и скука
-
-- Если игрок секунду-другую смотрит в одну сторону (в том числе **в небо**),
-  Боря повторяет его взгляд — раньше при взгляде в небо луч не попадал в блок
-  и механика молчала.
-- У Бори есть шкала скуки (0–100 %, растёт в безделье, падает от дел). При
-  скуке выше 60 % он ходит кругами, задумывается (и перестаёт замечать блоки
-  и вещи) или спотыкается. Значение видно в `/отметка`: строка «скука N%».
-
-## ИИ-ответы в чате
-
-Боря отвечает на обычный чат игроков через любую OpenAI-совместимую модель.
-Адрес, ключ и модель **не зашиты в JAR**: их задаёт владелец сборки в
-`config/mcfriend.json` (`url`, `apiKey`, `model`) или переменными окружения
-`MCFRIEND_LLM_URL`, `MCFRIEND_LLM_KEY`, `MCFRIEND_LLM_MODEL`. Включается и
-выключается флагами `enabled` и `boryaAi` в том же конфиге.
-
-Прямо в игре настройки меняются клиентской командой:
-
-- `/ии` — показать адрес, модель и задан ли ключ;
-- `/ии адрес https://openrouter.ai/api/v1/chat/completions` — сменить endpoint;
-- `/ии модель <имя>` — сменить модель;
-- `/ии ключ <ключ>` — сохранить ключ (без аргумента — убрать);
-- `/ии проверь` — отправить тестовый запрос.
-
-Годится любой OpenAI-совместимый сервер: OpenRouter, anymodel, Ollama, LM Studio,
-llama.cpp, vLLM. Для локального сервера ключ не нужен — достаточно адреса вида
-`http://localhost:11434/v1/chat/completions`. Запрос идёт в отдельном потоке,
-серверный тик не блокируется; пауза между ответами — `aiPauseSeconds`.
-
-**Ключ в репозитории не хранится.** Не коммитьте `config/mcfriend.json` с
-ключом; `BugReport` вырезает `sk-…` из отчётов.
-
-## Прокачки, влияющие на игру
-
-- **Боря** (`и1..и5`, `бой`, `шахта`, `добыча`) — инструменты, драка, шахта, крафт.
-- **Шахта** (`к1..к5`, `сам`, `удача1..удача4`, `находки`) — кирки, самостоятельные
-  выходы, двойная добыча и редкие находки (книга/яблоко/пластинка).
-- **Бой** (`м1..м5`, броня, лук, щит и др.) — оружие и приёмы.
-- **Садовничество**, **Животноводство**, **Дружба** — теперь не только меню:
-  ускоряют грядки и кормление зверей, увеличивают радиус и число действий,
-  а «Дружба» делает цветочные реплики Бори чаще. Уровни сохраняются в мире.
-
-Диалоги — `assets/mcfriend/lines/*.md`; формат и теги описаны в `FIXES.md`.
-
-## Порты и версии
-
-Рабочая сборка сейчас: **Fabric, Minecraft 1.21.1** (`build/libs/mcfriend-1.5.19.jar`).
-План порта на NeoForge/Forge и 1.21.11 — в `PORT_PLAN.md`.
-
-## Авторы и лицензия
-
-Автор мода — **DoNila** (`net.donila.friend`). Базовые права зафиксированы в
-корневом файле `LICENSE`.
-
-Отдельным публичным заявлением автор **разрешил сообществу дописывать и
-портировать мод** — «делайте что хотите с Борей» — с единственным условием:
-**не монетизировать**. Основание — `docs/AUTHOR_PERMISSION.md`, порядок работы —
-`docs/CONTRIBUTING.md`.
-
-Практически это значит: порты, исходники и сборки здесь можно свободно
-дорабатывать и публиковать бесплатно, но платного доступа, продажи мода и
-рекламы внутри сборок в этом репозитории не будет. Вклад участников фиксируется
-историей git.
-
-API-ключ в репозитории не хранится: `mind/Llm.java` берёт адрес, ключ и модель
-из `config/mcfriend.json` и переменных окружения. Свой ключ каждый задаёт сам
-командой `/ии ключ …` или в конфиге.
+- Original mod: **DoNila** (`Copyright (c) 2026 DoNila`, All rights reserved).
+- The author allowed the community to extend and port the mod without
+  monetization — see [`docs/AUTHOR_PERMISSION.md`](docs/AUTHOR_PERMISSION.md).
+- Contributing: see [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md).
+- Questions and bugs: the Telegram chat linked above.

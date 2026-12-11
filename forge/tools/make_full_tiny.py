@@ -38,7 +38,7 @@ for url in MOJANG_URLS:
     texts.append(open(p, encoding='utf-8').read().splitlines())
 
 PRIMS = {'void': 'V', 'boolean': 'Z', 'byte': 'B', 'char': 'C', 'short': 'S', 'int': 'I', 'long': 'J', 'float': 'F', 'double': 'D'}
-class_re = re.compile(r'^(?P<mojang>[\w$.]+)\s*->\s*(?P<obf>[\w$]+):\s*$')
+class_re = re.compile(r'^(?P<mojang>[\w$./]+)\s*->\s*(?P<obf>[\w$./]+):\s*$')
 method_re = re.compile(r'^\s*(?:\d+:\d+:)?(?P<ret>[\w$.\[\]]+)\s+(?P<name>[\w$]+)\s*\((?P<args>[^)]*)\)\s*->\s*(?P<obf>[\w$]+)\s*$')
 field_re = re.compile(r'^\s*(?P<type>[\w$.\[\]]+)\s+(?P<name>[\w$]+)\s*->\s*(?P<obf>[\w$]+)\s*$')
 
@@ -47,7 +47,7 @@ for lines in texts:
     for line in lines:
         m = class_re.match(line)
         if m:
-            mojang_classes[m.group('obf')] = m.group('mojang').replace('.', '/')
+            mojang_classes[m.group('obf').replace('.', '/')] = m.group('mojang').replace('.', '/')
             obf_from_mojang[m.group('mojang')] = m.group('obf')
 
 def jvm_type(t):
@@ -68,7 +68,7 @@ for lines in texts:
     for line in lines:
         m = class_re.match(line)
         if m:
-            cur = m.group('obf')
+            cur = m.group('obf').replace('.', '/')
             continue
         if cur is None:
             continue

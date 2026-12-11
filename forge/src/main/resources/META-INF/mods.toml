@@ -25,3 +25,11 @@ side="BOTH"
 
 [[mixins]]
 config = "mcfriend-forge.mixins.json"
+
+# Игровые и клиентские миксины общие с Fabric (issue #32). Конфиги кладёт
+# processResources из ../assets, иначе Forge их не находит.
+[[mixins]]
+config = "mcfriend.mixins.json"
+
+[[mixins]]
+config = "mcfriend.client.mixins.json"

@@ -64,7 +64,7 @@ extends ScreenHandler {
             if (!миромКлиент(мир)) {
                 игрок.openHandledScreen(new net.minecraft.screen.SimpleNamedScreenHandlerFactory(
                     (id, твой, игрок2) -> new ЗаказДобычиМеню(id, твой, (BoryaEntity)кто),
-                    Text.literal(net.donila.friend.talk.Язык.т("Заказ добычи Боре"))));
+                    Text.translatable("mcfriend.window.mine_order")));
             }
             return ActionResult.SUCCESS;
         });
@@ -81,7 +81,7 @@ extends ScreenHandler {
     }
 
     public static void открыть(PlayerEntity игрок, BoryaEntity боря) {
-        игрок.openHandledScreen((NamedScreenHandlerFactory)new SimpleNamedScreenHandlerFactory((id, твой, кто) -> new BoryaBag(id, твой, боря), (Text)Text.literal((String)"Мешок Бори")));
+        игрок.openHandledScreen((NamedScreenHandlerFactory)new SimpleNamedScreenHandlerFactory((id, твой, кто) -> new BoryaBag(id, твой, боря), (Text)Text.translatable((String)"mcfriend.window.bag")));
     }
 
     public BoryaBag(int id, PlayerInventory твой) {

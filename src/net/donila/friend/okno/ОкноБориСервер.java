@@ -71,7 +71,7 @@ public final class ОкноБориСервер {
             игрок.sendMessage((Text)Text.literal((String)"Бори в этом мире нет"), true);
             return;
         }
-        игрок.openHandledScreen((NamedScreenHandlerFactory)new SimpleNamedScreenHandlerFactory((id, твой, кто) -> new ОкноБори(id, твой, боря), (Text)Text.literal((String)"Боря")));
+        игрок.openHandledScreen((NamedScreenHandlerFactory)new SimpleNamedScreenHandlerFactory((id, твой, кто) -> new ОкноБори(id, твой, боря), (Text)Text.translatable((String)"mcfriend.window.title")));
         ServerPlayNetworking.send((ServerPlayerEntity)игрок, (CustomPayload)ОкноБориСостояние.из(боря));
         ServerPlayNetworking.send((ServerPlayerEntity)игрок, (CustomPayload)ОкноБориФигура.из(боря));
         ServerPlayNetworking.send((ServerPlayerEntity)игрок, (CustomPayload)ОкноБориСущества.из(боря));

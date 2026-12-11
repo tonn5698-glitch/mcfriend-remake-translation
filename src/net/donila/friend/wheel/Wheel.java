@@ -10,7 +10,6 @@ import java.util.Set;
 import java.util.UUID;
 import net.donila.friend.McFriend;
 import net.donila.friend.entity.BoryaEntity;
-import net.donila.friend.task.RecallText;
 import net.donila.friend.entity.ModEntities;
 import net.donila.friend.entity.Появление;
 import net.donila.friend.home.BoryaBed;
@@ -54,7 +53,6 @@ import net.minecraft.world.World;
 
 public final class Wheel {
     public static final String ИДИ = "иди";
-    public static final String RETURN_TO_PLAYER = "return_to_player";
     public static final String НЕ_ХОДИ = "не_ходи";
     public static final String ДОМОЙ = "домой";
     public static final String КРОВАТЬ = "кровать";
@@ -70,18 +68,44 @@ public final class Wheel {
     public static final String ШАХТА_ХВАТИТ = "шахта_хватит";
     public static final String РЫБАЛКА = "рыбалка";
     public static String ПОПРОСИТЬ() {
-        return WheelText.t("Попросить…");
+        return WheelText.t(WheelText.t("Попросить…"));
     }
     public static final double РАЗБУДИТЬ_РЯДОМ = 4.0;
     public static final double БОРЯ_ДАЛЬШЕ = 128.0;
     public static final double РУКА = 6.0;
     static String ПОКАЖИ_МЕСТО() {
-        return WheelText.t("Сначала покажи место");
+        return WheelText.t(WheelText.t("Сначала покажи место"));
     }
     public static final String ВЕРСТАК_ПОКАЖУ = "верстак_покажу";
     public static final String ВЕРСТАК_ГДЕ_ХОЧЕШЬ = "верстак_где_хочешь";
     public static final String ПОКА_ТАК = "снаряжение_пока";
     public static final String ЕДА_НЕТ = "еда_нет";
+    static final String ТЕСТ_ДА = "тест_да";
+    static final String ТЕСТ_НЕТ = "тест_нет";
+    /** Пробный вопрос (/боря вопрос): Боря → до какого тика ждёт ответа. */
+    private static final java.util.Map<java.util.UUID, Long> ТЕСТ = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * Проверка колеса: Боря задаёт пробный вопрос и минуту ждёт ответа
+     * («Да»/«Нет» в колесе). Ничего в игре не меняет.
+     */
+    public static void тестовыйВопрос(BoryaEntity боря) {
+        ТЕСТ.put(боря.getUuid(), боря.getWorld().getTime() + 1200L);
+        боря.bubble().сказать(net.donila.friend.talk.Язык.т("Это проверка. Ответишь мне?"));
+        McFriend.LOGGER.info("Боря: пробный вопрос — жду ответа в колесе минуту");
+    }
+
+    private static boolean тестЖдёт(BoryaEntity боря) {
+        Long до = ТЕСТ.get(боря.getUuid());
+        if (до == null) {
+            return false;
+        }
+        if (боря.getWorld().getTime() > до) {
+            ТЕСТ.remove(боря.getUuid());
+            return false;
+        }
+        return true;
+    }
     public static final String ЭТО_ТЕБЕ = "это_тебе";
     public static final String ХВАТИТ = "дрова_хватит";
     public static final String РУКАМИ = "дрова_руками";
@@ -93,32 +117,32 @@ public final class Wheel {
     public static final String ИДИ_К_БЛОКУ = "иди_к_блоку";
     public static final String ЛУТАЙ_ДАНЖ = "лутай_данж";
     static String В_ШАХТУ_УЖЕ() {
-        return WheelText.t("Боря и так уже это делает");
+        return WheelText.t(WheelText.t("Боря и так уже это делает"));
     }
     static String В_ШАХТУ_ПОСЛЕ_ДОЖДЯ() {
-        return WheelText.t("Пойдёт после дождя");
+        return WheelText.t(WheelText.t("Пойдёт после дождя"));
     }
     static String В_ШАХТУ_РАНЕН() {
-        return WheelText.t("Боря ранен");
+        return WheelText.t(WheelText.t("Боря ранен"));
     }
     static String ЕДЫ_УЖЕ() {
-        return WheelText.t("Боря и так уже это делает");
+        return WheelText.t(WheelText.t("Боря и так уже это делает"));
     }
     private static String ПРОВОДЫ_ОТВЕТЬ() {
-        return WheelText.t("Сначала ответь Боре");
+        return WheelText.t(WheelText.t("Сначала ответь Боре"));
     }
     static String ШАХТА_ЗАПЕРТА() {
-        return WheelText.t("Сначала выйдите из шахты");
+        return WheelText.t(WheelText.t("Сначала выйдите из шахты"));
     }
     static String ДАЛЕКО_ОТ_ДОМА() {
-        return WheelText.t("Сначала вернитесь к дому");
+        return WheelText.t(WheelText.t("Сначала вернитесь к дому"));
     }
     static final long ПРОСЬБЫ_ПОСЛЕ = 3600L;
     static final String[] ПРОСЬБЫ_РАНО = new String[]{"Сначала сам хоть что-нибудь сделай", WheelText.t("Только пришёл, а уже просишь?"), WheelText.t("Пару минут поиграй сам"), WheelText.t("Начни сам, просьбы подождут"), WheelText.t("Боря пока посмотрит, как ты сам"), WheelText.t("Ты тут главный, вот и начни"), WheelText.t("Руки есть? Вот и начни"), WheelText.t("Сначала покажи, как ты умеешь"), WheelText.t("Сначала докажи, что ты не лентяй"), WheelText.t("Хоть пару минут без просьб"), "Сначала ты, потом Боря"};
     public static boolean первыеМинутыНаСтенде;
     private static final boolean НА_СТЕНДЕ;
     static String ГЛУБОКО_В_ШАХТЕ() {
-        return WheelText.t("Мы глубоко в шахте");
+        return WheelText.t(WheelText.t("Мы глубоко в шахте"));
     }
 
     private Wheel() {
@@ -151,8 +175,6 @@ public final class Wheel {
         String пойти;
         ArrayList<WheelShow.Ответ> ответы = new ArrayList<WheelShow.Ответ>();
         String ждёшь = Wheel.ждёшь(боря);
-        boolean можноВернуться = !боря.isSleeping() && !боря.вОбмороке();
-        ответы.add(new WheelShow.Ответ(RETURN_TO_PLAYER, WheelText.returnToPlayer(), можноВернуться, ""));
         boolean вДанже = net.donila.friend.diary.Where.вШахте(игрок.getServerWorld(), игрок.getBlockPos())
             || net.donila.friend.home.Structures.какая(игрок.getServerWorld(), игрок.getBlockPos()) != null;
         if (вДанже && !боря.плохоОтносится()) {
@@ -195,9 +217,10 @@ public final class Wheel {
             ответы.add(new WheelShow.Ответ(РАЗБУДИТЬ, WheelText.t("Разбудить Борю"), нельзя.isEmpty(), нельзя));
         }
         if (кровать != null) {
-            HomeMemory.Дом дом = боря.дом().дом();
-            String нельзя = "";
-            нельзя = дом == null ? "Дома нет" : (!BoryaBed.вДоме(дом, кровать) ? "Кровать не в доме" : (кровать.equals(боря.кровать().где()) ? "Она и так его" : ждёшь));
+            // Назначить кровать можно любую: раньше без «дома» или вне его
+            // стен пункт был серым, и Борю, который не находил кровать сам
+            // (второй Боря в общем доме), уложить было никак.
+            String нельзя = кровать.equals(боря.кровать().где()) ? "Она и так его" : ждёшь;
             ответы.add(new WheelShow.Ответ(КРОВАТЬ, WheelText.t("Это твоя кровать"), нельзя.isEmpty(), нельзя));
         }
         String string = пойти = боря.дом().дом() != null ? "Провожу" : "Пошли";
@@ -217,6 +240,10 @@ public final class Wheel {
         if (боря.голод().ждётОтвета()) {
             ответы.add(new WheelShow.Ответ(ЕДА_НЕТ, WheelText.t("Нет"), true, ""));
         }
+        if (Wheel.тестЖдёт(боря)) {
+            ответы.add(new WheelShow.Ответ(ТЕСТ_ДА, WheelText.t("Да"), true, ""));
+            ответы.add(new WheelShow.Ответ(ТЕСТ_НЕТ, WheelText.t("Нет"), true, ""));
+        }
         if (боря.запасДерева().ждётТвоегоОтвета()) {
             ответы.add(new WheelShow.Ответ(ВЕРСТАК_ПОКАЖУ, WheelText.t("Сейчас покажу"), true, ""));
             ответы.add(new WheelShow.Ответ(ВЕРСТАК_ГДЕ_ХОЧЕШЬ, WheelText.t("Ставь где хочешь"), true, ""));
@@ -229,7 +256,7 @@ public final class Wheel {
         // нечем — «Хватит» было только у дров и пропадало, как только Боря
         // уходил в шахту (issue #15). Кнопка видна сразу, пока идёт поход.
         if (боря.свояШахта().вПоходе()) {
-            ответы.add(new WheelShow.Ответ(ШАХТА_ХВАТИТ, "Хватит", true, ""));
+            ответы.add(new WheelShow.Ответ(ШАХТА_ХВАТИТ, WheelText.t("Хватит"), true, ""));
         }
         return ответы;
     }
@@ -240,7 +267,7 @@ public final class Wheel {
 
     public static boolean ждётОтвета(BoryaEntity боря) {
         Request р = боря.дрова();
-        return боря.проводить() == BoryaEntity.Проводить.ПРОСИТ || р != null && !р.вопрос.isEmpty() && р.ответ.isEmpty() || боря.снаряжение().ждёт() || боря.голод().ждётОтвета() || боря.шахта().ждётОтвета() || боря.запасДерева().ждётТвоегоОтвета();
+        return Wheel.тестЖдёт(боря) || боря.проводить() == BoryaEntity.Проводить.ПРОСИТ || р != null && !р.вопрос.isEmpty() && р.ответ.isEmpty() || боря.снаряжение().ждёт() || боря.голод().ждётОтвета() || боря.шахта().ждётОтвета() || боря.запасДерева().ждётТвоегоОтвета();
     }
 
     private static void дрова(BoryaEntity боря, List<WheelShow.Ответ> ответы, String ждёшь) {
@@ -508,7 +535,7 @@ public final class Wheel {
     public static void открыть(ServerPlayerEntity игрок, WheelAsk просьба) {
         BoryaEntity боря = Wheel.ближний(игрок);
         if (боря == null) {
-            игрок.sendMessage((Text)Text.literal((String)net.donila.friend.talk.Язык.т("Бори рядом нет")), true);
+            игрок.sendMessage((Text)Text.literal((String)net.donila.friend.talk.Язык.т(WheelText.t("Бори рядом нет"))), true);
             return;
         }
         BlockPos кровать = Wheel.кровать(игрок, просьба.смотрю());
@@ -517,7 +544,29 @@ public final class Wheel {
             цель = null;
         }
         long поле = кровать != null ? кровать.asLong() : (цель != null ? цель.asLong() : Long.MIN_VALUE);
-        ServerPlayNetworking.send((ServerPlayerEntity)игрок, (CustomPayload)new WheelShow(боря.getName().getString(), Wheel.ответы(игрок, боря, кровать, цель), поле));
+        ServerPlayNetworking.send((ServerPlayerEntity)игрок, (CustomPayload)new WheelShow(Wheel.заголовок(боря), Wheel.ответы(игрок, боря, кровать, цель), поле));
+    }
+
+    /**
+     * В центре колеса раньше всегда было имя Бори. Когда он ждёт ответа,
+     * игрок открывал колесо и видел кнопки «Да/Нет», но не сам вопрос —
+     * он уже улетел из пузыря. Теперь в центре — последний его вопрос.
+     */
+    private static String заголовок(BoryaEntity боря) {
+        String имя = боря.getName().getString();
+        if (!Wheel.ждётОтвета(боря)) {
+            return имя;
+        }
+        long сейчас = боря.getWorld().getTime();
+        for (net.donila.friend.talk.Bubble.Прозвучала п : боря.bubble().прозвучали()) {
+            if (сейчас - п.когда() > 2400L) {
+                break;
+            }
+            if (п.текст().contains("?")) {
+                return п.текст();
+            }
+        }
+        return имя;
     }
 
     public static boolean выбрал(ServerPlayerEntity игрок, WheelPick выбор) {
@@ -533,12 +582,6 @@ public final class Wheel {
             return false;
         }
         switch (ответ.id()) {
-            case RETURN_TO_PLAYER: {
-                боря.tasks().recall(боря, игрок);
-                боря.ответить(Lines.ИДУ_ЗА_ТОБОЙ, (PlayerEntity)игрок);
-                игрок.sendMessage(RecallText.started(), true);
-                return true;
-            }
             case ЛУТАЙ_ДАНЖ: {
                 if (боря.плохоОтносится()) {
                     боря.ответить(Lines.ОТНОШЕНИЯ_ПЛОХО, (PlayerEntity)игрок);
@@ -704,6 +747,12 @@ public final class Wheel {
             }
             case "снаряжение_пока": {
                 боря.снаряжение().покаТак(боря, (PlayerEntity)игрок);
+                break;
+            }
+            case "тест_да":
+            case "тест_нет": {
+                ТЕСТ.remove(боря.getUuid());
+                боря.bubble().сказать(net.donila.friend.talk.Язык.т(ТЕСТ_ДА.equals(ответ.id()) ? "Услышал: да." : "Услышал: нет."));
                 break;
             }
             case "еда_нет": {

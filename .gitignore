@@ -3,6 +3,9 @@
 **/.gradle/
 /build/
 /build.stale/
+
+# Отчёт check_code.py
+/reports/
 /forge/build/
 /neoforge/build/
 !gradle/wrapper/gradle-wrapper.jar

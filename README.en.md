@@ -6,7 +6,7 @@
 
 A Fabric mod for **Minecraft 1.21.1 (Java 21)**. The original mod was made by
 **DoNila**; this repository is a community reverse-engineering, cleanup and
-porting effort. `fabric.mod.json`: id `mcfriend`, version **1.5.19**, name
+porting effort. `fabric.mod.json`: id `mcfriend`, version **1.5.21**, name
 **Borya** (`Боря` in Russian). License: **All-Rights-Reserved**, but the author
 allowed the community to extend and port the mod for free — see
 `docs/AUTHOR_PERMISSION.md`.
@@ -78,9 +78,9 @@ The result: `src/` contains readable `ServerPlayerEntity`, `BedBlock`,
 `CommandManager.literal`, `SleepManager.canResetTime`, etc. Only a few Fabric API
 calls remain unnamed — they are absent from Yarn mappings by definition.
 
-For reproducibility: `remap.sh` (requires Java 21 and curl), the remapped JAR is
-`mcfriend-1.0.0-named.jar`, and the un-remapped original is in
-`src-intermediary/`.
+For reproducibility: `bash remap.sh original-mcfriend-1.0.0.jar` (requires Java 21
+and curl) rebuilds the remapped JAR and the decompiled source; the derived copies
+are not committed.
 
 ## Structure (`src/net/donila/friend/`)
 

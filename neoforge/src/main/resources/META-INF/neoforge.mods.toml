@@ -26,6 +26,12 @@ side = "BOTH"
 [[mixins]]
 config = "mcfriend-neoforge.mixins.json"
 
+# Игровые миксины (дружба, спавн, окно Бори, голоса мобов). Без этой строки
+# на NeoForge не было ни одного игрового миксина: падало окно Бори с
+# ClassCastException, Боря стоял и молчал (issue #32).
+[[mixins]]
+config = "mcfriend.mixins.json"
+
 # Клиентские миксины общие с Fabric: без них ломается отрисовка (issue #20).
 [[mixins]]
 config = "mcfriend.client.mixins.json"

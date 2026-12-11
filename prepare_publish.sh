@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VERSION=1.5.19
+VERSION=1.5.21
 FABRIC=build/libs/mcfriend-$VERSION.jar
 NEOFORGE=neoforge/build/libs/mcfriend-neoforge-$VERSION.jar
 FORGE=forge/build/libs/mcfriend-forge-$VERSION.jar

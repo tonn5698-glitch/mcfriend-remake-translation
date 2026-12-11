@@ -20079,7 +20079,7 @@ c	ars	net/minecraft/class_8610	net/minecraft/server/network/ServerConfigurationN
 	f	Lasd;	l	field_49026	synchronizedRegistriesTask	synchronizeRegistriesTask
 	m	(Lark$a;)V	a	method_52406	onTaskFinished	finishCurrentTask
 	m	(Lasq;)Ljava/util/stream/Stream;	a	method_56530	method_56530	lambda$startConfiguration$0
-	m	(Lnet/minecraft/server/MinecraftServer$b;)V	a	method_52407	method_52407	method_52407
+	m	(Lnet/minecraft/server/MinecraftServer$b;)V	a	method_52407	method_52407	lambda$addOptionalTasks$1
 	m	()V	l	method_52409	sendConfigurations	startConfiguration
 	m	()V	m	method_52410	endConfiguration	returnToWorld
 	m	()V	n	method_52411	queueSendResourcePackTask	addOptionalTasks
@@ -20331,7 +20331,7 @@ c	asb	net/minecraft/class_8611	net/minecraft/server/network/JoinWorldTask	net/mi
 	f	Lark$a;	a	field_45033	KEY	TYPE
 c	asc	net/minecraft/class_8612	net/minecraft/server/network/SendResourcePackTask	net/minecraft/server/network/config/ServerResourcePackConfigurationTask
 	f	Lark$a;	a	field_45034	KEY	TYPE
-	f	Lnet/minecraft/server/MinecraftServer$b;	b	field_45035	packProperties	packProperties
+	f	Lnet/minecraft/server/MinecraftServer$b;	b	field_45035	packProperties	info
 c	asd	net/minecraft/class_9223	net/minecraft/server/network/SynchronizeRegistriesTask	net/minecraft/server/network/config/SynchronizeRegistriesTask
 	f	Lark$a;	a	field_49028	KEY	TYPE
 	f	Ljava/util/List;	b	field_49029	knownPacks	requestedPacks
@@ -27896,7 +27896,7 @@ c	bnk	net/minecraft/class_6505	net/minecraft/util/profiling/jfr/JfrProfiler	net/
 	m	()Lbnk;	a	method_39428	getInstance	getInstance
 	m	(Lbnj;Ljava/lang/String;Ljdk/jfr/Recording;)V	a	method_37982	method_37982	lambda$start$2
 	m	(Ljava/io/Reader;Lbnj;)Z	a	method_37983	start	start
-	m	(Ljava/net/SocketAddress;)Lnet/minecraft/util/profiling/jfr/event/NetworkSummaryEvent$b;	a	method_39429	getOrCreateSummaryRecorder	getOrCreateSummaryRecorder
+	m	(Ljava/net/SocketAddress;)Lnet/minecraft/util/profiling/jfr/event/NetworkSummaryEvent$b;	a	method_39429	getOrCreateSummaryRecorder	networkStatFor
 	m	()V	f	method_38660	addListener	setupSummaryListener
 	m	()V	g	method_39430	method_39430	lambda$new$1
 	m	()V	h	method_39431	method_39431	lambda$new$0
@@ -27942,11 +27942,11 @@ c	bnp	net/minecraft/class_6614	net/minecraft/unused/packageinfo/PackageInfo6614	
 c	bnq	net/minecraft/class_9232	net/minecraft/util/profiling/jfr/event/ChunkRegionEvent	net/minecraft/util/profiling/jfr/event/ChunkRegionIoEvent
 	f	Ljava/lang/String;	levelId	levelId	worldId	levelId
 c	bnq$a	net/minecraft/class_9232$class_9233	net/minecraft/util/profiling/jfr/event/ChunkRegionEvent$Names	net/minecraft/util/profiling/jfr/event/ChunkRegionIoEvent$Fields
-	f	Ljava/lang/String;	a	field_49059	REGION_POS_X	REMOTE_ADDRESS
-	f	Ljava/lang/String;	b	field_49060	REGION_POS_Z	SENT_BYTES
-	f	Ljava/lang/String;	c	field_49061	LOCAL_POS_X	RECEIVED_BYTES
-	f	Ljava/lang/String;	d	field_49062	LOCAL_POS_Z	SENT_PACKETS
-	f	Ljava/lang/String;	e	field_49063	CHUNK_POS_X	RECEIVED_PACKETS
+	f	Ljava/lang/String;	a	field_49059	REGION_POS_X	REGION_POS_X
+	f	Ljava/lang/String;	b	field_49060	REGION_POS_Z	REGION_POS_Z
+	f	Ljava/lang/String;	c	field_49061	LOCAL_POS_X	LOCAL_POS_X
+	f	Ljava/lang/String;	d	field_49062	LOCAL_POS_Z	LOCAL_POS_Z
+	f	Ljava/lang/String;	e	field_49063	CHUNK_POS_X	CHUNK_POS_X
 	f	Ljava/lang/String;	f	field_49064	CHUNK_POS_Z	CHUNK_POS_Z
 	f	Ljava/lang/String;	g	field_49065	LEVEL	LEVEL
 	f	Ljava/lang/String;	h	field_49066	DIMENSION	DIMENSION
@@ -27955,7 +27955,7 @@ c	bnq$a	net/minecraft/class_9232$class_9233	net/minecraft/util/profiling/jfr/eve
 	f	Ljava/lang/String;	k	field_49069	BYTES	BYTES
 c	bnr	net/minecraft/class_6509	net/minecraft/util/profiling/jfr/event/PacketEvent	net/minecraft/util/profiling/jfr/event/PacketEvent
 c	bnr$a	net/minecraft/class_6509$class_6510	net/minecraft/util/profiling/jfr/event/PacketEvent$Names	net/minecraft/util/profiling/jfr/event/PacketEvent$Fields
-	f	Ljava/lang/String;	a	field_34419	REMOTE_ADDRESS	AVERAGE_TICK_DURATION
+	f	Ljava/lang/String;	a	field_34419	REMOTE_ADDRESS	REMOTE_ADDRESS
 	f	Ljava/lang/String;	b	field_35579	PROTOCOL_ID	PROTOCOL_ID
 	f	Ljava/lang/String;	c	field_48318	PACKET_DIRECTION	PACKET_DIRECTION
 	f	Ljava/lang/String;	d	field_35580	PACKET_ID	PACKET_ID
@@ -66215,10 +66215,10 @@ c	fab	net/minecraft/class_1008	net/minecraft/client/gl/GlDebug	com/mojang/blaze3
 	m	(I)Ljava/lang/String;	c	method_4226	getSeverity	severityToString
 	m	(I)Ljava/lang/String;	d	method_4225	unknown	printUnknownToken
 c	fab$a	net/minecraft/class_1008$class_6359	net/minecraft/client/gl/GlDebug$DebugMessage	com/mojang/blaze3d/platform/GlDebug$LogEntry
-	f	I	a	field_33673	id	binding
-	f	I	b	field_33674	source	x
-	f	I	c	field_33675	type	y
-	f	I	d	field_33676	severity	width
+	f	I	a	field_33673	id	id
+	f	I	b	field_33674	source	source
+	f	I	c	field_33675	type	type
+	f	I	d	field_33676	severity	severity
 	f	Ljava/lang/String;	e	field_33677	message	message
 	f	I	f	field_33678	count	count
 	m	(IIIILjava/lang/String;)Z	a	method_36480	equals	isSame
@@ -66762,12 +66762,12 @@ c	fay	net/minecraft/class_3679	net/minecraft/client/gl/ShaderProgramSetupView	co
 	m	()Lfaw;	d	method_1278	getFragmentShader	getFragmentProgram
 	m	()V	e	method_34418	attachReferencedShaders	attachToProgram
 c	faz	net/minecraft/class_284	net/minecraft/client/gl/GlUniform	com/mojang/blaze3d/shaders/Uniform
-	f	I	a	field_32038	field_32038	vertexStride
-	f	I	b	field_32039	field_32039	indexStride
+	f	I	a	field_32038	field_32038	UT_INT1
+	f	I	b	field_32039	field_32039	UT_INT2
 	f	I	c	field_32040	field_32040	UT_INT3
-	f	I	d	field_32041	field_32041	name
+	f	I	d	field_32041	field_32041	UT_INT4
 	f	I	e	field_32042	field_32042	UT_FLOAT1
-	f	I	f	field_32043	field_32043	indexCount
+	f	I	f	field_32043	field_32043	UT_FLOAT2
 	f	I	g	field_32044	field_32044	UT_FLOAT3
 	f	I	h	field_32045	field_32045	UT_FLOAT4
 	f	I	i	field_32046	field_32046	UT_MAT2
@@ -66789,7 +66789,7 @@ c	faz	net/minecraft/class_284	net/minecraft/client/gl/GlUniform	com/mojang/blaze
 	m	(ILjava/lang/CharSequence;)I	a	method_22096	getUniformLocation	glGetUniformLocation
 	m	(Ljava/lang/String;)I	a	method_1299	getTypeIndex	getTypeFromString
 	m	()V	b	method_1300	upload	upload
-	m	(I)V	b	method_1297	setLocation	bind
+	m	(I)V	b	method_1297	setLocation	setLocation
 	m	(II)V	b	method_22095	uniform1	uploadInteger
 	m	(ILjava/lang/CharSequence;)I	b	method_22097	getAttribLocation	glGetAttribLocation
 	m	()I	c	method_35660	getLocation	getLocation
@@ -66978,7 +66978,7 @@ c	fbl	net/minecraft/class_291	net/minecraft/client/gl/VertexBuffer	com/mojang/bl
 	f	I	c	field_27366	indexBufferId	indexBufferId
 	f	I	d	field_29338	vertexArrayId	arrayObjectId
 	f	Lfbn;	e	field_29339	vertexFormat	format
-	f	Lcom/mojang/blaze3d/systems/RenderSystem$a;	f	field_38983	sharedSequentialIndexBuffer	sharedSequentialIndexBuffer
+	f	Lcom/mojang/blaze3d/systems/RenderSystem$a;	f	field_38983	sharedSequentialIndexBuffer	sequentialIndices
 	f	Lfbn$b;	g	field_27367	indexType	indexType
 	f	I	h	field_1593	indexCount	indexCount
 	f	Lfbn$c;	i	field_27368	drawMode	mode
@@ -86731,487 +86731,487 @@ c	gwr$a	net/minecraft/class_4907$class_4908	net/minecraft/client/realms/Repeated
 	f	Lcom/google/common/util/concurrent/RateLimiter;	b	field_22828	rateLimiter	rateLimiter
 c	gws	net/minecraft/class_6276	net/minecraft/unused/packageinfo/PackageInfo6276	net/minecraft/unused/packageinfo/PackageInfo6276
 c	net/minecraft/data/Main	net/minecraft/data/Main	net/minecraft/data/Main	net/minecraft/data/Main
-	m	(Ljava/lang/String;)Ljava/nio/file/Path;	a	method_4967	method_4967	method_4967
-	m	(Ljava/nio/file/Path;Ljava/util/Collection;ZZZZZLae;Z)Llz;	a	method_4968	create	create
-	m	(Ljava/util/Collection;Lmc;)Lpf;	a	method_46595	method_46595	method_46595
-	m	(Ljava/util/concurrent/CompletableFuture;Lpz;Lmc;)Lqe;	a	method_46599	method_46599	method_46599
-	m	(Ljava/util/function/BiFunction;Ljava/util/concurrent/CompletableFuture;)Lma$a;	a	method_46839	toFactory	toFactory
-	m	(Ljava/util/function/BiFunction;Ljava/util/concurrent/CompletableFuture;Lmc;)Lma;	a	method_46840	method_46840	method_46840
-	m	(Lmc;)Lnm;	a	method_52888	method_52888	method_52888
-	m	(Ljava/util/Collection;Lmc;)Lph;	b	method_46598	method_46598	method_46598
-	m	(Lmc;)Lnm;	b	method_46597	method_46597	method_46597
+	m	(Ljava/lang/String;)Ljava/nio/file/Path;	a	method_4967	method_4967	lambda$main$0
+	m	(Ljava/nio/file/Path;Ljava/util/Collection;ZZZZZLae;Z)Llz;	a	method_4968	create	createStandardGenerator
+	m	(Ljava/util/Collection;Lmc;)Lpf;	a	method_46595	method_46595	lambda$createStandardGenerator$4
+	m	(Ljava/util/concurrent/CompletableFuture;Lpz;Lmc;)Lqe;	a	method_46599	method_46599	lambda$createStandardGenerator$3
+	m	(Ljava/util/function/BiFunction;Ljava/util/concurrent/CompletableFuture;)Lma$a;	a	method_46839	toFactory	bindRegistries
+	m	(Ljava/util/function/BiFunction;Ljava/util/concurrent/CompletableFuture;Lmc;)Lma;	a	method_46840	method_46840	lambda$bindRegistries$1
+	m	(Lmc;)Lnm;	a	method_52888	method_52888	lambda$createStandardGenerator$6
+	m	(Ljava/util/Collection;Lmc;)Lph;	b	method_46598	method_46598	lambda$createStandardGenerator$2
+	m	(Lmc;)Lnm;	b	method_46597	method_46597	lambda$createStandardGenerator$5
 c	net/minecraft/server/Main	net/minecraft/server/Main	net/minecraft/server/Main	net/minecraft/server/Main
 	f	Lorg/slf4j/Logger;	a	field_24625	LOGGER	LOGGER
-	m	()Z	a	method_28126	method_28126	method_28126
-	m	(Lalo$c;Lcom/mojang/serialization/Dynamic;Ljoptsimple/OptionSet;Ljoptsimple/OptionSpec;Lapp;Ljoptsimple/OptionSpec;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;	a	method_43612	method_43612	method_43612
-	m	(Lapo;Lcom/mojang/serialization/Dynamic;ZLatp;)Lalo$c;	a	method_46219	createServerConfig	createServerConfig
-	m	(Lcom/mojang/serialization/Dynamic;Ljoptsimple/OptionSet;Ljoptsimple/OptionSpec;Lapp;Ljoptsimple/OptionSpec;Lalo$a;)Lalo$b;	a	method_43613	method_43613	method_43613
-	m	(Lerf$c;Latp;Lalp;Lapp;Lalm;Ljoptsimple/OptionSet;Ljoptsimple/OptionSpec;Ljoptsimple/OptionSpec;Ljoptsimple/OptionSpec;Ljoptsimple/OptionSpec;Ljoptsimple/OptionSpec;Ljava/lang/Thread;)Lapn;	a	method_29734	method_29734	method_29734
-	m	(Lerf$c;Lcom/mojang/datafixers/DataFixer;ZLjava/util/function/BooleanSupplier;Lka;Z)V	a	method_29173	forceUpgradeWorld	forceUpgradeWorld
+	m	()Z	a	method_28126	method_28126	lambda$main$2
+	m	(Lalo$c;Lcom/mojang/serialization/Dynamic;Ljoptsimple/OptionSet;Ljoptsimple/OptionSpec;Lapp;Ljoptsimple/OptionSpec;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;	a	method_43612	method_43612	lambda$main$1
+	m	(Lapo;Lcom/mojang/serialization/Dynamic;ZLatp;)Lalo$c;	a	method_46219	createServerConfig	loadOrCreateConfig
+	m	(Lcom/mojang/serialization/Dynamic;Ljoptsimple/OptionSet;Ljoptsimple/OptionSpec;Lapp;Ljoptsimple/OptionSpec;Lalo$a;)Lalo$b;	a	method_43613	method_43613	lambda$main$0
+	m	(Lerf$c;Latp;Lalp;Lapp;Lalm;Ljoptsimple/OptionSet;Ljoptsimple/OptionSpec;Ljoptsimple/OptionSpec;Ljoptsimple/OptionSpec;Ljoptsimple/OptionSpec;Ljoptsimple/OptionSpec;Ljava/lang/Thread;)Lapn;	a	method_29734	method_29734	lambda$main$3
+	m	(Lerf$c;Lcom/mojang/datafixers/DataFixer;ZLjava/util/function/BooleanSupplier;Lka;Z)V	a	method_29173	forceUpgradeWorld	forceUpgrade
 	m	(Ljava/nio/file/Path;)V	a	method_49066	writePidFile	writePidFile
 c	net/minecraft/server/Main$1	net/minecraft/server/Main$1	net/minecraft/server/Main$1	net/minecraft/server/Main$1
-	f	Lapn;	a	field_4611	field_4611	field_4611
+	f	Lapn;	a	field_4611	field_4611	val$dedicatedServer
 c	net/minecraft/client/main/Main	net/minecraft/client/main/Main	net/minecraft/client/main/Main	net/minecraft/client/main/Main
-	m	(Ljava/lang/Integer;)Ljava/util/OptionalInt;	a	method_21612	toOptional	toOptional
-	m	(Ljava/lang/String;)Ljava/lang/String;	a	method_53858	unescape	unescape
-	m	(Ljoptsimple/OptionSet;Ljoptsimple/OptionSpec;)Ljava/lang/Object;	a	method_11428	getOption	getOption
-	m	(Ljava/lang/String;)Ljava/util/Optional;	b	method_38752	toOptional	toOptional
-	m	(Ljava/lang/String;)Z	c	method_11429	isNotNullOrEmpty	isNotNullOrEmpty
+	m	(Ljava/lang/Integer;)Ljava/util/OptionalInt;	a	method_21612	toOptional	ofNullable
+	m	(Ljava/lang/String;)Ljava/lang/String;	a	method_53858	unescape	unescapeJavaArgument
+	m	(Ljoptsimple/OptionSet;Ljoptsimple/OptionSpec;)Ljava/lang/Object;	a	method_11428	getOption	parseArgument
+	m	(Ljava/lang/String;)Ljava/util/Optional;	b	method_38752	toOptional	emptyStringToEmptyOptional
+	m	(Ljava/lang/String;)Z	c	method_11429	isNotNullOrEmpty	stringHasValue
 c	net/minecraft/client/main/Main$1	net/minecraft/client/main/Main$1	net/minecraft/client/main/Main$1	net/minecraft/client/main/Main$1
-	f	Ljava/lang/String;	a	field_12139	field_12139	field_12139
-	f	Ljava/lang/String;	b	field_12140	field_12140	field_12140
+	f	Ljava/lang/String;	a	field_12139	field_12139	val$proxyUser
+	f	Ljava/lang/String;	b	field_12140	field_12140	val$proxyPass
 c	net/minecraft/server/MinecraftServer	net/minecraft/server/MinecraftServer	net/minecraft/server/MinecraftServer	net/minecraft/server/MinecraftServer
 	f	Lbnf;	A	field_16258	profiler	profiler
-	f	Ljava/util/function/Consumer;	B	field_33975	recorderResultConsumer	recorderResultConsumer
-	f	Ljava/util/function/Consumer;	C	field_33976	recorderDumpConsumer	recorderDumpConsumer
-	f	Z	D	field_33977	needsRecorderSetup	needsRecorderSetup
-	f	Lnet/minecraft/server/MinecraftServer$c;	E	field_33978	debugStart	debugStart
-	f	Z	F	field_33979	needsDebugSetup	needsDebugSetup
-	f	Lart;	G	field_4563	networkIo	networkIo
-	f	Lare;	H	field_17439	worldGenerationProgressListenerFactory	worldGenerationProgressListenerFactory
-	f	Lajq;	I	field_4593	metadata	metadata
-	f	Lajq$a;	J	field_42958	favicon	favicon
+	f	Ljava/util/function/Consumer;	B	field_33975	recorderResultConsumer	onMetricsRecordingStopped
+	f	Ljava/util/function/Consumer;	C	field_33976	recorderDumpConsumer	onMetricsRecordingFinished
+	f	Z	D	field_33977	needsRecorderSetup	willStartRecordingMetrics
+	f	Lnet/minecraft/server/MinecraftServer$c;	E	field_33978	debugStart	debugCommandProfiler
+	f	Z	F	field_33979	needsDebugSetup	debugCommandProfilerDelayStart
+	f	Lart;	G	field_4563	networkIo	connection
+	f	Lare;	H	field_17439	worldGenerationProgressListenerFactory	progressListenerFactory
+	f	Lajq;	I	field_4593	metadata	status
+	f	Lajq$a;	J	field_42958	favicon	statusIcon
 	f	Layw;	K	field_4602	random	random
-	f	Lcom/mojang/datafixers/DataFixer;	L	field_4587	dataFixer	dataFixer
-	f	Ljava/lang/String;	M	field_4585	serverIp	serverIp
-	f	I	N	field_4555	serverPort	serverPort
-	f	Ljt;	O	field_25132	combinedDynamicRegistries	combinedDynamicRegistries
-	f	Ljava/util/Map;	P	field_4589	worlds	worlds
-	f	Laur;	Q	field_4550	playerManager	playerManager
+	f	Lcom/mojang/datafixers/DataFixer;	L	field_4587	dataFixer	fixerUpper
+	f	Ljava/lang/String;	M	field_4585	serverIp	localIp
+	f	I	N	field_4555	serverPort	port
+	f	Ljt;	O	field_25132	combinedDynamicRegistries	registries
+	f	Ljava/util/Map;	P	field_4589	worlds	levels
+	f	Laur;	Q	field_4550	playerManager	playerList
 	f	Z	R	field_4544	running	running
 	f	Z	S	field_4561	stopped	stopped
-	f	I	T	field_4572	ticks	ticks
+	f	I	T	field_4572	ticks	tickCount
 	f	I	U	field_47135	ticksUntilAutosave	ticksUntilAutosave
 	f	Z	V	field_4543	onlineMode	onlineMode
 	f	Z	W	field_4560	preventProxyConnections	preventProxyConnections
-	f	Z	X	field_4604	pvpEnabled	pvpEnabled
-	f	Z	Y	field_4554	flightEnabled	flightEnabled
+	f	Z	X	field_4604	pvpEnabled	pvp
+	f	Z	Y	field_4554	flightEnabled	allowFlight
 	f	Ljava/lang/String;	Z	field_4564	motd	motd
 	f	Lenu;	aA	field_24370	structureTemplateManager	structureTemplateManager
-	f	Lall;	aB	field_47142	tickManager	tickManager
-	f	Lcwt;	aC	field_51466	brewingRecipeRegistry	brewingRecipeRegistry
-	f	Z	aD	field_35437	saving	saving
-	f	Ljava/util/concurrent/atomic/AtomicReference;	aE	field_51917	WORLD_GEN_EXCEPTION	WORLD_GEN_EXCEPTION
+	f	Lall;	aB	field_47142	tickManager	tickRateManager
+	f	Lcwt;	aC	field_51466	brewingRecipeRegistry	potionBrewing
+	f	Z	aD	field_35437	saving	isSaving
+	f	Ljava/util/concurrent/atomic/AtomicReference;	aE	field_51917	WORLD_GEN_EXCEPTION	fatalException
 	f	I	aa	field_4596	playerIdleTimeout	playerIdleTimeout
-	f	[J	ab	field_47136	tickTimes	tickTimes
-	f	J	ac	field_47137	recentTickTimesNanos	recentTickTimesNanos
+	f	[J	ab	field_47136	tickTimes	tickTimesNanos
+	f	J	ac	field_47137	recentTickTimesNanos	aggregatedTickTimesNanos
 	f	Ljava/security/KeyPair;	ad	field_4552	keyPair	keyPair
-	f	Lcom/mojang/authlib/GameProfile;	ae	field_39214	hostProfile	hostProfile
-	f	Z	af	field_4549	demo	demo
-	f	Z	ag	field_4547	loading	loading
+	f	Lcom/mojang/authlib/GameProfile;	ae	field_39214	hostProfile	singleplayerProfile
+	f	Z	af	field_4549	demo	isDemo
+	f	Z	ag	field_4547	loading	isReady
 	f	J	ah	field_47138	lastOverloadWarningNanos	lastOverloadWarningNanos
-	f	J	ai	field_4551	lastPlayerSampleUpdate	lastPlayerSampleUpdate
+	f	J	ai	field_4551	lastPlayerSampleUpdate	lastServerStatus
 	f	Ljava/lang/Thread;	aj	field_16257	serverThread	serverThread
-	f	J	ak	field_48773	prevFullTickLogTime	prevFullTickLogTime
-	f	J	al	field_48774	tasksStartTime	tasksStartTime
-	f	J	am	field_48775	waitTime	waitTime
-	f	J	an	field_47139	tickStartTimeNanos	tickStartTimeNanos
-	f	J	ao	field_47140	tickEndTimeNanos	tickEndTimeNanos
-	f	Z	ap	field_19249	waitingForNextTick	waitingForNextTick
-	f	Latp;	aq	field_4595	dataPackManager	dataPackManager
+	f	J	ak	field_48773	prevFullTickLogTime	lastTickNanos
+	f	J	al	field_48774	tasksStartTime	taskExecutionStartNanos
+	f	J	am	field_48775	waitTime	idleTimeNanos
+	f	J	an	field_47139	tickStartTimeNanos	nextTickTimeNanos
+	f	J	ao	field_47140	tickEndTimeNanos	delayedTasksMaxNextTickTimeNanos
+	f	Z	ap	field_19249	waitingForNextTick	mayHaveDelayedTasks
+	f	Latp;	aq	field_4595	dataPackManager	packRepository
 	f	Lalk;	ar	field_4558	scoreboard	scoreboard
-	f	Leqw;	as	field_20850	dataCommandStorage	dataCommandStorage
-	f	Lalt;	at	field_4548	bossBarManager	bossBarManager
-	f	Lalg;	au	field_4591	commandFunctionManager	commandFunctionManager
+	f	Leqw;	as	field_20850	dataCommandStorage	commandStorage
+	f	Lalt;	at	field_4548	bossBarManager	customBossEvents
+	f	Lalg;	au	field_4591	commandFunctionManager	functionManager
 	f	Z	av	field_4570	enforceWhitelist	enforceWhitelist
-	f	F	aw	field_47141	averageTickTime	averageTickTime
-	f	Ljava/util/concurrent/Executor;	ax	field_17200	workerExecutor	workerExecutor
+	f	F	aw	field_47141	averageTickTime	smoothedTickTimeMillis
+	f	Ljava/util/concurrent/Executor;	ax	field_17200	workerExecutor	executor
 	f	Ljava/lang/String;	ay	field_17601	serverId	serverId
-	f	Lnet/minecraft/server/MinecraftServer$a;	az	field_25318	resourceManagerHolder	resourceManagerHolder
-	f	Ljava/lang/String;	b	field_34982	VANILLA	VANILLA
-	f	I	c	field_33211	MAX_WORLD_BORDER_RADIUS	MAX_WORLD_BORDER_RADIUS
-	f	Ldda;	d	field_17704	DEMO_LEVEL_INFO	DEMO_LEVEL_INFO
+	f	Lnet/minecraft/server/MinecraftServer$a;	az	field_25318	resourceManagerHolder	resources
+	f	Ljava/lang/String;	b	field_34982	VANILLA	VANILLA_BRAND
+	f	I	c	field_33211	MAX_WORLD_BORDER_RADIUS	ABSOLUTE_MAX_WORLD_SIZE
+	f	Ldda;	d	field_17704	DEMO_LEVEL_INFO	DEMO_SETTINGS
 	f	Lcom/mojang/authlib/GameProfile;	e	field_35641	ANONYMOUS_PLAYER_PROFILE	ANONYMOUS_PLAYER_PROFILE
-	f	Lerf$c;	f	field_23784	session	session
-	f	Leri;	g	field_24371	saveHandler	saveHandler
+	f	Lerf$c;	f	field_23784	session	storageSource
+	f	Leri;	g	field_24371	saveHandler	playerDataStorage
 	f	Ljava/net/Proxy;	h	field_4599	proxy	proxy
-	f	Lalm;	i	field_39440	apiServices	apiServices
-	f	Lerl;	j	field_24372	saveProperties	saveProperties
+	f	Lalm;	i	field_39440	apiServices	services
+	f	Lerl;	j	field_24372	saveProperties	worldData
 	f	Lorg/slf4j/Logger;	k	field_4546	LOGGER	LOGGER
-	f	F	l	field_33212	field_33212	field_33212
-	f	I	m	field_33213	field_33213	field_33213
-	f	J	n	field_47143	OVERLOAD_THRESHOLD_NANOS	OVERLOAD_THRESHOLD_NANOS
-	f	I	o	field_47144	field_47144	field_47144
-	f	J	p	field_47145	OVERLOAD_WARNING_INTERVAL_NANOS	OVERLOAD_WARNING_INTERVAL_NANOS
-	f	I	q	field_47146	field_47146	field_47146
-	f	J	r	field_47147	PLAYER_SAMPLE_UPDATE_INTERVAL_NANOS	PLAYER_SAMPLE_UPDATE_INTERVAL_NANOS
-	f	J	s	field_47148	PREPARE_START_REGION_TICK_DELAY_NANOS	PREPARE_START_REGION_TICK_DELAY_NANOS
-	f	I	t	field_33218	field_33218	field_33218
-	f	I	u	field_48466	field_48466	field_48466
-	f	I	v	field_33220	field_33220	field_33220
-	f	I	w	field_47149	field_47149	field_47149
-	f	I	x	field_33221	field_33221	field_33221
-	f	Ljava/util/List;	y	field_4568	serverGuiTickables	serverGuiTickables
-	f	Lbot;	z	field_22250	recorder	recorder
-	m	()Ljava/util/Optional;	C	method_3725	getIconFile	getIconFile
-	m	()Ljava/nio/file/Path;	D	method_3831	getRunDirectory	getRunDirectory
+	f	F	l	field_33212	field_33212	AVERAGE_TICK_TIME_SMOOTHING
+	f	I	m	field_33213	field_33213	TICK_STATS_SPAN
+	f	J	n	field_47143	OVERLOAD_THRESHOLD_NANOS	OVERLOADED_THRESHOLD_NANOS
+	f	I	o	field_47144	field_47144	OVERLOADED_TICKS_THRESHOLD
+	f	J	p	field_47145	OVERLOAD_WARNING_INTERVAL_NANOS	OVERLOADED_WARNING_INTERVAL_NANOS
+	f	I	q	field_47146	field_47146	OVERLOADED_TICKS_WARNING_INTERVAL
+	f	J	r	field_47147	PLAYER_SAMPLE_UPDATE_INTERVAL_NANOS	STATUS_EXPIRE_TIME_NANOS
+	f	J	s	field_47148	PREPARE_START_REGION_TICK_DELAY_NANOS	PREPARE_LEVELS_DEFAULT_DELAY_NANOS
+	f	I	t	field_33218	field_33218	MAX_STATUS_PLAYER_SAMPLE
+	f	I	u	field_48466	field_48466	SPAWN_POSITION_SEARCH_RADIUS
+	f	I	v	field_33220	field_33220	AUTOSAVE_INTERVAL
+	f	I	w	field_47149	field_47149	MIMINUM_AUTOSAVE_TICKS
+	f	I	x	field_33221	field_33221	MAX_TICK_LATENCY
+	f	Ljava/util/List;	y	field_4568	serverGuiTickables	tickables
+	f	Lbot;	z	field_22250	recorder	metricsRecorder
+	m	()Ljava/util/Optional;	C	method_3725	getIconFile	getWorldScreenshotFile
+	m	()Ljava/nio/file/Path;	D	method_3831	getRunDirectory	getServerDirectory
 	m	()Z	E	method_54809	isPaused	isPaused
-	m	()V	F	method_54831	updateAutosaveTicks	updateAutosaveTicks
-	m	()V	G	method_49749	sendTimeUpdatePackets	sendTimeUpdatePackets
-	m	()Z	H	method_16043	isStopping	isStopping
-	m	()Laqu;	I	method_30002	getOverworld	getOverworld
-	m	()Ljava/util/Set;	J	method_29435	getWorldRegistryKeys	getWorldRegistryKeys
-	m	()Ljava/lang/Iterable;	K	method_3738	getWorlds	getWorlds
+	m	()V	F	method_54831	updateAutosaveTicks	onTickRateChanged
+	m	()V	G	method_49749	sendTimeUpdatePackets	forceTimeSynchronization
+	m	()Z	H	method_16043	isStopping	isShutdown
+	m	()Laqu;	I	method_30002	getOverworld	overworld
+	m	()Ljava/util/Set;	J	method_29435	getWorldRegistryKeys	levelKeys
+	m	()Ljava/lang/Iterable;	K	method_3738	getWorlds	getAllLevels
 	m	()[Ljava/lang/String;	O	method_3858	getPlayerNames	getPlayerNames
-	m	()Layn;	P	method_24307	getModStatus	getModStatus
+	m	()Layn;	P	method_24307	getModStatus	getModdedStatus
 	m	()Ljava/security/KeyPair;	Q	method_3716	getKeyPair	getKeyPair
-	m	()I	R	method_3756	getServerPort	getServerPort
-	m	()Lcom/mojang/authlib/GameProfile;	S	method_43824	getHostProfile	getHostProfile
+	m	()I	R	method_3756	getServerPort	getPort
+	m	()Lcom/mojang/authlib/GameProfile;	S	method_43824	getHostProfile	getSingleplayerProfile
 	m	()Z	T	method_3724	isSingleplayer	isSingleplayer
-	m	()V	U	method_31400	generateKeyPair	generateKeyPair
-	m	()Z	V	method_3783	isMonsterSpawningEnabled	isMonsterSpawningEnabled
+	m	()V	U	method_31400	generateKeyPair	initializeKeyPair
+	m	()Z	V	method_3783	isMonsterSpawningEnabled	isSpawningMonsters
 	m	()Z	W	method_3799	isDemo	isDemo
-	m	()Ljava/util/Optional;	X	method_43659	getResourcePackProperties	getResourcePackProperties
-	m	()Z	Y	method_32303	requireResourcePack	requireResourcePack
-	m	()Z	Z	method_3828	isOnlineMode	isOnlineMode
-	m	(I)V	a	method_3779	setServerPort	setServerPort
-	m	(J)V	a	method_56602	pushTickLog	pushTickLog
-	m	(Lac;)Lac;	a	method_3859	addExtraSystemDetails	addExtraSystemDetails
-	m	(Lakq;)Laqu;	a	method_3847	getWorld	getWorld
-	m	(Laln;)Z	a	method_19464	canExecute	canExecute
+	m	()Ljava/util/Optional;	X	method_43659	getResourcePackProperties	getServerResourcePack
+	m	()Z	Y	method_32303	requireResourcePack	isResourcePackRequired
+	m	()Z	Z	method_3828	isOnlineMode	usesAuthentication
+	m	(I)V	a	method_3779	setServerPort	setPort
+	m	(J)V	a	method_56602	pushTickLog	logTickMethodTime
+	m	(Lac;)Lac;	a	method_3859	addExtraSystemDetails	fillServerSystemReport
+	m	(Lakq;)Laqu;	a	method_3847	getWorld	getLevel
+	m	(Laln;)Z	a	method_19464	canExecute	shouldRun
 	m	(Laqu;)I	a	method_3829	getSpawnRadius	getSpawnRadius
-	m	(Laqu;Laqs;Lerk;Ljm$c;)V	a	method_46841	method_46841	method_46841
-	m	(Laqu;Lerk;ZZ)V	a	method_27901	setupSpawn	setupSpawn
-	m	(Laqu;Ljd;Lcmx;)Z	a	method_3785	isSpawnProtected	isSpawnProtected
-	m	(Laqv;)Larz;	a	method_31371	createFilterer	createFilterer
+	m	(Laqu;Laqs;Lerk;Ljm$c;)V	a	method_46841	method_46841	lambda$setInitialSpawn$5
+	m	(Laqu;Lerk;ZZ)V	a	method_27901	setupSpawn	setInitialSpawn
+	m	(Laqu;Ljd;Lcmx;)Z	a	method_3785	isSpawnProtected	isUnderSpawnProtection
+	m	(Laqv;)Larz;	a	method_31371	createFilterer	createTextFilterForPlayer
 	m	(Laqv;Lbls;)V	a	method_56625	subscribeToDebugSample	subscribeToDebugSample
-	m	(Lard;)V	a	method_3786	createWorlds	createWorlds
-	m	(Latp;Lcpl;)V	a	method_59847	forceEnableRequestedFeatures	forceEnableRequestedFeatures
-	m	(Latp;Lddr;ZZ)Lddr;	a	method_29736	loadDataPacks	loadDataPacks
-	m	(Latp;Ljava/util/Collection;Lcpl;Z)Lddr;	a	method_59848	loadDataPacks	loadDataPacks
-	m	(Latp;Z)Ldck;	a	method_29735	createDataPackSettings	createDataPackSettings
-	m	(Latu;Lalc;)Lnet/minecraft/server/MinecraftServer$a;	a	method_40374	method_40374	method_40374
-	m	(Latu;Lalc;Ljava/lang/Throwable;)V	a	method_40375	method_40375	method_40375
-	m	(Laur;)V	a	method_3846	setPlayerManager	setPlayerManager
-	m	(Layp$a;)Ljava/lang/String;	a	method_38580	method_38580	method_38580
-	m	(Lbne;)V	a	method_37318	method_37318	method_37318
+	m	(Lard;)V	a	method_3786	createWorlds	createLevels
+	m	(Latp;Lcpl;)V	a	method_59847	forceEnableRequestedFeatures	enableForcedFeaturePacks
+	m	(Latp;Lddr;ZZ)Lddr;	a	method_29736	loadDataPacks	configurePackRepository
+	m	(Latp;Ljava/util/Collection;Lcpl;Z)Lddr;	a	method_59848	loadDataPacks	configureRepositoryWithSelection
+	m	(Latp;Z)Ldck;	a	method_29735	createDataPackSettings	getSelectedPacks
+	m	(Latu;Lalc;)Lnet/minecraft/server/MinecraftServer$a;	a	method_40374	method_40374	lambda$reloadResources$27
+	m	(Latu;Lalc;Ljava/lang/Throwable;)V	a	method_40375	method_40375	lambda$reloadResources$26
+	m	(Laur;)V	a	method_3846	setPlayerManager	setPlayerList
+	m	(Layp$a;)Ljava/lang/String;	a	method_38580	method_38580	lambda$dumpNativeModules$31
+	m	(Lbne;)V	a	method_37318	method_37318	lambda$new$0
 	m	(Lbqo;Z)V	a	method_3776	setDifficulty	setDifficulty
-	m	(Lcom/google/common/collect/ImmutableList;)Ljava/util/concurrent/CompletionStage;	a	method_29437	method_29437	method_29437
-	m	(Lcom/mojang/authlib/GameProfile;)Z	a	method_19466	isHost	isHost
-	m	(Ldct;)V	a	method_3838	setDefaultGameMode	setDefaultGameMode
-	m	(Ldct;ZI)Z	a	method_3763	openToLan	openToLan
-	m	(Ldcw;)Z	a	method_60671	isWorldAllowed	isWorldAllowed
-	m	(Ldws;)Ljava/lang/String;	a	method_61087	method_61087	method_61087
-	m	(Ldws;Lo;Ldcd;)V	a	method_61088	method_61088	method_61088
-	m	(Leqz;)V	a	method_17976	initScoreboard	initScoreboard
-	m	(Lerd;)Ljava/nio/file/Path;	a	method_27050	getSavePath	getSavePath
-	m	(Lerl;)V	a	method_17977	setToDebugWorldProperties	setToDebugWorldProperties
-	m	(Let;)V	a	method_3728	kickNonWhitelistedPlayers	kickNonWhitelistedPlayers
-	m	(Ljava/lang/Runnable;)Laln;	a	method_16209	createTask	createTask
-	m	(Ljava/lang/RuntimeException;)V	a	method_60582	setWorldGenException	setWorldGenException
-	m	(Ljava/lang/Thread;Ljava/lang/Throwable;)V	a	method_3854	method_3854	method_3854
-	m	(Ljava/lang/Throwable;)Lo;	a	method_40376	createCrashReport	createCrashReport
-	m	(Ljava/nio/file/Path;)V	a	method_37113	dumpProperties	dumpProperties
+	m	(Lcom/google/common/collect/ImmutableList;)Ljava/util/concurrent/CompletionStage;	a	method_29437	method_29437	lambda$reloadResources$28
+	m	(Lcom/mojang/authlib/GameProfile;)Z	a	method_19466	isHost	isSingleplayerOwner
+	m	(Ldct;)V	a	method_3838	setDefaultGameMode	setDefaultGameType
+	m	(Ldct;ZI)Z	a	method_3763	openToLan	publishServer
+	m	(Ldcw;)Z	a	method_60671	isWorldAllowed	isLevelEnabled
+	m	(Ldws;)Ljava/lang/String;	a	method_61087	method_61087	lambda$storeChunkIoError$35
+	m	(Ldws;Lo;Ldcd;)V	a	method_61088	method_61088	lambda$storeChunkIoError$36
+	m	(Leqz;)V	a	method_17976	initScoreboard	readScoreboard
+	m	(Lerd;)Ljava/nio/file/Path;	a	method_27050	getSavePath	getWorldPath
+	m	(Lerl;)V	a	method_17977	setToDebugWorldProperties	setupDebugLevel
+	m	(Let;)V	a	method_3728	kickNonWhitelistedPlayers	kickUnlistedPlayers
+	m	(Ljava/lang/Runnable;)Laln;	a	method_16209	createTask	wrapRunnable
+	m	(Ljava/lang/RuntimeException;)V	a	method_60582	setWorldGenException	setFatalException
+	m	(Ljava/lang/Thread;Ljava/lang/Throwable;)V	a	method_3854	method_3854	lambda$spin$3
+	m	(Ljava/lang/Throwable;)Lo;	a	method_40376	createCrashReport	constructOrExtractCrashReport
+	m	(Ljava/nio/file/Path;)V	a	method_37113	dumpProperties	dumpServerProperties
 	m	(Ljava/util/Collection;)Ljava/util/concurrent/CompletableFuture;	a	method_29439	reloadResources	reloadResources
-	m	(Ljava/util/Collection;Ljava/lang/String;)Z	a	method_29738	method_29738	method_29738
-	m	(Ljava/util/Collection;Lnet/minecraft/server/MinecraftServer$a;)V	a	method_29440	method_29440	method_29440
-	m	(Ljava/util/concurrent/atomic/AtomicReference;)V	a	method_29739	method_29739	method_29739
-	m	(Ljava/util/function/BooleanSupplier;)V	a	method_3748	tick	tick
-	m	(Ljava/util/function/Consumer;Lbne;)V	a	method_37319	method_37319	method_37319
-	m	(Ljava/util/function/Consumer;Ljava/util/function/Consumer;)V	a	method_37320	setupRecorder	setupRecorder
-	m	(Ljava/util/function/Function;)Lnet/minecraft/server/MinecraftServer;	a	method_29740	startServer	startServer
-	m	(Ljz;)Ljava/util/Optional;	a	method_46842	method_46842	method_46842
-	m	(Lo;)V	a	method_3744	setCrashReport	setCrashReport
-	m	(Lo;Ldcd;Ldws;)V	a	method_61089	writeChunkIoReport	writeChunkIoReport
+	m	(Ljava/util/Collection;Ljava/lang/String;)Z	a	method_29738	method_29738	lambda$getSelectedPacks$30
+	m	(Ljava/util/Collection;Lnet/minecraft/server/MinecraftServer$a;)V	a	method_29440	method_29440	lambda$reloadResources$29
+	m	(Ljava/util/concurrent/atomic/AtomicReference;)V	a	method_29739	method_29739	lambda$spin$2
+	m	(Ljava/util/function/BooleanSupplier;)V	a	method_3748	tick	tickServer
+	m	(Ljava/util/function/Consumer;Lbne;)V	a	method_37319	method_37319	lambda$startRecordingMetrics$34
+	m	(Ljava/util/function/Consumer;Ljava/util/function/Consumer;)V	a	method_37320	setupRecorder	startRecordingMetrics
+	m	(Ljava/util/function/Function;)Lnet/minecraft/server/MinecraftServer;	a	method_29740	startServer	spin
+	m	(Ljz;)Ljava/util/Optional;	a	method_46842	method_46842	lambda$setInitialSpawn$4
+	m	(Lo;)V	a	method_3744	setCrashReport	onServerCrash
+	m	(Lo;Ldcd;Ldws;)V	a	method_61089	writeChunkIoReport	storeChunkIoError
 	m	(Lwz;Lwv$a;Ljava/lang/String;)V	a	method_43614	logChatMessage	logChatMessage
-	m	(Z)V	a	method_3747	stop	stop
-	m	(ZZZ)Z	a	method_3723	save	save
-	m	()I	aA	method_3773	getNetworkCompressionThreshold	getNetworkCompressionThreshold
-	m	()Z	aB	method_43500	shouldEnforceSecureProfile	shouldEnforceSecureProfile
-	m	()J	aC	method_3826	getTimeReference	getTimeReference
-	m	()Lcom/mojang/datafixers/DataFixer;	aD	method_3855	getDataFixer	getDataFixer
-	m	()Lale;	aE	method_3851	getAdvancementLoader	getAdvancementLoader
-	m	()Lalg;	aF	method_3740	getCommandFunctionManager	getCommandFunctionManager
-	m	()Latp;	aG	method_3836	getDataPackManager	getDataPackManager
-	m	()Leu;	aH	method_3734	getCommandManager	getCommandManager
-	m	()Let;	aI	method_3739	getCommandSource	getCommandSource
+	m	(Z)V	a	method_3747	stop	halt
+	m	(ZZZ)Z	a	method_3723	save	saveAllChunks
+	m	()I	aA	method_3773	getNetworkCompressionThreshold	getCompressionThreshold
+	m	()Z	aB	method_43500	shouldEnforceSecureProfile	enforceSecureProfile
+	m	()J	aC	method_3826	getTimeReference	getNextTickTime
+	m	()Lcom/mojang/datafixers/DataFixer;	aD	method_3855	getDataFixer	getFixerUpper
+	m	()Lale;	aE	method_3851	getAdvancementLoader	getAdvancements
+	m	()Lalg;	aF	method_3740	getCommandFunctionManager	getFunctions
+	m	()Latp;	aG	method_3836	getDataPackManager	getPackRepository
+	m	()Leu;	aH	method_3734	getCommandManager	getCommands
+	m	()Let;	aI	method_3739	getCommandSource	createCommandSourceStack
 	m	()Lczd;	aJ	method_3772	getRecipeManager	getRecipeManager
 	m	()Lalk;	aK	method_3845	getScoreboard	getScoreboard
-	m	()Leqw;	aL	method_22827	getDataCommandStorage	getDataCommandStorage
+	m	()Leqw;	aL	method_22827	getDataCommandStorage	getCommandStorage
 	m	()Ldcs;	aM	method_3767	getGameRules	getGameRules
-	m	()Lalt;	aN	method_3837	getBossBarManager	getBossBarManager
+	m	()Lalt;	aN	method_3837	getBossBarManager	getCustomBossEvents
 	m	()Z	aO	method_3729	isEnforceWhitelist	isEnforceWhitelist
-	m	()F	aP	method_54832	getAverageTickTime	getAverageTickTime
-	m	()Lall;	aQ	method_54833	getTickManager	getTickManager
-	m	()J	aR	method_54834	getAverageNanosPerTick	getAverageNanosPerTick
-	m	()[J	aS	method_54835	getTickTimes	getTickTimes
+	m	()F	aP	method_54832	getAverageTickTime	getCurrentSmoothedTickTime
+	m	()Lall;	aQ	method_54833	getTickManager	tickRateManager
+	m	()J	aR	method_54834	getAverageNanosPerTick	getAverageTickTimeNanos
+	m	()[J	aS	method_54835	getTickTimes	getTickTimesNanos
 	m	()Lbnf;	aT	method_16044	getProfiler	getProfiler
-	m	()V	aU	method_24490	endTickMetrics	endTickMetrics
-	m	()Z	aV	method_37321	isRecorderActive	isRecorderActive
-	m	()V	aW	method_37322	resetRecorder	resetRecorder
-	m	()V	aX	method_37323	stopRecorder	stopRecorder
-	m	()V	aY	method_42062	forceStopRecorder	forceStopRecorder
-	m	()Z	aZ	method_27051	syncChunkWrites	syncChunkWrites
-	m	(Ljava/lang/String;)V	a_	method_3842	setServerIp	setServerIp
-	m	()Z	aa	method_3775	shouldPreventProxyConnections	shouldPreventProxyConnections
-	m	()Z	ab	method_3796	shouldSpawnAnimals	shouldSpawnAnimals
-	m	()Z	ac	method_3736	shouldSpawnNpcs	shouldSpawnNpcs
-	m	()Z	ad	method_3852	isPvpEnabled	isPvpEnabled
-	m	()Z	ae	method_3718	isFlightEnabled	isFlightEnabled
+	m	()V	aU	method_24490	endTickMetrics	endMetricsRecordingTick
+	m	()Z	aV	method_37321	isRecorderActive	isRecordingMetrics
+	m	()V	aW	method_37322	resetRecorder	stopRecordingMetrics
+	m	()V	aX	method_37323	stopRecorder	finishRecordingMetrics
+	m	()V	aY	method_42062	forceStopRecorder	cancelRecordingMetrics
+	m	()Z	aZ	method_27051	syncChunkWrites	forceSynchronousWrites
+	m	(Ljava/lang/String;)V	a_	method_3842	setServerIp	setLocalIp
+	m	()Z	aa	method_3775	shouldPreventProxyConnections	getPreventProxyConnections
+	m	()Z	ab	method_3796	shouldSpawnAnimals	isSpawningAnimals
+	m	()Z	ac	method_3736	shouldSpawnNpcs	areNpcsEnabled
+	m	()Z	ad	method_3852	isPvpEnabled	isPvpAllowed
+	m	()Z	ae	method_3718	isFlightEnabled	isFlightAllowed
 	m	()Z	ag	method_3750	isStopped	isStopped
-	m	()Laur;	ah	method_3760	getPlayerManager	getPlayerManager
-	m	()Lart;	ai	method_3787	getNetworkIo	getNetworkIo
-	m	()Z	aj	method_3820	isLoading	isLoading
+	m	()Laur;	ah	method_3760	getPlayerManager	getPlayerList
+	m	()Lart;	ai	method_3787	getNetworkIo	getConnection
+	m	()Z	aj	method_3820	isLoading	isReady
 	m	()Z	ak	method_3727	hasGui	hasGui
-	m	()I	al	method_3780	getTicks	getTicks
+	m	()I	al	method_3780	getTicks	getTickCount
 	m	()I	am	method_3841	getSpawnProtectionRadius	getSpawnProtectionRadius
-	m	()Z	an	method_27902	acceptsStatusQuery	acceptsStatusQuery
-	m	()Z	ao	method_39424	hideOnlinePlayers	hideOnlinePlayers
+	m	()Z	an	method_27902	acceptsStatusQuery	repliesToStatus
+	m	()Z	ao	method_39424	hideOnlinePlayers	hidesOnlinePlayers
 	m	()Ljava/net/Proxy;	ap	method_36113	getProxy	getProxy
 	m	()I	aq	method_3862	getPlayerIdleTimeout	getPlayerIdleTimeout
 	m	()Lcom/mojang/authlib/minecraft/MinecraftSessionService;	ar	method_3844	getSessionService	getSessionService
-	m	()Lazb;	as	method_44301	getServicesSignatureVerifier	getServicesSignatureVerifier
-	m	()Lcom/mojang/authlib/GameProfileRepository;	at	method_3719	getGameProfileRepo	getGameProfileRepo
-	m	()Laun;	au	method_3793	getUserCache	getUserCache
-	m	()Lajq;	av	method_3765	getServerMetadata	getServerMetadata
-	m	()V	aw	method_3856	forcePlayerSampleUpdate	forcePlayerSampleUpdate
-	m	()I	ax	method_3749	getMaxWorldBorderRadius	getMaxWorldBorderRadius
-	m	(I)I	b	method_27903	adjustTrackingDistance	adjustTrackingDistance
-	m	(Lac;)Lac;	b	method_37324	addSystemDetails	addSystemDetails
-	m	(Laln;)V	b	method_24306	executeTask	executeTask
-	m	(Laqu;)V	b	method_49750	sendTimeUpdatePackets	sendTimeUpdatePackets
-	m	(Laqv;)Laqw;	b	method_32816	getPlayerInteractionManager	getPlayerInteractionManager
-	m	(Lard;)V	b	method_3774	prepareStartRegion	prepareStartRegion
-	m	(Lcom/mojang/authlib/GameProfile;)V	b	method_43825	setHostProfile	setHostProfile
-	m	(Ljava/lang/Runnable;)V	b	method_3742	addServerGuiTickable	addServerGuiTickable
-	m	(Ljava/lang/String;)V	b	method_17819	setServerId	setServerId
-	m	(Ljava/nio/file/Path;)V	b	method_21613	dump	dump
-	m	(Ljava/util/Collection;)Lcom/google/common/collect/ImmutableList;	b	method_29442	method_29442	method_29442
+	m	()Lazb;	as	method_44301	getServicesSignatureVerifier	getProfileKeySignatureValidator
+	m	()Lcom/mojang/authlib/GameProfileRepository;	at	method_3719	getGameProfileRepo	getProfileRepository
+	m	()Laun;	au	method_3793	getUserCache	getProfileCache
+	m	()Lajq;	av	method_3765	getServerMetadata	getStatus
+	m	()V	aw	method_3856	forcePlayerSampleUpdate	invalidateStatus
+	m	()I	ax	method_3749	getMaxWorldBorderRadius	getAbsoluteMaxWorldSize
+	m	(I)I	b	method_27903	adjustTrackingDistance	getScaledTrackingDistance
+	m	(Lac;)Lac;	b	method_37324	addSystemDetails	fillSystemReport
+	m	(Laln;)V	b	method_24306	executeTask	doRunTask
+	m	(Laqu;)V	b	method_49750	sendTimeUpdatePackets	synchronizeTime
+	m	(Laqv;)Laqw;	b	method_32816	getPlayerInteractionManager	createGameModeForPlayer
+	m	(Lard;)V	b	method_3774	prepareStartRegion	prepareLevels
+	m	(Lcom/mojang/authlib/GameProfile;)V	b	method_43825	setHostProfile	setSingleplayerProfile
+	m	(Ljava/lang/Runnable;)V	b	method_3742	addServerGuiTickable	addTickable
+	m	(Ljava/lang/String;)V	b	method_17819	setServerId	setId
+	m	(Ljava/nio/file/Path;)V	b	method_21613	dump	saveDebugReport
+	m	(Ljava/util/Collection;)Lcom/google/common/collect/ImmutableList;	b	method_29442	method_29442	lambda$reloadResources$25
 	m	(Z)V	b	method_19467	setDifficultyLocked	setDifficultyLocked
-	m	(ZZZ)Z	b	method_39218	saveAll	saveAll
-	m	()Ljava/util/Optional;	bD	method_49384	loadFavicon	loadFavicon
-	m	()I	bE	method_54837	getAutosaveInterval	getAutosaveInterval
-	m	()Lajq;	bF	method_49385	createMetadata	createMetadata
-	m	()Lajq$b;	bG	method_49386	createMetadataPlayers	createMetadataPlayers
-	m	()V	bH	method_27729	updateMobSpawnOptions	updateMobSpawnOptions
-	m	()V	bI	method_24487	startTickMetrics	startTickMetrics
-	m	()Ljava/lang/String;	bJ	method_37325	method_37325	method_37325
-	m	()Ljava/lang/String;	bK	method_57961	method_57961	method_57961
-	m	()Ljava/lang/String;	bL	method_41237	method_41237	method_41237
-	m	()Ljava/lang/String;	bM	method_46222	method_46222	method_46222
-	m	()Ljava/lang/String;	bN	method_59849	method_59849	method_59849
-	m	()Ljava/lang/String;	bO	method_46223	method_46223	method_46223
-	m	()Ljava/lang/String;	bP	method_37327	method_37327	method_37327
-	m	()Ljava/lang/String;	bQ	method_39965	method_39965	method_39965
-	m	()Ljava/util/Optional;	bR	method_49383	method_49383	method_49383
-	m	()Z	bS	method_5387	isMainThread	isMainThread
-	m	()Z	bT	method_54836	method_54836	method_54836
-	m	()Z	bU	method_40055	method_40055	method_40055
-	m	()Lenu;	ba	method_27727	getStructureTemplateManager	getStructureTemplateManager
-	m	()Lerl;	bb	method_27728	getSaveProperties	getSaveProperties
-	m	()Lka$b;	bc	method_30611	getRegistryManager	getRegistryManager
-	m	()Ljt;	bd	method_46221	getCombinedDynamicRegistries	getCombinedDynamicRegistries
-	m	()Lalb$b;	be	method_58576	getReloadableRegistries	getReloadableRegistries
-	m	()Ldct;	bf	method_3761	getForcedGameMode	getForcedGameMode
+	m	(ZZZ)Z	b	method_39218	saveAll	saveEverything
+	m	()Ljava/util/Optional;	bD	method_49384	loadFavicon	loadStatusIcon
+	m	()I	bE	method_54837	getAutosaveInterval	computeNextAutosaveInterval
+	m	()Lajq;	bF	method_49385	createMetadata	buildServerStatus
+	m	()Lajq$b;	bG	method_49386	createMetadataPlayers	buildPlayerStatus
+	m	()V	bH	method_27729	updateMobSpawnOptions	updateMobSpawningFlags
+	m	()V	bI	method_24487	startTickMetrics	startMetricsRecordingTick
+	m	()Ljava/lang/String;	bJ	method_37325	method_37325	lambda$fillSystemReport$24
+	m	()Ljava/lang/String;	bK	method_57961	method_57961	lambda$fillSystemReport$23
+	m	()Ljava/lang/String;	bL	method_41237	method_41237	lambda$fillSystemReport$22
+	m	()Ljava/lang/String;	bM	method_46222	method_46222	lambda$fillSystemReport$21
+	m	()Ljava/lang/String;	bN	method_59849	method_59849	lambda$fillSystemReport$20
+	m	()Ljava/lang/String;	bO	method_46223	method_46223	lambda$fillSystemReport$19
+	m	()Ljava/lang/String;	bP	method_37327	method_37327	lambda$fillSystemReport$18
+	m	()Ljava/lang/String;	bQ	method_39965	method_39965	lambda$fillSystemReport$17
+	m	()Ljava/util/Optional;	bR	method_49383	method_49383	lambda$loadStatusIcon$13
+	m	()Z	bS	method_5387	isMainThread	lambda$waitUntilNextTick$10
+	m	()Z	bT	method_54836	method_54836	lambda$runServer$8
+	m	()Z	bU	method_40055	method_40055	lambda$stopServer$7
+	m	()Lenu;	ba	method_27727	getStructureTemplateManager	getStructureManager
+	m	()Lerl;	bb	method_27728	getSaveProperties	getWorldData
+	m	()Lka$b;	bc	method_30611	getRegistryManager	registryAccess
+	m	()Ljt;	bd	method_46221	getCombinedDynamicRegistries	registries
+	m	()Lalb$b;	be	method_58576	getReloadableRegistries	reloadableRegistries
+	m	()Ldct;	bf	method_3761	getForcedGameMode	getForcedGameType
 	m	()Laue;	bg	method_34864	getResourceManager	getResourceManager
-	m	()Z	bh	method_39219	isSaving	isSaving
-	m	()Z	bi	method_24488	isDebugRunning	isDebugRunning
-	m	()V	bj	method_3832	startDebug	startDebug
-	m	()Lbne;	bk	method_24489	stopDebug	stopDebug
+	m	()Z	bh	method_39219	isSaving	isCurrentlySaving
+	m	()Z	bi	method_24488	isDebugRunning	isTimeProfilerRunning
+	m	()V	bj	method_3832	startDebug	startTimeProfiler
+	m	()Lbne;	bk	method_24489	stopDebug	stopTimeProfiler
 	m	()I	bl	method_41239	getMaxChainedNeighborUpdates	getMaxChainedNeighborUpdates
-	m	()Lwu;	bm	method_43929	getMessageDecorator	getMessageDecorator
-	m	()Z	bn	method_52344	shouldLogIps	shouldLogIps
+	m	()Lwu;	bm	method_43929	getMessageDecorator	getChatDecorator
+	m	()Z	bn	method_52344	shouldLogIps	logIPs
 	m	()Z	bo	method_56040	acceptsTransfers	acceptsTransfers
-	m	()Lcwt;	bp	method_59777	getBrewingRecipeRegistry	getBrewingRecipeRegistry
-	m	()Lalj;	bq	method_60672	getServerLinks	getServerLinks
-	m	()V	br	method_56603	pushFullTickLog	pushFullTickLog
-	m	()V	bs	method_56604	startTaskPerformanceLog	startTaskPerformanceLog
-	m	()V	bt	method_56605	pushPerformanceLogs	pushPerformanceLogs
-	m	()Z	bu	method_3866	shouldKeepTicking	shouldKeepTicking
-	m	()Z	bv	method_20415	runOneTask	runOneTask
+	m	()Lcwt;	bp	method_59777	getBrewingRecipeRegistry	potionBrewing
+	m	()Lalj;	bq	method_60672	getServerLinks	serverLinks
+	m	()V	br	method_56603	pushFullTickLog	logFullTickTime
+	m	()V	bs	method_56604	startTaskPerformanceLog	startMeasuringTaskExecutionTime
+	m	()V	bt	method_56605	pushPerformanceLogs	finishMeasuringTaskExecutionTime
+	m	()Z	bu	method_3866	shouldKeepTicking	haveTime
+	m	()Z	bv	method_20415	runOneTask	pollTaskInternal
 	m	(I)V	c	method_3803	setPlayerIdleTimeout	setPlayerIdleTimeout
-	m	(Laqu;)Ljava/lang/String;	c	method_3733	method_3733	method_3733
-	m	(Laqv;)V	c	method_19465	sendDifficulty	sendDifficulty
-	m	(Lcom/mojang/authlib/GameProfile;)I	c	method_3835	getPermissionLevel	getPermissionLevel
-	m	(Ljava/lang/String;)Ljava/nio/file/Path;	c	method_3758	getPath	getPath
-	m	(Ljava/nio/file/Path;)V	c	method_21692	dumpStats	dumpStats
-	m	(Ljava/util/function/BooleanSupplier;)V	c	method_3813	tickWorlds	tickWorlds
+	m	(Laqu;)Ljava/lang/String;	c	method_3733	method_3733	lambda$tickChildren$16
+	m	(Laqv;)V	c	method_19465	sendDifficulty	sendDifficultyUpdate
+	m	(Lcom/mojang/authlib/GameProfile;)I	c	method_3835	getPermissionLevel	getProfilePermissions
+	m	(Ljava/lang/String;)Ljava/nio/file/Path;	c	method_3758	getPath	getFile
+	m	(Ljava/nio/file/Path;)V	c	method_21692	dumpStats	dumpMiscStats
+	m	(Ljava/util/function/BooleanSupplier;)V	c	method_3813	tickWorlds	tickChildren
 	m	(Z)V	c	method_3730	setDemo	setDemo
-	m	(Laqu;)Z	d	method_40056	method_40056	method_40056
-	m	(Laqv;)V	d	method_53501	method_53501	method_53501
+	m	(Laqu;)Z	d	method_40056	method_40056	lambda$stopServer$6
+	m	(Laqv;)V	d	method_53501	method_53501	lambda$tickChildren$15
 	m	(Ljava/lang/String;)V	d	method_3834	setMotd	setMotd
-	m	(Ljava/nio/file/Path;)V	d	method_21615	dumpGamerules	dumpGamerules
-	m	(Ljava/util/function/BooleanSupplier;)Z	d	method_60583	method_60583	method_60583
-	m	(Z)V	d	method_3864	setOnlineMode	setOnlineMode
-	m	()Z	e	method_3823	setupServer	setupServer
+	m	(Ljava/nio/file/Path;)V	d	method_21615	dumpGamerules	dumpGameRules
+	m	(Ljava/util/function/BooleanSupplier;)Z	d	method_60583	method_60583	lambda$managedBlock$9
+	m	(Z)V	d	method_3864	setOnlineMode	setUsesAuthentication
+	m	()Z	e	method_3823	setupServer	initServer
 	m	(Ljava/nio/file/Path;)V	e	method_21616	dumpClasspath	dumpClasspath
 	m	(Z)V	e	method_3764	setPreventProxyConnections	setPreventProxyConnections
-	m	()Lblu;	f	method_56593	getDebugSampleLog	getDebugSampleLog
+	m	()Lblu;	f	method_56593	getDebugSampleLog	getTickTimeLogger
 	m	(Ljava/nio/file/Path;)V	f	method_21713	dumpThreads	dumpThreads
-	m	(Z)V	f	method_3815	setPvpEnabled	setPvpEnabled
-	m	()Z	g	method_56626	shouldPushTickTimeLog	shouldPushTickTimeLog
+	m	(Z)V	f	method_3815	setPvpEnabled	setPvpAllowed
+	m	()Z	g	method_56626	shouldPushTickTimeLog	isTickTimeLoggingEnabled
 	m	(Ljava/nio/file/Path;)V	g	method_38584	dumpNativeModules	dumpNativeModules
-	m	(Z)V	g	method_3745	setFlightEnabled	setFlightEnabled
-	m	(Ljava/nio/file/Path;)V	h	method_37370	method_37370	method_37370
+	m	(Z)V	g	method_3745	setFlightEnabled	setFlightAllowed
+	m	(Ljava/nio/file/Path;)V	h	method_37370	method_37370	lambda$startMetricsRecordingTick$33
 	m	(Z)V	h	method_3731	setEnforceWhitelist	setEnforceWhitelist
-	m	()V	i	method_3821	exit	exit
-	m	(Ljava/nio/file/Path;)V	i	method_37328	method_37328	method_37328
+	m	()V	i	method_3821	exit	onServerExit
+	m	(Ljava/nio/file/Path;)V	i	method_37328	method_37328	lambda$startMetricsRecordingTick$32
 	m	()Z	j	method_3754	isHardcore	isHardcore
-	m	(Ljava/nio/file/Path;)Ljava/util/Optional;	j	method_49387	method_49387	method_49387
-	m	()I	k	method_3798	getOpPermissionLevel	getOpPermissionLevel
-	m	(Ljava/nio/file/Path;)Z	k	method_49388	method_49388	method_49388
-	m	()I	l	method_21714	getFunctionPermissionLevel	getFunctionPermissionLevel
-	m	(Ljava/nio/file/Path;)Z	l	method_49389	method_49389	method_49389
-	m	()Z	m	method_3732	shouldBroadcastRconToOps	shouldBroadcastRconToOps
-	m	(Ljava/nio/file/Path;)V	m	method_37329	method_37329	method_37329
-	m	()Z	n	method_3816	isDedicated	isDedicated
-	m	()I	o	method_30612	getRateLimit	getRateLimit
-	m	()Z	p	method_3759	isUsingNativeTransport	isUsingNativeTransport
-	m	()Z	q	method_3812	areCommandBlocksEnabled	areCommandBlocksEnabled
-	m	()Z	r	method_3860	isRemote	isRemote
-	m	()V	t	method_27731	updateDifficulty	updateDifficulty
-	m	()V	t_	method_3735	loadWorld	loadWorld
-	m	()Ldct;	u_	method_3790	getDefaultGameMode	getDefaultGameMode
-	m	()V	v	method_3782	shutdown	shutdown
-	m	()V	v_	method_16208	runTasksTillTickEnd	runTasksTillTickEnd
-	m	()Ljava/lang/String;	w	method_3819	getServerIp	getServerIp
+	m	(Ljava/nio/file/Path;)Ljava/util/Optional;	j	method_49387	method_49387	lambda$loadStatusIcon$14
+	m	()I	k	method_3798	getOpPermissionLevel	getOperatorUserPermissionLevel
+	m	(Ljava/nio/file/Path;)Z	k	method_49388	method_49388	lambda$loadStatusIcon$12
+	m	()I	l	method_21714	getFunctionPermissionLevel	getFunctionCompilationLevel
+	m	(Ljava/nio/file/Path;)Z	l	method_49389	method_49389	lambda$loadStatusIcon$11
+	m	()Z	m	method_3732	shouldBroadcastRconToOps	shouldRconBroadcast
+	m	(Ljava/nio/file/Path;)V	m	method_37329	method_37329	lambda$new$1
+	m	()Z	n	method_3816	isDedicated	isDedicatedServer
+	m	()I	o	method_30612	getRateLimit	getRateLimitPacketsPerSecond
+	m	()Z	p	method_3759	isUsingNativeTransport	isEpollEnabled
+	m	()Z	q	method_3812	areCommandBlocksEnabled	isCommandBlockEnabled
+	m	()Z	r	method_3860	isRemote	isPublished
+	m	()V	t	method_27731	updateDifficulty	forceDifficulty
+	m	()V	t_	method_3735	loadWorld	loadLevel
+	m	()Ldct;	u_	method_3790	getDefaultGameMode	getDefaultGameType
+	m	()V	v	method_3782	shutdown	stopServer
+	m	()V	v_	method_16208	runTasksTillTickEnd	waitUntilNextTick
+	m	()Ljava/lang/String;	w	method_3819	getServerIp	getLocalIp
 	m	()Z	x	method_3806	isRunning	isRunning
 	m	()V	y	method_29741	runServer	runServer
-	m	()Z	z	method_60584	checkWorldGenException	checkWorldGenException
+	m	()Z	z	method_60584	checkWorldGenException	throwIfFatalException
 c	net/minecraft/server/MinecraftServer$1	net/minecraft/server/MinecraftServer$1	net/minecraft/server/MinecraftServer$1	net/minecraft/server/MinecraftServer$1
-	f	Ljava/util/List;	a	field_34851	field_34851	field_34851
-	f	Ldcs;	b	field_34852	field_34852	field_34852
-c	net/minecraft/server/MinecraftServer$a	net/minecraft/server/MinecraftServer$class_6897	net/minecraft/server/MinecraftServer$ResourceManagerHolder	net/minecraft/server/MinecraftServer$ResourceManagerHolder
-	f	Latu;	a	comp_352	comp_352	comp_352
-	f	Lalc;	b	comp_353	dataPackContents	dataPackContents
-	m	()Latu;	a	comp_352	comp_352	comp_352
-	m	()Lalc;	b	comp_353	dataPackContents	dataPackContents
-c	net/minecraft/server/MinecraftServer$b	net/minecraft/server/MinecraftServer$class_7460	net/minecraft/server/MinecraftServer$ServerResourcePackProperties	net/minecraft/server/MinecraftServer$ServerResourcePackProperties
-	f	Ljava/util/UUID;	a	comp_2156	comp_2156	comp_2156
-	f	Ljava/lang/String;	b	comp_784	comp_784	comp_784
-	f	Ljava/lang/String;	c	comp_785	comp_785	comp_785
-	f	Z	d	comp_786	comp_786	comp_786
-	f	Lwz;	e	comp_787	comp_787	comp_787
-	m	()Ljava/util/UUID;	a	comp_2156	comp_2156	comp_2156
-	m	()Ljava/lang/String;	b	comp_784	comp_784	comp_784
-	m	()Ljava/lang/String;	c	comp_785	comp_785	comp_785
-	m	()Z	d	comp_786	comp_786	comp_786
-	m	()Lwz;	e	comp_787	comp_787	comp_787
-c	net/minecraft/server/MinecraftServer$c	net/minecraft/server/MinecraftServer$class_6414	net/minecraft/server/MinecraftServer$DebugStart	net/minecraft/server/MinecraftServer$DebugStart
-	f	J	a	field_33980	time	time
-	f	I	b	field_33981	tick	tick
-	m	(JI)Lbne;	a	method_37330	end	end
-c	net/minecraft/server/MinecraftServer$c$1	net/minecraft/server/MinecraftServer$class_6414$1	net/minecraft/server/MinecraftServer$DebugStart$1	net/minecraft/server/MinecraftServer$DebugStart$1
-	f	J	a	field_39215	field_39215	field_39215
-	f	I	b	field_39216	field_39216	field_39216
-	f	Lnet/minecraft/server/MinecraftServer$c;	c	field_39217	field_39217	field_39217
+	f	Ljava/util/List;	a	field_34851	field_34851	val$entries
+	f	Ldcs;	b	field_34852	field_34852	val$gameRules
+c	net/minecraft/server/MinecraftServer$a	net/minecraft/server/MinecraftServer$class_6897	net/minecraft/server/MinecraftServer$ResourceManagerHolder	net/minecraft/server/MinecraftServer$ReloadableResources
+	f	Latu;	a	comp_352	comp_352	resourceManager
+	f	Lalc;	b	comp_353	dataPackContents	managers
+	m	()Latu;	a	comp_352	comp_352	resourceManager
+	m	()Lalc;	b	comp_353	dataPackContents	managers
+c	net/minecraft/server/MinecraftServer$b	net/minecraft/server/MinecraftServer$class_7460	net/minecraft/server/MinecraftServer$ServerResourcePackProperties	net/minecraft/server/MinecraftServer$ServerResourcePackInfo
+	f	Ljava/util/UUID;	a	comp_2156	comp_2156	id
+	f	Ljava/lang/String;	b	comp_784	comp_784	url
+	f	Ljava/lang/String;	c	comp_785	comp_785	hash
+	f	Z	d	comp_786	comp_786	isRequired
+	f	Lwz;	e	comp_787	comp_787	prompt
+	m	()Ljava/util/UUID;	a	comp_2156	comp_2156	id
+	m	()Ljava/lang/String;	b	comp_784	comp_784	url
+	m	()Ljava/lang/String;	c	comp_785	comp_785	hash
+	m	()Z	d	comp_786	comp_786	isRequired
+	m	()Lwz;	e	comp_787	comp_787	prompt
+c	net/minecraft/server/MinecraftServer$c	net/minecraft/server/MinecraftServer$class_6414	net/minecraft/server/MinecraftServer$DebugStart	net/minecraft/server/MinecraftServer$TimeProfiler
+	f	J	a	field_33980	time	startNanos
+	f	I	b	field_33981	tick	startTick
+	m	(JI)Lbne;	a	method_37330	end	stop
+c	net/minecraft/server/MinecraftServer$c$1	net/minecraft/server/MinecraftServer$class_6414$1	net/minecraft/server/MinecraftServer$DebugStart$1	net/minecraft/server/MinecraftServer$TimeProfiler$1
+	f	J	a	field_39215	field_39215	val$stopNanos
+	f	I	b	field_39216	field_39216	val$stopTick
+	f	Lnet/minecraft/server/MinecraftServer$c;	c	field_39217	field_39217	this$0
 c	com/mojang/blaze3d/systems/RenderSystem$1	com/mojang/blaze3d/systems/RenderSystem$1	com/mojang/blaze3d/systems/RenderSystem$1	com/mojang/blaze3d/systems/RenderSystem$1
-	f	[I	a	field_38976	field_38976	field_38976
-	f	[I	b	field_27331	field_27331	field_27331
-c	com/mojang/blaze3d/systems/RenderSystem$a	com/mojang/blaze3d/systems/RenderSystem$class_5590	com/mojang/blaze3d/systems/RenderSystem$ShapeIndexBuffer	com/mojang/blaze3d/systems/RenderSystem$ShapeIndexBuffer
-	f	I	a	field_27332	vertexCountInShape	vertexCountInShape
-	f	I	b	field_27333	vertexCountInTriangulated	vertexCountInTriangulated
-	f	Lcom/mojang/blaze3d/systems/RenderSystem$a$a;	c	field_27334	triangulator	triangulator
-	f	I	d	field_27335	id	id
-	f	Lfbn$b;	e	field_27336	indexType	indexType
-	f	I	f	field_27337	size	size
-	m	()Lfbn$b;	a	method_31924	getIndexType	getIndexType
-	m	(I)Z	a	method_43409	isLargeEnough	isLargeEnough
-	m	(Ljava/nio/ByteBuffer;)Lit/unimi/dsi/fastutil/ints/IntConsumer;	a	method_31922	getIndexConsumer	getIndexConsumer
-	m	(Ljava/nio/ByteBuffer;I)V	a	method_31923	method_31923	method_31923
-	m	(I)V	b	method_43410	bindAndGrow	bindAndGrow
-	m	(I)V	c	method_31920	grow	grow
-c	com/mojang/blaze3d/systems/RenderSystem$a$a	com/mojang/blaze3d/systems/RenderSystem$class_5590$class_5591	com/mojang/blaze3d/systems/RenderSystem$ShapeIndexBuffer$Triangulator	com/mojang/blaze3d/systems/RenderSystem$ShapeIndexBuffer$Triangulator
+	f	[I	a	field_38976	field_38976	$SwitchMap$com$mojang$blaze3d$vertex$VertexFormat$Mode
+	f	[I	b	field_27331	field_27331	$SwitchMap$com$mojang$blaze3d$vertex$VertexFormat$IndexType
+c	com/mojang/blaze3d/systems/RenderSystem$a	com/mojang/blaze3d/systems/RenderSystem$class_5590	com/mojang/blaze3d/systems/RenderSystem$ShapeIndexBuffer	com/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer
+	f	I	a	field_27332	vertexCountInShape	vertexStride
+	f	I	b	field_27333	vertexCountInTriangulated	indexStride
+	f	Lcom/mojang/blaze3d/systems/RenderSystem$a$a;	c	field_27334	triangulator	generator
+	f	I	d	field_27335	id	name
+	f	Lfbn$b;	e	field_27336	indexType	type
+	f	I	f	field_27337	size	indexCount
+	m	()Lfbn$b;	a	method_31924	getIndexType	type
+	m	(I)Z	a	method_43409	isLargeEnough	hasStorage
+	m	(Ljava/nio/ByteBuffer;)Lit/unimi/dsi/fastutil/ints/IntConsumer;	a	method_31922	getIndexConsumer	intConsumer
+	m	(Ljava/nio/ByteBuffer;I)V	a	method_31923	method_31923	lambda$intConsumer$0
+	m	(I)V	b	method_43410	bindAndGrow	bind
+	m	(I)V	c	method_31920	grow	ensureStorage
+c	com/mojang/blaze3d/systems/RenderSystem$a$a	com/mojang/blaze3d/systems/RenderSystem$class_5590$class_5591	com/mojang/blaze3d/systems/RenderSystem$ShapeIndexBuffer$Triangulator	com/mojang/blaze3d/systems/RenderSystem$AutoStorageIndexBuffer$IndexGenerator
 c	net/minecraft/client/ClientBrandRetriever	net/minecraft/client/ClientBrandRetriever	net/minecraft/client/ClientBrandRetriever	net/minecraft/client/ClientBrandRetriever
-	f	Ljava/lang/String;	a	field_33204	VANILLA	VANILLA
-c	com/mojang/blaze3d/platform/GlStateManager$a	com/mojang/blaze3d/platform/GlStateManager$class_1017	com/mojang/blaze3d/platform/GlStateManager$BlendFuncState	com/mojang/blaze3d/platform/GlStateManager$BlendFuncState
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$b;	a	field_5045	capState	capState
-	f	I	b	field_5049	srcFactorRGB	srcFactorRGB
-	f	I	c	field_5048	dstFactorRGB	dstFactorRGB
-	f	I	d	field_5047	srcFactorAlpha	srcFactorAlpha
-	f	I	e	field_5046	dstFactorAlpha	dstFactorAlpha
-c	com/mojang/blaze3d/platform/GlStateManager$b	com/mojang/blaze3d/platform/GlStateManager$class_1018	com/mojang/blaze3d/platform/GlStateManager$CapabilityTracker	com/mojang/blaze3d/platform/GlStateManager$CapabilityTracker
-	f	I	a	field_5050	cap	cap
-	f	Z	b	field_5051	state	state
+	f	Ljava/lang/String;	a	field_33204	VANILLA	VANILLA_NAME
+c	com/mojang/blaze3d/platform/GlStateManager$a	com/mojang/blaze3d/platform/GlStateManager$class_1017	com/mojang/blaze3d/platform/GlStateManager$BlendFuncState	com/mojang/blaze3d/platform/GlStateManager$BlendState
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$b;	a	field_5045	capState	mode
+	f	I	b	field_5049	srcFactorRGB	srcRgb
+	f	I	c	field_5048	dstFactorRGB	dstRgb
+	f	I	d	field_5047	srcFactorAlpha	srcAlpha
+	f	I	e	field_5046	dstFactorAlpha	dstAlpha
+c	com/mojang/blaze3d/platform/GlStateManager$b	com/mojang/blaze3d/platform/GlStateManager$class_1018	com/mojang/blaze3d/platform/GlStateManager$CapabilityTracker	com/mojang/blaze3d/platform/GlStateManager$BooleanState
+	f	I	a	field_5050	cap	state
+	f	Z	b	field_5051	state	enabled
 	m	()V	a	method_4469	disable	disable
-	m	(Z)V	a	method_4470	setState	setState
+	m	(Z)V	a	method_4470	setState	setEnabled
 	m	()V	b	method_4471	enable	enable
-c	com/mojang/blaze3d/platform/GlStateManager$c	com/mojang/blaze3d/platform/GlStateManager$class_1021	com/mojang/blaze3d/platform/GlStateManager$LogicOpState	com/mojang/blaze3d/platform/GlStateManager$LogicOpState
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$b;	a	field_5058	capState	capState
+c	com/mojang/blaze3d/platform/GlStateManager$c	com/mojang/blaze3d/platform/GlStateManager$class_1021	com/mojang/blaze3d/platform/GlStateManager$LogicOpState	com/mojang/blaze3d/platform/GlStateManager$ColorLogicState
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$b;	a	field_5058	capState	enable
 	f	I	b	field_5059	op	op
 c	com/mojang/blaze3d/platform/GlStateManager$d	com/mojang/blaze3d/platform/GlStateManager$class_1022	com/mojang/blaze3d/platform/GlStateManager$ColorMask	com/mojang/blaze3d/platform/GlStateManager$ColorMask
 	f	Z	a	field_5063	red	red
 	f	Z	b	field_5062	green	green
 	f	Z	c	field_5061	blue	blue
 	f	Z	d	field_5060	alpha	alpha
-c	com/mojang/blaze3d/platform/GlStateManager$e	com/mojang/blaze3d/platform/GlStateManager$class_1025	com/mojang/blaze3d/platform/GlStateManager$CullFaceState	com/mojang/blaze3d/platform/GlStateManager$CullFaceState
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$b;	a	field_5072	capState	capState
+c	com/mojang/blaze3d/platform/GlStateManager$e	com/mojang/blaze3d/platform/GlStateManager$class_1025	com/mojang/blaze3d/platform/GlStateManager$CullFaceState	com/mojang/blaze3d/platform/GlStateManager$CullState
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$b;	a	field_5072	capState	enable
 	f	I	b	field_5073	mode	mode
-c	com/mojang/blaze3d/platform/GlStateManager$f	com/mojang/blaze3d/platform/GlStateManager$class_1026	com/mojang/blaze3d/platform/GlStateManager$DepthTestState	com/mojang/blaze3d/platform/GlStateManager$DepthTestState
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$b;	a	field_5074	capState	capState
+c	com/mojang/blaze3d/platform/GlStateManager$f	com/mojang/blaze3d/platform/GlStateManager$class_1026	com/mojang/blaze3d/platform/GlStateManager$DepthTestState	com/mojang/blaze3d/platform/GlStateManager$DepthState
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$b;	a	field_5074	capState	mode
 	f	Z	b	field_5076	mask	mask
 	f	I	c	field_5075	func	func
 c	com/mojang/blaze3d/platform/GlStateManager$g	com/mojang/blaze3d/platform/GlStateManager$class_1030	com/mojang/blaze3d/platform/GlStateManager$LogicOp	com/mojang/blaze3d/platform/GlStateManager$LogicOp
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	a	field_5120	field_5120	field_5120
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	b	field_5112	field_5112	field_5112
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	c	field_5117	field_5117	field_5117
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	d	field_5103	field_5103	field_5103
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	e	field_5118	field_5118	field_5118
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	f	field_5113	field_5113	field_5113
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	g	field_5119	field_5119	field_5119
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	h	field_5109	field_5109	field_5109
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	i	field_5114	field_5114	field_5114
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	j	field_5115	field_5115	field_5115
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	k	field_5104	field_5104	field_5104
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	l	field_5105	field_5105	field_5105
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	m	field_5116	field_5116	field_5116
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	n	field_5110	field_5110	field_5110
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	o	field_5107	field_5107	field_5107
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	p	field_5111	field_5111	field_5111
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	a	field_5120	field_5120	AND
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	b	field_5112	field_5112	AND_INVERTED
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	c	field_5117	field_5117	AND_REVERSE
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	d	field_5103	field_5103	CLEAR
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	e	field_5118	field_5118	COPY
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	f	field_5113	field_5113	COPY_INVERTED
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	g	field_5119	field_5119	EQUIV
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	h	field_5109	field_5109	INVERT
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	i	field_5114	field_5114	NAND
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	j	field_5115	field_5115	NOOP
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	k	field_5104	field_5104	NOR
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	l	field_5105	field_5105	OR
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	m	field_5116	field_5116	OR_INVERTED
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	n	field_5110	field_5110	OR_REVERSE
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	o	field_5107	field_5107	SET
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$g;	p	field_5111	field_5111	XOR
 	f	I	q	field_5108	value	value
-	f	[Lcom/mojang/blaze3d/platform/GlStateManager$g;	r	field_5106	field_5106	field_5106
-	m	()[Lcom/mojang/blaze3d/platform/GlStateManager$g;	a	method_36748	method_36748	method_36748
+	f	[Lcom/mojang/blaze3d/platform/GlStateManager$g;	r	field_5106	field_5106	$VALUES
+	m	()[Lcom/mojang/blaze3d/platform/GlStateManager$g;	a	method_36748	method_36748	$values
 c	com/mojang/blaze3d/platform/GlStateManager$h	com/mojang/blaze3d/platform/GlStateManager$class_1031	com/mojang/blaze3d/platform/GlStateManager$PolygonOffsetState	com/mojang/blaze3d/platform/GlStateManager$PolygonOffsetState
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$b;	a	field_5123	capFill	capFill
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$b;	b	field_5121	capLine	capLine
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$b;	a	field_5123	capFill	fill
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$b;	b	field_5121	capLine	line
 	f	F	c	field_5124	factor	factor
 	f	F	d	field_5122	units	units
-c	com/mojang/blaze3d/platform/GlStateManager$i	com/mojang/blaze3d/platform/GlStateManager$class_5518	com/mojang/blaze3d/platform/GlStateManager$ScissorTestState	com/mojang/blaze3d/platform/GlStateManager$ScissorTestState
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$b;	a	field_26840	capState	capState
-c	com/mojang/blaze3d/platform/GlStateManager$j	com/mojang/blaze3d/platform/GlStateManager$class_1034	com/mojang/blaze3d/platform/GlStateManager$StencilSubState	com/mojang/blaze3d/platform/GlStateManager$StencilSubState
+c	com/mojang/blaze3d/platform/GlStateManager$i	com/mojang/blaze3d/platform/GlStateManager$class_5518	com/mojang/blaze3d/platform/GlStateManager$ScissorTestState	com/mojang/blaze3d/platform/GlStateManager$ScissorState
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$b;	a	field_26840	capState	mode
+c	com/mojang/blaze3d/platform/GlStateManager$j	com/mojang/blaze3d/platform/GlStateManager$class_1034	com/mojang/blaze3d/platform/GlStateManager$StencilSubState	com/mojang/blaze3d/platform/GlStateManager$StencilFunc
 	f	I	a	field_5148	func	func
 	f	I	b	field_16203	ref	ref
 	f	I	c	field_5147	mask	mask
 c	com/mojang/blaze3d/platform/GlStateManager$k	com/mojang/blaze3d/platform/GlStateManager$class_1035	com/mojang/blaze3d/platform/GlStateManager$StencilState	com/mojang/blaze3d/platform/GlStateManager$StencilState
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$j;	a	field_5149	subState	subState
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$j;	a	field_5149	subState	func
 	f	I	b	field_5153	mask	mask
-	f	I	c	field_5152	sfail	sfail
-	f	I	d	field_5151	dpfail	dpfail
-	f	I	e	field_5150	dppass	dppass
-c	com/mojang/blaze3d/platform/GlStateManager$l	com/mojang/blaze3d/platform/GlStateManager$class_1039	com/mojang/blaze3d/platform/GlStateManager$Texture2DState	com/mojang/blaze3d/platform/GlStateManager$Texture2DState
-	f	I	a	field_5167	boundTexture	boundTexture
+	f	I	c	field_5152	sfail	fail
+	f	I	d	field_5151	dpfail	zfail
+	f	I	e	field_5150	dppass	zpass
+c	com/mojang/blaze3d/platform/GlStateManager$l	com/mojang/blaze3d/platform/GlStateManager$class_1039	com/mojang/blaze3d/platform/GlStateManager$Texture2DState	com/mojang/blaze3d/platform/GlStateManager$TextureState
+	f	I	a	field_5167	boundTexture	binding
 c	com/mojang/blaze3d/platform/GlStateManager$m	com/mojang/blaze3d/platform/GlStateManager$class_1040	com/mojang/blaze3d/platform/GlStateManager$Viewport	com/mojang/blaze3d/platform/GlStateManager$Viewport
-	f	Lcom/mojang/blaze3d/platform/GlStateManager$m;	a	field_5169	field_5169	field_5169
+	f	Lcom/mojang/blaze3d/platform/GlStateManager$m;	a	field_5169	field_5169	INSTANCE
 	f	I	b	field_5172	x	x
 	f	I	c	field_5171	y	y
 	f	I	d	field_5170	width	width
 	f	I	e	field_5168	height	height
-	f	[Lcom/mojang/blaze3d/platform/GlStateManager$m;	f	field_5173	field_5173	field_5173
-	m	()I	a	method_35330	getX	getX
-	m	()I	b	method_35331	getY	getY
-	m	()I	c	method_35332	getWidth	getWidth
-	m	()I	d	method_35333	getHeight	getHeight
-	m	()[Lcom/mojang/blaze3d/platform/GlStateManager$m;	e	method_36749	method_36749	method_36749
-c	com/mojang/blaze3d/platform/GlStateManager$DestFactor	com/mojang/blaze3d/platform/GlStateManager$class_4534	com/mojang/blaze3d/platform/GlStateManager$DstFactor	com/mojang/blaze3d/platform/GlStateManager$DstFactor
-c	com/mojang/blaze3d/platform/GlStateManager$SourceFactor	com/mojang/blaze3d/platform/GlStateManager$class_4535	com/mojang/blaze3d/platform/GlStateManager$SrcFactor	com/mojang/blaze3d/platform/GlStateManager$SrcFactor
-c	net/minecraft/util/profiling/jfr/event/NetworkSummaryEvent$a	net/minecraft/util/profiling/jfr/event/NetworkSummaryEvent$class_6778	net/minecraft/util/profiling/jfr/event/NetworkSummaryEvent$Names	net/minecraft/util/profiling/jfr/event/NetworkSummaryEvent$Names
+	f	[Lcom/mojang/blaze3d/platform/GlStateManager$m;	f	field_5173	field_5173	$VALUES
+	m	()I	a	method_35330	getX	x
+	m	()I	b	method_35331	getY	y
+	m	()I	c	method_35332	getWidth	width
+	m	()I	d	method_35333	getHeight	height
+	m	()[Lcom/mojang/blaze3d/platform/GlStateManager$m;	e	method_36749	method_36749	$values
+c	com/mojang/blaze3d/platform/GlStateManager$DestFactor	com/mojang/blaze3d/platform/GlStateManager$class_4534	com/mojang/blaze3d/platform/GlStateManager$DstFactor	com/mojang/blaze3d/platform/GlStateManager$DestFactor
+c	com/mojang/blaze3d/platform/GlStateManager$SourceFactor	com/mojang/blaze3d/platform/GlStateManager$class_4535	com/mojang/blaze3d/platform/GlStateManager$SrcFactor	com/mojang/blaze3d/platform/GlStateManager$SourceFactor
+c	net/minecraft/util/profiling/jfr/event/NetworkSummaryEvent$a	net/minecraft/util/profiling/jfr/event/NetworkSummaryEvent$class_6778	net/minecraft/util/profiling/jfr/event/NetworkSummaryEvent$Names	net/minecraft/util/profiling/jfr/event/NetworkSummaryEvent$Fields
 	f	Ljava/lang/String;	a	field_35642	REMOTE_ADDRESS	REMOTE_ADDRESS
 	f	Ljava/lang/String;	b	field_35643	SENT_BYTES	SENT_BYTES
 	f	Ljava/lang/String;	c	field_35644	RECEIVED_BYTES	RECEIVED_BYTES
 	f	Ljava/lang/String;	d	field_35645	SENT_PACKETS	SENT_PACKETS
 	f	Ljava/lang/String;	e	field_35646	RECEIVED_PACKETS	RECEIVED_PACKETS
-c	net/minecraft/util/profiling/jfr/event/NetworkSummaryEvent$b	net/minecraft/util/profiling/jfr/event/NetworkSummaryEvent$class_6779	net/minecraft/util/profiling/jfr/event/NetworkSummaryEvent$Recorder	net/minecraft/util/profiling/jfr/event/NetworkSummaryEvent$Recorder
+c	net/minecraft/util/profiling/jfr/event/NetworkSummaryEvent$b	net/minecraft/util/profiling/jfr/event/NetworkSummaryEvent$class_6779	net/minecraft/util/profiling/jfr/event/NetworkSummaryEvent$Recorder	net/minecraft/util/profiling/jfr/event/NetworkSummaryEvent$SumAggregation
 	f	Ljava/util/concurrent/atomic/AtomicLong;	a	field_35647	sentBytes	sentBytes
 	f	Ljava/util/concurrent/atomic/AtomicInteger;	b	field_35648	sentPackets	sentPackets
 	f	Ljava/util/concurrent/atomic/AtomicLong;	c	field_35649	receivedBytes	receivedBytes
 	f	Ljava/util/concurrent/atomic/AtomicInteger;	d	field_35650	receivedPackets	receivedPackets
 	f	Lnet/minecraft/util/profiling/jfr/event/NetworkSummaryEvent;	e	field_35651	event	event
-	m	()V	a	method_39494	commit	commit
-	m	(I)V	a	method_39495	addSentPacket	addSentPacket
-	m	(I)V	b	method_39496	addReceivedPacket	addReceivedPacket
-c	net/minecraft/util/profiling/jfr/event/ServerTickTimeEvent$a	net/minecraft/util/profiling/jfr/event/ServerTickTimeEvent$class_6601	net/minecraft/util/profiling/jfr/event/ServerTickTimeEvent$Names	net/minecraft/util/profiling/jfr/event/ServerTickTimeEvent$Names
+	m	()V	a	method_39494	commit	commitEvent
+	m	(I)V	a	method_39495	addSentPacket	trackSentPacket
+	m	(I)V	b	method_39496	addReceivedPacket	trackReceivedPacket
+c	net/minecraft/util/profiling/jfr/event/ServerTickTimeEvent$a	net/minecraft/util/profiling/jfr/event/ServerTickTimeEvent$class_6601	net/minecraft/util/profiling/jfr/event/ServerTickTimeEvent$Names	net/minecraft/util/profiling/jfr/event/ServerTickTimeEvent$Fields
 	f	Ljava/lang/String;	a	field_34854	AVERAGE_TICK_DURATION	AVERAGE_TICK_DURATION
-c	net/minecraft/util/profiling/jfr/event/ChunkGenerationEvent$a	net/minecraft/util/profiling/jfr/event/ChunkGenerationEvent$class_6602	net/minecraft/util/profiling/jfr/event/ChunkGenerationEvent$Names	net/minecraft/util/profiling/jfr/event/ChunkGenerationEvent$Names
+c	net/minecraft/util/profiling/jfr/event/ChunkGenerationEvent$a	net/minecraft/util/profiling/jfr/event/ChunkGenerationEvent$class_6602	net/minecraft/util/profiling/jfr/event/ChunkGenerationEvent$Names	net/minecraft/util/profiling/jfr/event/ChunkGenerationEvent$Fields
 	f	Ljava/lang/String;	a	field_34855	WORLD_POS_X	WORLD_POS_X
 	f	Ljava/lang/String;	b	field_34856	WORLD_POS_Z	WORLD_POS_Z
 	f	Ljava/lang/String;	c	field_34857	CHUNK_POS_X	CHUNK_POS_X
@@ -87225,5 +87225,5 @@ c	com/mojang/blaze3d/platform/GLX	com/mojang/blaze3d/platform/GLX	com/mojang/bla
 c	com/mojang/blaze3d/platform/TextureUtil	com/mojang/blaze3d/platform/TextureUtil	com/mojang/blaze3d/platform/TextureUtil	com/mojang/blaze3d/platform/TextureUtil
 c	net/minecraft/util/profiling/jfr/event/ChunkGenerationEvent	net/minecraft/util/profiling/jfr/event/ChunkGenerationEvent	net/minecraft/util/profiling/jfr/event/ChunkGenerationEvent	net/minecraft/util/profiling/jfr/event/ChunkGenerationEvent
 c	com/mojang/blaze3d/platform/GlStateManager	com/mojang/blaze3d/platform/GlStateManager	com/mojang/blaze3d/platform/GlStateManager	com/mojang/blaze3d/platform/GlStateManager
-	m	(II)Ljava/nio/ByteBuffer;	_glMapBuffer	_glMapBuffer	mapBuffer	mapBuffer
+	m	(II)Ljava/nio/ByteBuffer;	_glMapBuffer	_glMapBuffer	mapBuffer	_glMapBuffer
 c	com/mojang/blaze3d/systems/RenderSystem	com/mojang/blaze3d/systems/RenderSystem	com/mojang/blaze3d/systems/RenderSystem	com/mojang/blaze3d/systems/RenderSystem

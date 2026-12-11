@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.149'
 }
 
-version = '1.5.19'
+version = '1.5.21'
 group = 'net.donila'
 
 base {
@@ -92,7 +92,7 @@ def fixedGame = layout.buildDirectory.file('remapped/mcfriend-fixed.jar')
 tasks.register('remapGame', JavaExec) {
     classpath = configurations.tinyRemapper
     mainClass = 'net.fabricmc.tinyremapper.Main'
-    inputs.file file('tools/mcfriend-1.5.19-named.jar')
+    inputs.file file('tools/mcfriend-1.5.21-named.jar')
     inputs.file file('tools/yarn-to-mojang.tiny')
     inputs.file file('tools/minecraft-named-stubs-1.21.1.jar')
     outputs.file remappedGame
@@ -100,7 +100,7 @@ tasks.register('remapGame', JavaExec) {
     // Classpath обязателен: без него tiny-remapper переименовывает только классы,
     // а поля и методы остаются в именах Yarn.
     args = [
-        file('tools/mcfriend-1.5.19-named.jar').absolutePath,
+        file('tools/mcfriend-1.5.21-named.jar').absolutePath,
         remappedGame.get().asFile.absolutePath,
         file('tools/yarn-to-mojang.tiny').absolutePath,
         'named', 'mojang',
@@ -137,6 +137,24 @@ tasks.named('processResources') {
     dependsOn tasks.named('fixRefs')
 }
 
+// Заглушки Fabric API (src/net/fabricmc/**) переносятся в свой пакет прямо в
+// готовом JAR: иначе с Sinytra Connector два модуля экспортируют один пакет
+// net.fabricmc.* и игра падает при запуске (issue #9).
+tasks.register('compileRelocateFabric', JavaCompile) {
+    source = fileTree('tools') { include 'RelocateFabric.java' }
+    classpath = configurations.asmTools
+    destinationDirectory = layout.buildDirectory.dir('tools/relocate')
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+tasks.register('relocateFabric', JavaExec) {
+    dependsOn tasks.named('compileRelocateFabric')
+    classpath = files(layout.buildDirectory.dir('tools/relocate')) + configurations.asmTools
+    mainClass = 'RelocateFabric'
+    args = [tasks.named('jar').get().archiveFile.get().asFile.absolutePath]
+}
+
 tasks.named('compileJava') {
     dependsOn tasks.named('fixRefs')
 }
@@ -147,4 +165,5 @@ tasks.named('jar') {
         exclude 'fabric.mod.json', 'mcfriend.mixins.json', 'mcfriend.client.mixins.json', 'LICENSE_mcfriend'
     }
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    finalizedBy tasks.named('relocateFabric')
 }

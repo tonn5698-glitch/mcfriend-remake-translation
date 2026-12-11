@@ -177,13 +177,20 @@ public final class BoryaBed {
                 if (BoryaBed.заметилПропажу(who, this.где, this.целаВидел)) {
                     this.потерял(who, СЛОМАЛИ, "сломали");
                 }
+            } else if (this.уступитьДругому(мир, who)) {
+                this.потерял(who, null, "это кровать другого Бори");
             } else if (!(this.назначена || дом != null && BoryaBed.вДоме(дом, this.где))) {
                 this.потерял(who, null, "она не в главном доме");
             } else if (!this.назначена && BoryaBed.кроватейВДоме(мир, дом) < 2) {
                 this.потерял(who, null, "кровать в доме одна — твоя");
             }
         }
-        if (this.где == null && дом != null && (новая = BoryaBed.выбрать(мир, дом, игроков)) != null) {
+        // Чужие кровати — и игроков, и других Борь. Раньше двое Борь в одном
+        // доме выбирали одну и ту же кровать (ближнюю к твоей), и второй,
+        // найдя её занятой первым, оставался без места на ночь.
+        Set<BlockPos> занятые = new java.util.HashSet<BlockPos>(игроков);
+        занятые.addAll(BoryaBed.кроватиДругихБорь(мир, who));
+        if (this.где == null && дом != null && (новая = BoryaBed.выбрать(мир, дом, занятые)) != null) {
             this.где = новая;
             this.назначена = false;
             this.новуюСказать = true;
@@ -191,6 +198,39 @@ public final class BoryaBed {
             McFriend.LOGGER.info("Боря: моя кровать — {} (твоя вторая в доме)", новая.toShortString());
             BoryaBed.записать(who, МОЯ, "вторая в доме");
         }
+    }
+
+    /** Кровати остальных Борь в этом мире (у каждого Бори своя). */
+    public static Set<BlockPos> кроватиДругихБорь(ServerWorld мир, BoryaEntity who) {
+        Set<BlockPos> чужие = new java.util.HashSet<BlockPos>();
+        for (BoryaEntity другой : мир.getEntitiesByType(net.donila.friend.entity.ModEntities.BORYA, LivingEntity::isAlive)) {
+            if (другой == who || другой.кровать().где() == null) {
+                continue;
+            }
+            чужие.add(другой.кровать().где());
+        }
+        return чужие;
+    }
+
+    /**
+     * Эту же кровать считает своей другой Боря — кому-то из двоих надо уйти.
+     * Остаётся тот, кому её назначили, при равенстве — с меньшим UUID
+     * (чтобы оба Бори решили одинаково и не уступали друг другу по кругу).
+     */
+    private boolean уступитьДругому(ServerWorld мир, BoryaEntity who) {
+        for (BoryaEntity другой : мир.getEntitiesByType(net.donila.friend.entity.ModEntities.BORYA, LivingEntity::isAlive)) {
+            if (другой == who || !this.где.equals(другой.кровать().где())) {
+                continue;
+            }
+            boolean егоНазначена = другой.кровать().назначена();
+            if (this.назначена != егоНазначена) {
+                return егоНазначена;
+            }
+            if (who.getUuid().compareTo(другой.getUuid()) > 0) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static boolean заметилПропажу(BoryaEntity who, BlockPos где, long целаВидел) {

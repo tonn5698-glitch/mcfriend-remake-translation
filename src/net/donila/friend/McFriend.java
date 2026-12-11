@@ -239,6 +239,8 @@ implements ModInitializer {
         if (client && Settings.get().panelOpen) {
             Panel.start(true);
         }
+        // Последним: копирует уже зарегистрированные русские команды.
+        net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback.EVENT.register((dispatcher, registry, environment) -> net.donila.friend.talk.КомандыEn.зеркала(dispatcher));
         LOGGER.info("Мод готов: environment={}", client ? "client" : "server");
     }
 

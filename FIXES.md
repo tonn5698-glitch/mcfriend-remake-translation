@@ -3,6 +3,77 @@
 Правки внесены в декомпилированные исходники в `src/` (пакет `net.donila.friend`).
 Ниже — по каждой жалобе.
 
+## 1.5.21 — PR #37–#39 друга: шахта двух хозяев, колесо, /боря очнись
+
+- Опыт шахты/боя из событий добычи и боя уходил в общий профиль, а не в профиль
+  хозяина Бори (issue #37). У каждого хозяина свои очки навыков — опыт теперь
+  начисляется владельцу.
+- Заказ добычи в узком туннеле: мешок и заказ не открывались, клавиша `e`
+  закрывала заказ; Боря бегал между отложенным блоком жилы и остальными.
+- Заказ брёвен оставлял висящие в воздухе деревья.
+- В центре колеса — вопрос Бори, когда он ждёт ответа; команда `/боря вопрос`
+  (`/borya ask`) для проверки колеса.
+- Английские команды (`talk/КомандыEn.java`) и перевод «что делает» в окне Бори.
+- `/боря очнись` без читов — работает для своего Бори (issue #36).
+- NeoForge: заглушки Fabric API — в свой пакет (issue #9).
+
+## 1.5.20 — NeoForge/Forge: вернуть миксины, окно Бори и клиентские команды
+
+Жалоба: issue #32 (лог NeoForge 1.5.19): окно Бори по `H` не открывается,
+в меню нет Бори, `/ии` падает, «миксы» не работают.
+
+### #32 — в портах не был подключён главный набор миксинов
+
+`neoforge.mods.toml` и `mods.toml` объявляли только собственный и клиентский
+наборы, а `mcfriend.mixins.json` (дружба, спавн, голоса мобов, окно Бори,
+`SynchedEntityDataAccess`) не подключался вообще. В логе это давало 1325
+`ClassCastException: SynchedEntityData cannot be cast to SynchedEntityDataAccess`
+и пустое окно Бори.
+
+- `neoforge/src/main/resources/META-INF/neoforge.mods.toml`,
+  `forge/src/main/resources/META-INF/mods.toml`: подключён `mcfriend.mixins.json`
+  (в Forge — ещё и `mcfriend.client.mixins.json`).
+- `forge/build.gradle`: конфиги миксинов кладутся в JAR из `../assets`
+  (`processResources`), иначе Forge их не находит.
+- Проверено запуском `./gradlew -p neoforge runServer`: сервер стартует,
+  ни одного `InvalidInjection`/`was not found` в логе.
+
+### #32 — клиентские команды `/ии`, `/отметка`, `/показать_навыки`
+
+Fabric-событие `ClientCommandRegistrationCallback.EVENT` на портах никто не
+вызывал, а заглушка `FabricClientCommandSource` была пустым интерфейсом —
+команды не регистрировались и падали бы с `NoSuchMethodError`.
+
+- `neoforge/.../FabricClientCommandSource.java`, `forge/.../FabricClientCommandSource.java`:
+  добавлены `sendFeedback(Component)` и `getClient()`.
+- `neoforge/.../ClientBridge.java`, `forge/.../ClientBridge.java`: слушатель
+  `RegisterClientCommandsEvent` проигрывает Fabric-событие в отдельный
+  диспетчер и ставит в диспетчер загрузчика тонкие переадресаторы по корневым
+  командам мода (`ии`, `отметка`, `показать_навыки`).
+
+### #32 — Forge: `Event` был интерфейсом
+
+Байткод мода вызывает `Event.register` через `invokevirtual`, а заглушка
+Forge объявляла `Event` интерфейсом — при первой же подписке
+`IncompatibleClassChangeError`.
+
+- `forge/.../fabric/api/event/Event.java`: `Event` теперь класс (как в
+  NeoForge), добавлен `invokers()` для ручного проигрывания событий.
+
+### #32 — Forge: миксины оставались в Yarn-именах
+
+`forge/tools/make_full_tiny.py` не матчил необфусцированные классы Mojang
+(в регулярке не было `/` и точек), поэтому члены таких классов оставались
+Yarn-именами (`MinecraftServer.loadWorld` вместо `loadLevel`), а у
+`remapGame` не было classpath. Миксины в Forge-JAR не нашли бы цели.
+
+- `forge/tools/make_full_tiny.py`: регулярка классов допускает `/` и `.`,
+  владелец нормализуется в `a/b/C`.
+- `forge/build.gradle`: `remapGame` получает classpath
+  (`neoforge/tools/minecraft-named-stubs-1.21.1.jar`).
+- `forge/tools/yarn-to-mojang-full.tiny`, `member-map.json` перегенерированы:
+  «промахов» стало 33 вместо 493, аннотации миксинов Forge совпадают с NeoForge.
+
 ## 1.5.19 — свой AI-провайдер, рыбалка, окно навыков, чистка репозитория
 
 Жалобы: issues #25, #26, #27, #28, #29, #30, #31.

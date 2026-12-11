@@ -1,17 +1,29 @@
 package net.fabricmc.fabric.api.event;
 
 import java.util.List;
-import java.util.function.Consumer;
 
-/** A Fabric-style event that simply appends listeners to a queue. */
-public interface Event<T> {
-    void register(T listener);
+/**
+ * Fabric-style event. Должен быть КЛАССОМ: скомпилированный код вызывает
+ * {@code register} через invokevirtual, и интерфейс здесь даёт
+ * IncompatibleClassChangeError при загрузке мода.
+ */
+public class Event<T> {
+    private final List<T> listeners;
 
-    final class Impl<T> implements Event<T> {
-        private final List<T> listeners;
-        public Impl(List<T> listeners) { this.listeners = listeners; }
-        @Override public void register(T listener) { listeners.add(listener); }
+    public Event(List<T> listeners) {
+        this.listeners = listeners;
     }
 
-    static <T> Event<T> of(List<T> listeners) { return new Impl<>(listeners); }
+    public void register(T listener) {
+        this.listeners.add(listener);
+    }
+
+    /** Все подписчики — нужны мосту, чтобы проиграть событие вручную. */
+    public List<T> invokers() {
+        return this.listeners;
+    }
+
+    public static <T> Event<T> of(List<T> listeners) {
+        return new Event<T>(listeners);
+    }
 }

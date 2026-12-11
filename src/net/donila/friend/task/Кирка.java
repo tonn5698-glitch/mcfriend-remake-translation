@@ -130,7 +130,9 @@ public final class Кирка {
     private boolean сказалНетВторой;
 
     static PlayerEntity ты(ServerWorld мир, BoryaEntity who, double ближе) {
-        return мир.getClosestPlayer(who.getX(), who.getY(), who.getZ(), ближе, кто -> EntityPredicates.EXCEPT_SPECTATOR.test(кто) && кто.isAlive());
+        // Раньше — просто ближайший игрок: учёба кирке, окно шахты и надпись
+        // «научился» могли уйти чужому игроку. Теперь — хозяин (ownerOnly).
+        return who.свойРядом(ближе);
     }
 
     static boolean вместе(ServerWorld мир, BoryaEntity who, PlayerEntity ты) {
@@ -216,9 +218,14 @@ public final class Кирка {
             }
             boolean руда = Кирка.рудаЛюбая(что);
             for (BoryaEntity боря : сервер.getNonSpectatingEntities(BoryaEntity.class, ты.getBoundingBox().expand(24.0))) {
-                боря.кирка().тыСломалБлок(сервер, где);
-                if (!руда) continue;
-                боря.кирка().тыДобыл(сервер, боря, ты, где, что);
+                // Событие приходит вне тика Бори — опыт и уроки кирки пишем
+                // в профиль его хозяина, а не в общий.
+                net.donila.friend.skills.WorldSkills.заХозяина(боря.хозяин(), () -> {
+                    боря.кирка().тыСломалБлок(сервер, где);
+                    if (руда) {
+                        боря.кирка().тыДобыл(сервер, боря, ты, где, что);
+                    }
+                });
             }
         });
     }
@@ -230,6 +237,10 @@ public final class Кирка {
     void тыДобыл(ServerWorld мир, BoryaEntity who, PlayerEntity ты, BlockPos где, BlockState что) {
         ПодЗемлёй.Руда какая;
         if (!Кирка.вместе(мир, who, ты)) {
+            return;
+        }
+        // Чужой игрок, копающий рядом, не качает чужого Борю.
+        if (net.donila.friend.mind.Settings.get().ownerOnly && !who.мой(ты)) {
             return;
         }
         if (!MineProgress.взят(ЖЕЛЕЗНАЯ)) {
@@ -790,15 +801,26 @@ public final class Кирка {
         }
         PlayerEntity ты = Кирка.ты(мир, who, 64.0);
         Vec3d глаза = who.getEyePos();
-        BlockPos лучшая = null;
-        double ближе = Double.MAX_VALUE;
-        for (BlockPos б : this.жила.блоки) {
-            double д = Vec3d.ofCenter((Vec3i)б).squaredDistanceTo(глаза);
-            if (д >= ближе || !Кирка.рудаЛи(мир, б, this.жила.какая) || !Кирка.открыт(мир, б) || this.неТрогать.containsKey(б) || Кирка.подТобой(ты, б) || Placed.of(мир).есть(б) || Кирка.лаваУ(мир, who, б) != null || Кирка.водаУ(мир, б) || this.отложен(б)) continue;
-            лучшая = б;
-            ближе = д;
+        // Отложенные блоки — только когда остальная жила кончилась, и не
+        // больше ОТЛОЖИТЬ_РАЗ раз. Раньше отложенный блок снова становился
+        // целью после каждого добытого: Боря бегал туда-сюда — «добыл
+        // один, вернулся к недостижимому, ушёл, добыл один…».
+        for (int проход = 0; проход < 2; ++проход) {
+            BlockPos лучшая = null;
+            double ближе = Double.MAX_VALUE;
+            for (BlockPos б : this.жила.блоки) {
+                double д = Vec3d.ofCenter((Vec3i)б).squaredDistanceTo(глаза);
+                Integer раз = this.отложены.get(б);
+                if (раз != null && (проход == 0 || раз >= ОТЛОЖИТЬ_РАЗ)) continue;
+                if (д >= ближе || !Кирка.рудаЛи(мир, б, this.жила.какая) || !Кирка.открыт(мир, б) || this.неТрогать.containsKey(б) || Кирка.подТобой(ты, б) || Placed.of(мир).есть(б) || Кирка.лаваУ(мир, who, б) != null || Кирка.водаУ(мир, б)) continue;
+                лучшая = б;
+                ближе = д;
+            }
+            if (лучшая != null) {
+                return лучшая;
+            }
         }
-        return лучшая;
+        return null;
     }
 
     int осталось(ServerWorld мир) {
@@ -864,15 +886,13 @@ public final class Кирка {
         }
     }
 
+    /** Сколько раз блок жилы можно отложить, прежде чем бросить его до конца жилы. */
+    private static final int ОТЛОЖИТЬ_РАЗ = 2;
+
     void отложить(BlockPos б) {
         if (this.жила != null) {
-            this.отложены.put(б.toImmutable(), this.жила.добыто);
+            this.отложены.merge(б.toImmutable(), 1, Integer::sum);
         }
-    }
-
-    private boolean отложен(BlockPos б) {
-        Integer было = this.отложены.get(б);
-        return было != null && this.жила != null && было >= this.жила.добыто;
     }
 
     static BlockPos помеха(ServerWorld мир, BoryaEntity who, BlockPos б) {

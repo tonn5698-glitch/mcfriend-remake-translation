@@ -110,6 +110,25 @@ public final class ЗаказДобычиScreen extends HandledScreen<Заказ
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
+    /**
+     * Раньше буква «e» (клавиша инвентаря) закрывала окно прямо во время
+     * ввода в поле: «stone», «coal_ore» дописать было нельзя. Пока поле в
+     * фокусе, клавиши — его; Esc по-прежнему закрывает окно.
+     */
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE) {
+            return super.keyPressed(keyCode, scanCode, modifiers);
+        }
+        for (TextFieldWidget поле : new TextFieldWidget[]{this.блокПоле, this.число}) {
+            if (поле != null && поле.isFocused()) {
+                поле.keyPressed(keyCode, scanCode, modifiers);
+                return true;
+            }
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
     @Override
     public boolean shouldPause() {
         return false;

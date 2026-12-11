@@ -11,7 +11,7 @@ root = Path('.')
 out = Path('release/mcfriend-src.zip')
 out.parent.mkdir(exist_ok=True)
 
-include_dirs = ['src', 'src-intermediary', 'assets', 'tools', 'gradle', '.opencode']
+include_dirs = ['src', 'assets', 'tools', 'gradle', '.opencode']
 include_files = [
     'build.gradle', 'settings.gradle', 'gradle.properties', 'gradlew', 'remap.sh',
     'make_release.sh', 'make_source_zip.sh', 'make_universal_release.sh', 'prepare_publish.sh',

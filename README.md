@@ -1,78 +1,90 @@
-# Borya — a cat companion for Minecraft
+# Borya — Bản dịch tiếng Việt
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-3C8D2F?logo=minecraft&logoColor=white)](https://www.minecraft.net)
 [![Fabric](https://img.shields.io/badge/loader-Fabric-DBD0B4?logo=fabric)](https://fabricmc.net)
 [![NeoForge](https://img.shields.io/badge/loader-NeoForge-F16436)](https://neoforged.net)
 [![Forge](https://img.shields.io/badge/loader-Forge-DEA15E)](https://files.minecraftforge.net)
 [![Java](https://img.shields.io/badge/Java-21-E76F00?logo=openjdk&logoColor=white)](https://adoptium.net)
-[![Version](https://img.shields.io/badge/version-1.5.19-blue)](https://github.com/tonn5698-glitch/mcfriend-remake-translation/releases)
+[![Version](https://img.shields.io/badge/version-1.5.21-blue)](https://github.com/tonn5698-glitch/mcfriend-remake-translation/releases)
 [![Build](https://github.com/tonn5698-glitch/mcfriend-remake-translation/actions/workflows/multiloader-release.yml/badge.svg)](https://github.com/tonn5698-glitch/mcfriend-remake-translation/actions/workflows/multiloader-release.yml)
-[![Languages](https://img.shields.io/badge/languages-RU%20%7C%20EN%20%7C%20VI-informational)](#languages)
-[![License](https://img.shields.io/badge/license-All%20Rights%20Reserved%20(community%20port%20allowed)-lightgrey)](LICENSE)
+[![Languages](https://img.shields.io/badge/languages-VI%20%7C%20EN%20%7C%20RU-informational)](#ngôn-ngữ)
+[![Status](https://img.shields.io/badge/translation-in%20review-orange)](#trạng-thái-bản-dịch)
 [![Telegram](https://img.shields.io/badge/chat-Telegram-26A5E4?logo=telegram&logoColor=white)](https://t.me/+JkIBeXW3-i02MGVi)
 
-> Bản tiếng Nga: [README.ru.md](README.ru.md) · English version: [README.en.md](README.en.md)
+Đây là **fork bản dịch tiếng Việt** của mod Borya (mèo đồng hành cho Minecraft).
+Mọi thay đổi so với bản gốc tập trung vào: lời thoại, giao diện và menu tiếng Việt,
+cách chọn ngôn ngữ trong game, và các sửa lỗi phát sinh khi dịch.
 
-Borya (Боря) is a cat companion mod. He follows you, learns from you, talks,
-digs, builds, chops trees, fishes, sleeps in a bed and fights mobs while
-developing skill trees. Originally made by **DoNila**; this repository is a
-community reverse-engineering, cleanup, localization and porting effort.
+> English: [README.en.md](README.en.md) · Русский: [README.ru.md](README.ru.md)
 
-## Features
+## Trạng thái bản dịch
 
-- **Companion** — follows you, comes when called, sleeps in a bed, gets fed and
-  tired, and can be recalled with his inventory preserved.
-- **Chat & voice** — built-in dialogue, plus an optional OpenAI-compatible model.
-  The AI is **off by default**; the owner sets the endpoint, model and API key in
-  `config/mcfriend.json`.
-- **Skill trees** (`K`) — branches for combat, mining, building, animal husbandry,
-  gardening and friendship. Each owner has their own skill points.
-- **Mining orders** — Shift + right-click Borya, pick a block, and he mines it
-  within 48 blocks and stores the drops in his bag.
-- **Building** — `/build farm`, `/build house`, `/build trade`, with a
-  "Self-mining" branch so he can gather materials on his own.
-- **Fishing, tree chopping** and tool/armor use that follows his skills.
-- **Wheel menu** (`R`) — quick orders such as "Follow me", "Get some wood",
-  "Go to the mine", "Ask…".
-- **Owner-only mode** — the `ownerOnly` setting limits gaze, unloading and some
-  commands to the owner.
-- **Languages** — Russian, English and Vietnamese. The interface and Borya's
-  dialogue switch with the language picker in the `K` window, or with
-  `/mcfriend lang vi|ru` on a server.
-
-## Languages
-
-| Language | Dialogue | Interface |
-|---|---|---|
-| Русский | `assets/mcfriend/lines/` | ✅ |
-| English | `assets/mcfriend/lines_en/` | ✅ |
-| Tiếng Việt | `assets/mcfriend/lines_vi/` (483 files) | ✅ (dialogue under review) |
-
-If a translated dialogue file is missing, the Russian original is used.
-
-## Install
-
-1. Install Minecraft 1.21.1 with **Fabric Loader** (≥ 0.16) and **Fabric API**.
-2. Download the jar from the
-   [Releases](https://github.com/tonn5698-glitch/mcfriend-remake-translation/releases)
-   page, or build it (below).
-3. Put the jar in `mods/`. Do not keep two copies of the mod (same mod id).
-
-NeoForge and Forge builds are produced by the multi-loader workflow; the
-experimental 1.16.5 port lives in `mc1165/`.
-
-## Configuration
-
-`config/mcfriend.json` is created on first start. Useful fields:
-
-| Field | Meaning |
+| Phần | Trạng thái |
 |---|---|
-| `language` | `ru`, `en` or `vi` |
-| `boryaAi` | `true` to use the AI model (default `false`) |
-| `url`, `model`, `apiKey` | your OpenAI-compatible endpoint (never committed) |
-| `ownerOnly` | restrict gaze, unloading and commands to the owner |
+| Lời thoại Borya (`lines_vi/`, 483 file) | ✅ Đã dịch hết, đang được rà soát lại |
+| Menu chọn ngôn ngữ (nút `choose` trong menu `K`) | ✅ Bố cục theo mockup, còn kiểm tra trong game |
+| Menu R (câu trả lời của Borya) | ✅ Qua `WheelText`, đổi ngôn ngữ ngay khi server đọc config |
+| Cửa sổ Borya, tooltip, thông báo chat | ✅ Qua `GuiLanguage` / lang key |
+| Nhãn GUI còn lại (một số màn hình Mine/Fight) | ⏳ Đang rà soát |
+| Log console, màn hình debug | ➖ Không dịch (chỉ dành cho nhà phát triển) |
 
-Commands: `/mcfriend lang vi|ru` (dedicated servers and integrated servers).
+Các định danh nội bộ như `лук`, `скелеты`, `тряска` là **khóa lưu tiến độ và âm thanh**,
+không hiển thị cho người chơi nên giữ nguyên để không làm mất dữ liệu đã lưu.
+
+## Ngôn ngữ
+
+| Ngôn ngữ | Lời thoại | Giao diện |
+|---|---|---|
+| Tiếng Việt | `assets/mcfriend/lines_vi/` | ✅ |
+| English | `assets/mcfriend/lines_en/` | ✅ |
+| Русский | `assets/mcfriend/lines/` (gốc) | ✅ |
+
+Nếu một file lời thoại chưa có bản dịch, mod dùng bản tiếng Nga gốc.
+
+## Cách bật tiếng Việt
+
+- **Trong game:** mở menu `K` (kỹ năng của Borya), bấm nút **choose** (góc dưới phải),
+  chọn cờ Việt Nam. Lựa chọn được gửi lên server và áp dụng ngay.
+- **Trên server:** chủ server đặt `"language": "vi"` trong `config/mcfriend.json`,
+  hoặc dùng lệnh `/mcfriend lang vi` (rồi `/mcfriend lang ru` để quay lại).
+
+## Cài đặt
+
+1. Cài Minecraft 1.21.1 với **Fabric Loader** (≥ 0.16) và **Fabric API**.
+2. Tải jar từ trang [Releases](https://github.com/tonn5698-glitch/mcfriend-remake-translation/releases)
+   (file `mcfriend-<phiên bản>-vi.jar`).
+3. Đặt jar vào `mods/`. **Không** để hai bản mod cùng mod id trong một thư mục.
+
+Bản NeoForge và Forge được tạo bởi workflow `multiloader-release.yml`.
+
+## Cấu hình liên quan đến bản dịch
+
+`config/mcfriend.json` (tạo khi chạy lần đầu):
+
+| Trường | Ý nghĩa |
+|---|---|
+| `language` | `vi`, `en` hoặc `ru` |
+| `boryaAi` | `true` để bật chat AI (mặc định `false`) |
+| `url`, `model`, `apiKey` | endpoint kiểu OpenAI do bạn tự cấu hình — không có key nào trong mã nguồn |
+
+## Đóng góp bản dịch
+
+Lời thoại được sinh từ file trung gian để tránh sai cú pháp:
+
+1. Sửa bản nháp trong `translation/new/*.json` (khóa `L<số dòng>` trùng với số dòng trong `lines/*.md`).
+2. Chạy `python3 translation/build_vi.py` — script kiểm tra số dòng và tag rồi ghi vào `lines_vi/`.
+3. Quy tắc bắt buộc khi dịch:
+   - **Không đổi tag** trong `[...]` (ví dụ `[тебе]`, `[взгляд радость]`, `[голос спокойно]`, `[впервые]`).
+   - **Không thêm dấu `(`** vào dòng có số: mod bỏ qua dòng đó.
+   - Giữ nguyên tiêu đề `# ...` và các dòng chỉ thị (`приоритет`, `взгляд`, `голос`, `группа`).
+   - Xưng hô: Borya nói "mình", gọi người chơi là "bạn"; câu viết IN HOA giữ "TÔI".
+
+Chi tiết chung về đóng góp: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
+
+## Đồng bộ với bản gốc
+
+Fork này theo dõi nhánh `master` của [Serj-Kir/mcfriend-remake](https://github.com/Serj-Kir/mcfriend-remake)
+(remote `upstream`). Các thay đổi của bản gốc được merge vào, phần bản dịch được giữ lại khi xung đột.
 
 ## Build
 
@@ -80,33 +92,11 @@ Commands: `/mcfriend lang vi|ru` (dedicated servers and integrated servers).
 ./gradlew build
 ```
 
-Requires **Java 21**. Output: `build/libs/mcfriend-<version>.jar`.
-The build uses UTF-8 (`options.encoding` / `-Dfile.encoding`).
+Yêu cầu **Java 21**. Jar nằm ở `build/libs/mcfriend-<phiên bản>.jar`.
+Build dùng UTF-8 (cần đặt `LANG=C.UTF-8` nếu tên file có chữ không phải ASCII).
 
-## Changelog (since 1.5.6)
+## Giấy phép và ghi công
 
-| Version | Highlights |
-|---|---|
-| 1.5.19 | Own AI provider settings, fishing, skill window, repository cleanup, Vietnamese localization |
-| 1.5.18 | Recall Borya, stop a trip, English dialogue, order mining |
-| 1.5.17 | Per-owner skill points |
-| 1.5.16 | `ownerOnly` setting, gaze and unload limited to the owner |
-| 1.5.15 | "Build route" no longer cancels chopping and mining |
-| 1.5.14 | Long-distance routes only; eats when satiety drops below 3 |
-| 1.5.13 | Mace with wind gust, water and swimming, flowers and gifts |
-| 1.5.12 | Borya no longer stands still when a grove is unreachable |
-| 1.5.11 | Armor slots check the skill |
-| 1.5.10 | Dialogue tone matched to the original; "purr" voice |
-| 1.5.9 | Crash fix on startup; mace node |
-| 1.5.8 | Fights skeletons without the "Skeletons" skill |
-| 1.5.7 | English localization, owner nickname, enclosure |
-
-Full history: `git log`.
-
-## Credits and license
-
-- Original mod: **DoNila** (`Copyright (c) 2026 DoNila`, All rights reserved).
-- The author allowed the community to extend and port the mod without
-  monetization — see [`docs/AUTHOR_PERMISSION.md`](docs/AUTHOR_PERMISSION.md).
-- Contributing: see [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md).
-- Questions and bugs: the Telegram chat linked above.
+- Mod gốc: **DoNila**. Xem [docs/AUTHOR_PERMISSION.md](docs/AUTHOR_PERMISSION.md): tác giả cho phép dịch và port, không thương mại hóa.
+- Bản dịch và các sửa đổi của fork thuộc cộng đồng dịch giả, cùng điều kiện đó.
+- Lỗi và góp ý: nhóm Telegram ở trên.

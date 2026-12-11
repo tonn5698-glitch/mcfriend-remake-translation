@@ -47,6 +47,13 @@ public final class ЗаказДобычи {
         return this.хозяин;
     }
 
+    /** Дерево не бросаем на середине: заказ растёт на остаток ствола. */
+    public void дорубить(int ещё) {
+        if (ещё > 0) {
+            this.надо += ещё;
+        }
+    }
+
     public void добыл(int n) {
         this.добыто += n;
         if (this.добыто >= this.надо) {

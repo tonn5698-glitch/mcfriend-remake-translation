@@ -528,8 +528,19 @@ Speaks {
         return !this.тесно() && super.isPushable();
     }
 
+    /**
+     * Клиент ставит сюда «игрок сейчас крадётся». В тесноте Боря прозрачен
+     * для прицела, чтобы не мешать копать мимо него, — но тогда Shift+ЛКМ
+     * (мешок) и Shift+ПКМ (заказ) в узком туннеле до него не доставали.
+     * С зажатым Shift прицел снова его видит.
+     */
+    public static volatile java.util.function.BooleanSupplier КРАДЁТСЯ_КЛИЕНТ = () -> false;
+
     public boolean canHit() {
-        return !this.тесно() && super.canHit();
+        if (this.тесно() && !(this.getWorld().isClient && КРАДЁТСЯ_КЛИЕНТ.getAsBoolean())) {
+            return false;
+        }
+        return super.canHit();
     }
 
     protected void pushAway(Entity entity) {

@@ -4,7 +4,7 @@
 # обычный build/libs/mcfriend-X.jar, компиляция падает на первом же
 # обращении к классу игры («cannot access class_1299»).
 #
-# Запуск: bash tools/make_named_jar.sh 1.5.19
+# Запуск: bash tools/make_named_jar.sh 1.5.21
 # Кладёт tools-копии в neoforge/tools/ и forge/tools/.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -24,8 +24,8 @@ done
 CP=$(python3 - <<'PY'
 import glob, os
 mods = os.path.expanduser('~/.gradle/caches/modules-2/files-2.1')
-need = ['tiny-remapper-0.11.1.jar', 'asm-9.7.1.jar', 'asm-tree-9.7.1.jar',
-        'asm-commons-9.7.1.jar', 'asm-analysis-9.7.1.jar', 'asm-util-9.7.1.jar',
+need = ['tiny-remapper-0.11.1.jar', 'asm-9.8.jar', 'asm-tree-9.8.jar',
+        'asm-commons-9.8.jar', 'asm-analysis-9.8.jar', 'asm-util-9.8.jar',
         'mapping-io-0.7.1.jar']
 out = []
 for n in need:

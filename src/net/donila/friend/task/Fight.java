@@ -211,7 +211,9 @@ implements Task {
                 BoryaEntity боря = БОРЯ_БИЛ.remove(м.getUuid());
                 ТВОЙ_УРОН.remove(м.getUuid());
                 if (боря != null && боря.isAlive()) {
-                    Fight.опыт(боря, м);
+                    // Моб может умереть вне тика Бори (стрела, огонь, падение):
+                    // опыт — в профиль хозяина, а не в общий.
+                    net.donila.friend.skills.WorldSkills.заХозяина(боря.хозяин(), () -> Fight.опыт(боря, м));
                 }
             }
         });

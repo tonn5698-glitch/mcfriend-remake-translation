@@ -266,8 +266,10 @@ public final class ПодЗемлёй {
                 return;
             }
             for (BoryaEntity боря : сервер.getNonSpectatingEntities(BoryaEntity.class, ты.getBoundingBox().expand(16.0))) {
-                боря.подЗемлёй().тыСломал(боря, ты, где);
-                боря.подЗемлёй().тыВыкопал(сервер, где, что);
+                net.donila.friend.skills.WorldSkills.заХозяина(боря.хозяин(), () -> {
+                    боря.подЗемлёй().тыСломал(боря, ты, где);
+                    боря.подЗемлёй().тыВыкопал(сервер, где, что);
+                });
             }
         });
     }

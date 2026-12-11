@@ -23,13 +23,13 @@ language of the game client (Russian or English). The English dialogue is in
 
 ## Building (new mechanic)
 
-Borya knows three blueprints: **farm** (`/строй фарма` / `/build farm`),
-**house** (`/строй дом`) and **trade post** (`/строй торг`). The owner writes the
+Borya knows three blueprints: **farm** (`/build farm` / `/build farm`),
+**house** (`/build house`) and **trade post** (`/build trade`). The owner writes the
 command in chat; a chest or barrel with materials must stand next to the player —
 Borya takes blocks from it.
 
-- `/строй <фарма|дом|торг>` — order a build on a 4-block plot in front of you;
-- `/строй стоп` — cancel the current order.
+- `/build <farm|house|trade>` — order a build on a 4-block plot in front of you;
+- `/build stop` — cancel the current order.
 
 The build is saved in Borya's NBT and survives a relog. Borya marks the blocks he
 placed in `mcfriend_placed`, so he does not dismantle them later. Every finished
@@ -107,7 +107,7 @@ For reproducibility: `remap.sh` (requires Java 21 and curl), the remapped JAR is
 ## Entrypoints
 
 - `McFriend.onInitialize()` — `ModInitializer`: entities, items, sounds,
-  settings, commands (`/borya`, `/навыки`, `/mcfriend`), S2C/C2S payloads,
+  settings, commands (`/borya`, `/skills`, `/mcfriend`), S2C/C2S payloads,
   mixin hooks, skill persistence.
 - `McFriendClient.onInitializeClient()` — renderers, screens, speech-bubble HUD,
   keys (`K` — skills, `R` — wheel, `B` — mark; `F6`–`F9` only in dev), payload
@@ -164,19 +164,17 @@ Frame (`FRAME`), Stamp (`STAMP`), Call (`CALL`), Exit (`EXIT`), Recorder
 
 | Command | Description |
 |---|---|
-| `/borya wakeup` | wake Borya up |
-| `/borya mob <entity>` | spawn a mob in front of Borya (operators) |
-| `/borya mob <entity> helmet` | spawn a mob in front of Borya wearing a helmet |
-| `/borya mob <entity> behind` | spawn a mob behind Borya |
-| `/borya mob <entity> opposite you` | spawn a mob on the far side of Borya from you |
-| `/borya mob <entity> behind you` | spawn a mob behind you |
-| `/borya mob <entity> near you` | spawn a mob near you |
-| `/borya mob <entity> home` | spawn a mob inside Borya's home |
-| `/borya mob <entity> <blocks>` | spawn a mob a specified distance in front of Borya (1–64 blocks) |
-
-| Note | Add `helmet` after any position to equip the spawned mob with a helmet. The `mob` subcommands require operator permissions. |
-| `/навыки уровень [amount]`, `/навыки сброс`, `/навыки шахта ...`, `/навыки опыт ...` | skill management (operators) |
-| `/mcfriend talk`, `/mcfriend answer <line> [index]` | dialogue testing / line selection |
+| `/borya return`, `/borya wakeup` | bring Borya back or wake him up |
+| `/borya mob <entity> [back] [helmet]` | spawn a mob near Borya; also supports `opposite you`, `behind you`, `near you`, and `home` |
+| `/build house`, `/build trade`, `/build farm`, `/build stop` | order a build or cancel the current order |
+| `/skills level [amount]`, `/skills combat level [amount]`, `/skills mine level [amount]`, `/skills mine xp <amount>`, `/skills reset` | manage combat and mining (operators) |
+| `/skills garden|gardening|herd|animal_husbandry|friendship|build|construction level [amount]` | add branch points (operators); `reset` resets a branch |
+| `/ai`, `/ai address <url>`, `/ai key <api_key>`, `/ai model <model>`, `/ai check` | configure and test the AI model |
+| `/mark`, `/show_skills`, `/camera [distance]` | open the status marker/skills or enable the Walker camera |
+| `/bug <description>`, `/villager` | create a bug report or spawn a test villager (operators) |
+| `/record`, `/replay [number]`, `/replay pause|speed|rewind|tick|labels|stop` | recording and playback (developer tools) |
+| `/calibration build|caves|summary|reset|structure <name> [seed]` | calibration tools (developer tools) |
+| `/mcfriend talk|recall|ve_day`, `/mcfriend answer [index]`, `/mcfriend lang vi|ru` | dialogue, answer selection, and language |
 
 ## Config and data
 
@@ -230,7 +228,7 @@ The `lowGraphics` setting is saved in `config/mcfriend.json`.
 Gardening, Herding and Friendship now have **three stages** instead of five
 nodes. Buying each node raises the stage and strengthens the effect: plots and
 animals are faster, flower lines are more frequent. The stage is visible in the
-skill tree and in `/отметка` (`/mark`).
+skill tree and in `/mark` (`/mark`).
 
 ## Fishing and night watch
 
@@ -254,7 +252,7 @@ usual business.
 
 ## Bug reports
 
-`/баг <description>` (`/bug`) collects diagnostics (version, Borya state, config
+`/bug <description>` (`/bug`) collects diagnostics (version, Borya state, config
 and the last 60 lines of `latest.log`), **strips the API key and tokens**, saves
 a full copy to `config/mcfriend-last-bugreport.md` and opens a short GitHub
 issue form in the browser. The full report does not fit into a URL, so attach
@@ -282,7 +280,7 @@ joins and is recalculated on join/leave.
   "Bow").
 - The "Accuracy" skill makes arrows hit harder.
 - Ranged combat levels up with shots: 20 shots = +1 level, up to 10 levels. Each
-  level gives +0.25 damage; values are visible in `/отметка`.
+  level gives +0.25 damage; values are visible in `/mark`.
 
 ## Storage sorting
 
@@ -294,7 +292,7 @@ used last. This keeps wheat seeds out of the diamond chest.
 
 - Borya has **grudge, respect, trust** (0–10 each) and an overall relationship
   score. Grudge grows when he is hit; respect grows from gifts; trust grows when
-  he feeds you. Values are saved and visible in `/отметка`.
+  he feeds you. Values are saved and visible in `/mark`.
 - With a bad relationship he **will not give food to a hungry player**, will not
   hand over ore and will not accept a gift. With a good one he tends the home
   garden even when the player is away.
@@ -307,7 +305,7 @@ used last. This keeps wheat seeds out of the diamond chest.
 - **HP** grows from fighting (30 seconds of combat = +2 max health).
 - **Endurance** grows from running and chopping trees; it slows energy use.
 - **Food endurance** grows when Borya eats; it slows hunger use.
-- Levels and progress are visible in `/отметка`; on level-up Borya says a new
+- Levels and progress are visible in `/mark`; on level-up Borya says a new
   line.
 
 ## Request via the wheel
@@ -324,7 +322,7 @@ yourself.
   the mechanic stayed silent.
 - Borya has a boredom meter (0–100%, grows when idle, drops from activity). Above
   60% he paces, zones out (and stops noticing blocks and items) or trips. The
-  value is visible in `/отметка` as "boredom N%".
+  value is visible in `/mark` as "boredom N%".
 
 ## AI chat replies
 
@@ -336,11 +334,11 @@ variables. Toggle with `enabled` and `boryaAi` in the same config.
 
 In game the settings are changed with a client command:
 
-- `/ии` — show the address, model and whether a key is set;
-- `/ии адрес https://openrouter.ai/api/v1/chat/completions` — change the endpoint;
-- `/ии модель <name>` — change the model;
-- `/ии ключ <key>` — save a key (no argument removes it);
-- `/ии проверь` — send a test request.
+- `/ai` — show the address, model and whether a key is set;
+- `/ai address https://openrouter.ai/api/v1/chat/completions` — change the endpoint;
+- `/ai model <name>` — change the model;
+- `/ai key <key>` — save a key (no argument removes it);
+- `/ai check` — send a test request.
 
 Any OpenAI-compatible server works: OpenRouter, anymodel, Ollama, LM Studio,
 llama.cpp, vLLM. A local server needs no key — an address like
@@ -389,4 +387,4 @@ this repository. Contributions are recorded in git history.
 
 No API key is stored in the repository: `mind/Llm.java` reads the address, key
 and model from `config/mcfriend.json` and environment variables. Each user sets
-their own key with `/ии ключ …` or in the config.
+their own key with `/ai key …` or in the config.

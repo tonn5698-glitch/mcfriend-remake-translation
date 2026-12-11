@@ -321,7 +321,7 @@ public final class Replay {
         }
         if (конец && !п.сказалКонец) {
             п.сказалКонец = true;
-            Replay.сказать(п, "Конец записи: " + п.запись.итог + (String)("-".equals(п.запись.почему) ? "" : " (" + п.запись.почему + ")") + ". Назад — /повтор беда или /повтор тик N, убрать — /повтор стоп.");
+            Replay.сказать(п, "Конец записи: " + п.запись.итог + (String)("-".equals(п.запись.почему) ? "" : " (" + п.запись.почему + ")") + ". Назад — /replay rewind или /replay tick N, убрать — /replay stop.");
         }
         Replay.надписи(п);
     }
@@ -589,23 +589,23 @@ public final class Replay {
         if (!FabricLoader.getInstance().isDevelopmentEnvironment()) {
             return;
         }
-        CommandRegistrationCallback.EVENT.register((dispatcher, registry, environment) -> dispatcher.register((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)CommandManager.literal((String)"повтор").requires(кто -> кто.hasPermissionLevel(2))).executes(c -> Replay.список((ServerCommandSource)c.getSource()))).then(CommandManager.argument((String)"номер", (ArgumentType)IntegerArgumentType.integer((int)1)).executes(c -> Replay.пуск((ServerCommandSource)c.getSource(), IntegerArgumentType.getInteger((CommandContext)c, (String)"номер"))))).then(CommandManager.literal((String)"пауза").executes(c -> Replay.сПоказом((ServerCommandSource)c.getSource(), п -> {
+        CommandRegistrationCallback.EVENT.register((dispatcher, registry, environment) -> dispatcher.register((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)((LiteralArgumentBuilder)CommandManager.literal((String)"replay").requires(кто -> кто.hasPermissionLevel(2))).executes(c -> Replay.список((ServerCommandSource)c.getSource()))).then(CommandManager.argument((String)"number", (ArgumentType)IntegerArgumentType.integer((int)1)).executes(c -> Replay.пуск((ServerCommandSource)c.getSource(), IntegerArgumentType.getInteger((CommandContext)c, (String)"number"))))).then(CommandManager.literal((String)"pause").executes(c -> Replay.сПоказом((ServerCommandSource)c.getSource(), п -> {
             п.пауза = !п.пауза;
-            return п.пауза ? "Пауза. Ещё раз /повтор пауза — дальше." : "Дальше.";
-        })))).then(CommandManager.literal((String)"скорость").then(CommandManager.argument((String)"во_сколько", (ArgumentType)DoubleArgumentType.doubleArg((double)0.05, (double)4.0)).executes(c -> Replay.сПоказом((ServerCommandSource)c.getSource(), п -> {
-            п.скорость = DoubleArgumentType.getDouble((CommandContext)c, (String)"во_сколько");
+            return п.пауза ? "Пауза. Ещё раз /replay pause — дальше." : "Дальше.";
+        })))).then(CommandManager.literal((String)"speed").then(CommandManager.argument((String)"multiplier", (ArgumentType)DoubleArgumentType.doubleArg((double)0.05, (double)4.0)).executes(c -> Replay.сПоказом((ServerCommandSource)c.getSource(), п -> {
+            п.скорость = DoubleArgumentType.getDouble((CommandContext)c, (String)"multiplier");
             return "Скорость ×" + Replay.скорость(п.скорость) + ".";
-        }))))).then(CommandManager.literal((String)"беда").executes(c -> Replay.сПоказом((ServerCommandSource)c.getSource(), п -> {
+        }))))).then(CommandManager.literal((String)"rewind").executes(c -> Replay.сПоказом((ServerCommandSource)c.getSource(), п -> {
             Replay.перейти(п, п.запись.последний() - 400);
             п.пауза = false;
             return "За 20 секунд до конца записи.";
-        })))).then(CommandManager.literal((String)"тик").then(CommandManager.argument((String)"n", (ArgumentType)IntegerArgumentType.integer((int)0)).executes(c -> Replay.сПоказом((ServerCommandSource)c.getSource(), п -> {
+        })))).then(CommandManager.literal((String)"tick").then(CommandManager.argument((String)"n", (ArgumentType)IntegerArgumentType.integer((int)0)).executes(c -> Replay.сПоказом((ServerCommandSource)c.getSource(), п -> {
             Replay.перейти(п, IntegerArgumentType.getInteger((CommandContext)c, (String)"n"));
             return "Тик " + п.тик() + " из " + п.запись.последний() + ".";
-        }))))).then(CommandManager.literal((String)"надписи").executes(c -> Replay.сПоказом((ServerCommandSource)c.getSource(), п -> {
+        }))))).then(CommandManager.literal((String)"labels").executes(c -> Replay.сПоказом((ServerCommandSource)c.getSource(), п -> {
             п.надписи = !п.надписи;
             return п.надписи ? "Надписи и путь включены." : "Надписи и путь выключены — можно снимать.";
-        })))).then(CommandManager.literal((String)"стоп").executes(c -> {
+        })))).then(CommandManager.literal((String)"stop").executes(c -> {
             boolean был = идёт != null;
             Replay.стоп();
             ((ServerCommandSource)c.getSource()).sendFeedback(() -> Text.literal((String)(был ? "Повтор убран, блоки вернул как было." : "Повтора нет.")), false);
@@ -630,7 +630,7 @@ public final class Replay {
     private static int сПоказом(ServerCommandSource кто, Function<Показ, String> что) {
         Показ п = идёт;
         if (п == null) {
-            кто.sendError((Text)Text.literal((String)"Повтора нет. Начать: /повтор <номер>."));
+            кто.sendError((Text)Text.literal((String)"Повтора нет. Начать: /replay <number>."));
             return 0;
         }
         String ответ = что.apply(п);
@@ -665,7 +665,7 @@ public final class Replay {
         for (Map.Entry entry : всё.entrySet()) {
             текст.append("\n  ").append(entry.getKey()).append(" — ").append((String)entry.getValue());
         }
-        текст.append("\nПоказать: /повтор <номер>.");
+        текст.append("\nПоказать: /replay <number>.");
         кто.sendFeedback(() -> Text.literal((String)текст.toString()), false);
         return 1;
     }

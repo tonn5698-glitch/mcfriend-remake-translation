@@ -26,52 +26,52 @@ public final class SkillsCommand {
 
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registry, environment) -> {
-            LiteralArgumentBuilder<ServerCommandSource> навыки = CommandManager.literal("навыки")
+            LiteralArgumentBuilder<ServerCommandSource> навыки = CommandManager.literal("skills")
                 .requires(кто -> кто.hasPermissionLevel(2));
 
-            // «/навыки уровень» исторически качал только Бой, хотя по названию
-            // выглядел общим. Оставляем как синоним Боя, но теперь у каждой
-            // ветки есть своя форма, и подсказка говорит, что именно изменилось.
+            // `/skills level` исторически качал только Бой, хотя по названию
+            // выглядел общим. Оставляем как синоним combat; у каждой ветки
+            // есть собственная команда.
             навыки.then(SkillsCommand.бойУровни());
 
-            LiteralArgumentBuilder<ServerCommandSource> бой = CommandManager.literal("бой");
+            LiteralArgumentBuilder<ServerCommandSource> бой = CommandManager.literal("combat");
             бой.then(SkillsCommand.бойУровни());
             навыки.then(бой);
 
             for (String[] ветка : new String[][]{
-                {"сад", "garden"}, {"садовничество", "garden"},
-                {"стадо", "herd"}, {"животноводство", "herd"},
-                {"дружба", "friend"}, {"стройка", "build"}, {"строительство", "build"}}) {
+                {"garden", "garden"}, {"gardening", "garden"},
+                {"herd", "herd"}, {"animal_husbandry", "herd"},
+                {"friendship", "friend"}, {"build", "build"}, {"construction", "build"}}) {
                 LiteralArgumentBuilder<ServerCommandSource> узел = CommandManager.literal(ветка[0]);
                 SkillsCommand.уровниВетки(узел, ветка[1]);
                 навыки.then(узел);
             }
 
-            LiteralArgumentBuilder<ServerCommandSource> шахта = CommandManager.literal("шахта");
-            LiteralArgumentBuilder<ServerCommandSource> шахтаУровень = CommandManager.literal("уровень");
+            LiteralArgumentBuilder<ServerCommandSource> шахта = CommandManager.literal("mine");
+            LiteralArgumentBuilder<ServerCommandSource> шахтаУровень = CommandManager.literal("level");
             шахтаУровень.executes(c -> SkillsCommand.уровниШахты(c.getSource(), 1));
             RequiredArgumentBuilder<ServerCommandSource, Integer> сколькоШахты =
-                CommandManager.argument("сколько", (ArgumentType)IntegerArgumentType.integer(1, 100));
-            сколькоШахты.executes(c -> SkillsCommand.уровниШахты(c.getSource(), IntegerArgumentType.getInteger(c, "сколько")));
+                CommandManager.argument("amount", (ArgumentType)IntegerArgumentType.integer(1, 100));
+            сколькоШахты.executes(c -> SkillsCommand.уровниШахты(c.getSource(), IntegerArgumentType.getInteger(c, "amount")));
             шахтаУровень.then(сколькоШахты);
             шахта.then(шахтаУровень);
 
-            LiteralArgumentBuilder<ServerCommandSource> шахтаОпыт = CommandManager.literal("опыт");
+            LiteralArgumentBuilder<ServerCommandSource> шахтаОпыт = CommandManager.literal("xp");
             RequiredArgumentBuilder<ServerCommandSource, Integer> сколькоОпыта =
-                CommandManager.argument("сколько", (ArgumentType)IntegerArgumentType.integer(1, 100000));
+                CommandManager.argument("amount", (ArgumentType)IntegerArgumentType.integer(1, 100000));
             сколькоОпыта.executes(c -> SkillsCommand.под(c.getSource(), () -> {
-                MineProgress.добавитьОпыт(IntegerArgumentType.getInteger(c, "сколько"));
+                MineProgress.добавитьОпыт(IntegerArgumentType.getInteger(c, "amount"));
                 return SkillsCommand.сказатьШахта(c.getSource());
             }));
             шахтаОпыт.then(сколькоОпыта);
             шахта.then(шахтаОпыт);
-            шахта.then(CommandManager.literal("сброс").executes(c -> SkillsCommand.под(c.getSource(), () -> {
+            шахта.then(CommandManager.literal("reset").executes(c -> SkillsCommand.под(c.getSource(), () -> {
                 MineProgress.сброс();
                 return SkillsCommand.сказатьШахта(c.getSource());
             })));
             навыки.then(шахта);
 
-            навыки.then(CommandManager.literal("сброс").executes(c -> SkillsCommand.под(c.getSource(), () -> {
+            навыки.then(CommandManager.literal("reset").executes(c -> SkillsCommand.под(c.getSource(), () -> {
                 FightProgress.сброс();
                 return SkillsCommand.сказать(c.getSource());
             })));
@@ -81,11 +81,11 @@ public final class SkillsCommand {
 
     /** Ветка «Бой»: уровень + необязательное количество. */
     private static LiteralArgumentBuilder<ServerCommandSource> бойУровни() {
-        LiteralArgumentBuilder<ServerCommandSource> уровень = CommandManager.literal("уровень");
+        LiteralArgumentBuilder<ServerCommandSource> уровень = CommandManager.literal("level");
         уровень.executes(c -> SkillsCommand.уровни(c.getSource(), 1));
         RequiredArgumentBuilder<ServerCommandSource, Integer> сколько =
-            CommandManager.argument("сколько", (ArgumentType)IntegerArgumentType.integer(1, 100));
-        сколько.executes(c -> SkillsCommand.уровни(c.getSource(), IntegerArgumentType.getInteger(c, "сколько")));
+            CommandManager.argument("amount", (ArgumentType)IntegerArgumentType.integer(1, 100));
+        сколько.executes(c -> SkillsCommand.уровни(c.getSource(), IntegerArgumentType.getInteger(c, "amount")));
         уровень.then(сколько);
         return уровень;
     }
@@ -95,14 +95,14 @@ public final class SkillsCommand {
      * потому что у них отдельный кошелёк.
      */
     private static void уровниВетки(LiteralArgumentBuilder<ServerCommandSource> родитель, String ветка) {
-        LiteralArgumentBuilder<ServerCommandSource> уровень = CommandManager.literal("уровень");
+        LiteralArgumentBuilder<ServerCommandSource> уровень = CommandManager.literal("level");
         уровень.executes(c -> SkillsCommand.очкиВетки(c.getSource(), ветка, 1));
         RequiredArgumentBuilder<ServerCommandSource, Integer> сколько =
-            CommandManager.argument("сколько", (ArgumentType)IntegerArgumentType.integer(1, 100));
-        сколько.executes(c -> SkillsCommand.очкиВетки(c.getSource(), ветка, IntegerArgumentType.getInteger(c, "сколько")));
+            CommandManager.argument("amount", (ArgumentType)IntegerArgumentType.integer(1, 100));
+        сколько.executes(c -> SkillsCommand.очкиВетки(c.getSource(), ветка, IntegerArgumentType.getInteger(c, "amount")));
         уровень.then(сколько);
         родитель.then(уровень);
-        родитель.then(CommandManager.literal("сброс").executes(c -> SkillsCommand.под(c.getSource(), () -> {
+        родитель.then(CommandManager.literal("reset").executes(c -> SkillsCommand.под(c.getSource(), () -> {
             OpenSkills.закрытьВетку(ветка);
             return SkillsCommand.сказатьВетку(c.getSource(), ветка);
         })));

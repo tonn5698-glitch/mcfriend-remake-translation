@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import net.donila.friend.McFriend;
+import net.donila.friend.client.lang.LanguageScreen;
 import net.donila.friend.mind.Settings;
 import net.donila.friend.client.skills.BoryaFace;
 import net.donila.friend.client.skills.BranchScreen;
@@ -319,11 +320,11 @@ extends Screen {
     private boolean нажатьЯзык() {
         this.масштаб();
         double[] м = this.мышь();
-        int bx = (this.W - 200) / 2;
-        int by = this.H - 51;
-        if (м[0] >= bx && м[0] < bx + 200 && м[1] >= by && м[1] < by + 20) {
+        int bx = this.W - 44;
+        int by = this.H - 44;
+        if (м[0] >= bx && м[0] < bx + 32 && м[1] >= by && м[1] < by + 32) {
             this.client.getSoundManager().play((SoundInstance)PositionedSoundInstance.master((RegistryEntry)SoundEvents.UI_BUTTON_CLICK, 1.0f));
-            this.langOpen = true;
+            this.client.setScreen(new LanguageScreen());
             return true;
         }
         return false;
@@ -533,10 +534,10 @@ extends Screen {
         boolean заперто = this.заперто();
         context.drawGuiTexture(заперто ? КНОПКА_НЕЛЬЗЯ : (наКнопке ? КНОПКА_НАД : КНОПКА), bx, by, 200, 20);
         context.drawCenteredTextWithShadow(this.textRenderer, ScreenTexts.DONE, bx + 100, by + 6, заперто ? 0xA0A0A0 : 0xFFFFFF);
-        int lby = this.H - 51;
-        boolean наЯзыке = мышь[0] >= bx && мышь[0] < bx + 200 && мышь[1] >= lby && мышь[1] < lby + 20;
-        context.drawGuiTexture(наЯзыке ? КНОПКА_НАД : КНОПКА, bx, lby, 200, 20);
-        context.drawCenteredTextWithShadow(this.textRenderer, net.donila.friend.talk.Язык.т("Язык"), bx + 100, lby + 6, 0xFFFFFF);
+        int chooseX = this.W - 44;
+        int chooseY = this.H - 44;
+        context.drawTexture(McFriend.id("textures/gui/language/choose.png"),
+            chooseX, chooseY, 0, 0, 32, 32, 48, 48);
         pose.pop();
         pose.pop();
         if (!this.langOpen) this.боря(context, L, ростБори);
@@ -783,7 +784,7 @@ extends Screen {
             case "fight" -> FightProgress.уровень();
             case "mine" -> MineProgress.уровень();
             case "borya" -> BoryaProgress.заработано();
-            // Сад/стадо/дружба/стройка: уровень = заработанные очки ветки
+            // Сад/стадо/дружба/buildка: уровень = заработанные очки ветки
             // (неистраченные + покупки), максимум 5. Раньше здесь был 0, и
             // ветка с тремя очками писала «0», а внутри окна — «1».
             default -> Math.min(5, BranchPoints.заработано(в.id()));

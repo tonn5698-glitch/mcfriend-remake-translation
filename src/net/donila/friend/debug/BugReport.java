@@ -18,7 +18,7 @@ import net.minecraft.util.Util;
 import net.minecraft.server.world.ServerWorld;
 
 /**
- * `/баг <текст>` — собирает диагностику, прячет секреты и открывает
+ * `/bug <description>` — собирает диагностику, прячет секреты и открывает
  * готовый GitHub Issue в браузере. Копию body сохраняет в config/.
  */
 public final class BugReport {
@@ -32,10 +32,10 @@ public final class BugReport {
 
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registry, окружение) ->
-            dispatcher.register(CommandManager.literal("баг")
+            dispatcher.register(CommandManager.literal("bug")
                 .requires(src -> src.hasPermissionLevel(2))
-                .then(CommandManager.argument("текст", StringArgumentType.greedyString())
-                    .executes(c -> BugReport.создать(c.getSource(), StringArgumentType.getString(c, "текст"))))));
+                .then(CommandManager.argument("description", StringArgumentType.greedyString())
+                    .executes(c -> BugReport.создать(c.getSource(), StringArgumentType.getString(c, "description"))))));
     }
 
     private static String спрятать(String s) {

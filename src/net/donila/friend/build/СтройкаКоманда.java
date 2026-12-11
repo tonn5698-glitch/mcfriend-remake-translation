@@ -20,28 +20,23 @@ import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 
-/** Команда заказа постройки: /строй ферма|ферму|фарма|дом|торг, /строй стоп. */
+/** Команда заказа постройки: /build farm|house|trade, /build stop. */
 public final class СтройкаКоманда {
     private СтройкаКоманда() {
     }
 
     public static void register() {
-        // Вид постройки — литералы, а не StringArgumentType.word(): Brigadier
-        // читает word() только из [0-9A-Za-z_.+-], поэтому кириллическое
-        // «/строй дом» падало с «Ожидался пробел, разделяющий аргументы».
+        // Build types are explicit literals so Brigadier can provide reliable
+        // command-tree completion for the supported English names.
         CommandRegistrationCallback.EVENT.register((dispatcher, registry, environment) ->
-            dispatcher.register(CommandManager.literal("строй")
-                .then(CommandManager.literal("дом")
+            dispatcher.register(CommandManager.literal("build")
+                .then(CommandManager.literal("house")
                     .executes(c -> СтройкаКоманда.заказать(c.getSource(), "дом")))
-                .then(CommandManager.literal("торг")
+                .then(CommandManager.literal("trade")
                     .executes(c -> СтройкаКоманда.заказать(c.getSource(), "торг")))
-                .then(CommandManager.literal("фарма")
+                .then(CommandManager.literal("farm")
                     .executes(c -> СтройкаКоманда.заказать(c.getSource(), "фарма")))
-                .then(CommandManager.literal("ферма")
-                    .executes(c -> СтройкаКоманда.заказать(c.getSource(), "фарма")))
-                .then(CommandManager.literal("ферму")
-                    .executes(c -> СтройкаКоманда.заказать(c.getSource(), "фарма")))
-                .then(CommandManager.literal("стоп")
+                .then(CommandManager.literal("stop")
                     .executes(c -> СтройкаКоманда.заказать(c.getSource(), "стоп")))));
     }
 
@@ -71,7 +66,7 @@ public final class СтройкаКоманда {
             return 0;
         }
         if (боря.стройки().первый() != null) {
-            источник.sendMessage(Text.literal(net.donila.friend.talk.Язык.т("Боря ещё достраивает прошлую постройку. '/строй стоп' — отменить.")));
+            источник.sendMessage(Text.literal(net.donila.friend.talk.Язык.т("Боря ещё достраивает прошлую постройку. '/build stop' — отменить.")));
             return 0;
         }
         Чертёж чертёж = Чертёж.of(вид);
@@ -137,7 +132,7 @@ public final class СтройкаКоманда {
                 continue;
             }
             // Нижний слой — пол/грядки: он может заменить природную землю,
-            // иначе /строй отказывался работать на обычном лугу.
+            // иначе /build отказывался работать на обычном лугу.
             if (э.y() == 0 && СтройкаКоманда.природное(состояние)) {
                 continue;
             }

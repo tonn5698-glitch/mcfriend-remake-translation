@@ -50,7 +50,7 @@ public class Settings {
     public boolean ownerOnly = true;
     // Лёгкая графика для слабых ПК: без blur/framebuffer и тяжёлого шейдера окна.
     public boolean lowGraphics = false;
-    // Язык реплик Бори: "ru" (по умолчанию) или "vi". Задаёт владелец сервера.
+    // Язык интерфейса и реплик Бори: "ru", "vi" или "en". Задаёт владелец сервера.
     public String language = "ru";
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static Settings current;
@@ -95,7 +95,11 @@ public class Settings {
     }
 
     public String language() {
-        return "vi".equalsIgnoreCase(this.language) ? "vi" : "ru";
+        return switch (this.language == null ? "ru" : this.language.toLowerCase(java.util.Locale.ROOT)) {
+            case "vi" -> "vi";
+            case "en", "en_us", "en-us" -> "en";
+            default -> "ru";
+        };
     }
 
     public static Settings get() {

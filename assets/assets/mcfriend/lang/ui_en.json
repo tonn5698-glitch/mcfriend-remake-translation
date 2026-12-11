@@ -545,5 +545,6 @@
   "Язык": "Language",
   "Ходока поблизости нет — может, кусок мира не загружен": "No Walker nearby — the area may not be loaded.",
   "Ты у Ходока (было %d бл)": "You are at the Walker (was %d blocks away).",
-  "Ходок здесь (был в %d бл), приказ снят": "The Walker is here (was %d blocks away); order cancelled."
+  "Ходок здесь (был в %d бл), приказ снят": "The Walker is here (was %d blocks away); order cancelled.",
+  "Язык Бори": "Borya's language"
 }

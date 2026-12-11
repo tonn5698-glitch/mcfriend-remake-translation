@@ -61,7 +61,6 @@ public final class BoryaCommand {
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registry, environment) -> {
             dispatcher.register(BoryaCommand.дерево("borya", true, registry));
-            dispatcher.register(BoryaCommand.дерево("боря", false, registry));
         });
     }
 
@@ -86,7 +85,7 @@ public final class BoryaCommand {
 
     private static <T extends ArgumentBuilder<ServerCommandSource, T>> T места(T узел, boolean сЧислом, boolean english) {
         String helmet = english ? "helmet" : "шлем";
-        String behind = english ? "behind" : "сзади";
+        String behind = english ? "back" : "сзади";
         String opposite = english ? "opposite" : "от";
         String you = english ? "you" : "тебя";
         String behindPrefix = english ? "behind" : "за";
@@ -104,11 +103,11 @@ public final class BoryaCommand {
     private static LiteralArgumentBuilder<ServerCommandSource> слово(String слово, boolean сЧислом, Где где, boolean english) {
         return (LiteralArgumentBuilder)((LiteralArgumentBuilder)CommandManager.literal((String)слово)
             .executes(c -> BoryaCommand.моб((CommandContext<ServerCommandSource>)c, сЧислом, где, false, english)))
-            .then(CommandManager.literal(english ? "helmet" : "шлем")
+            .then(CommandManager.literal("helmet")
                 .executes(c -> BoryaCommand.моб((CommandContext<ServerCommandSource>)c, сЧислом, где, true, english)));
     }
 
-    /** `/боря верни` — вернуть Борю, если он ушёл навсегда из-за заложенного прохода. */
+    /** `/borya return` — bring Borya back if he permanently left. */
     private static int верни(ServerCommandSource откуда) {
         ServerPlayerEntity игрок = откуда.getPlayer();
         if (игрок == null) {

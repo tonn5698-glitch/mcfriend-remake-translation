@@ -86,7 +86,7 @@ implements ClientModInitializer {
     private static KeyBinding revealSkillsKey;
 
     /**
-     * Раньше команда «/показать_навыки» и клавиша P открывали все ступени
+     * Раньше команда «/show_skills» и клавиша P открывали все ступени
      * Боя и Шахты, даже без очков — игрок думал, что навыки уже выданы.
      * Теперь она только синхронизирует окно с реально открытыми ступенями
      * и ничего не разблокирует.
@@ -99,7 +99,7 @@ implements ClientModInitializer {
         }
         System.out.println("[Боря] Окно навыков синхронизировано с открытыми ступенями");
         if (client.player != null) {
-            client.player.sendMessage((Text)Text.literal(net.donila.friend.talk.Язык.т("Показаны только уже открытые навыки (/показать_навыки)")), false);
+            client.player.sendMessage((Text)Text.literal(net.donila.friend.talk.Язык.т("Показаны только уже открытые навыки (/show_skills)")), false);
         }
     }
 
@@ -178,7 +178,7 @@ implements ClientModInitializer {
             client.options.jumpKey.setPressed(false);
         });
         net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback.EVENT.register((команды, среда) ->
-            команды.register(net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal("показать_навыки")
+            команды.register(net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal("show_skills")
                 .executes(с -> {
                     McFriendClient.показатьНавыки(net.minecraft.client.MinecraftClient.getInstance());
                     return 1;

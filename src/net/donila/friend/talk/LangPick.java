@@ -30,7 +30,11 @@ public record LangPick(String lang) implements CustomPayload {
     /** Server side: store the language in config/mcfriend.json and reload dialogue. Call on the server thread. */
     public static void установить(String язык) {
         Settings s = Settings.get();
-        s.language = "vi".equalsIgnoreCase(язык) ? "vi" : "ru";
+        s.language = язык == null ? "ru" : switch (язык.trim().toLowerCase(java.util.Locale.ROOT)) {
+            case "vi" -> "vi";
+            case "en", "en_us", "en-us" -> "en";
+            default -> "ru";
+        };
         s.save();
         Язык.установить(s.language());
         Lines.load();
@@ -41,7 +45,8 @@ public record LangPick(String lang) implements CustomPayload {
             dispatcher.register(CommandManager.literal("mcfriend")
                 .then(CommandManager.literal("lang")
                     .then(CommandManager.literal("vi").executes(c -> задать(c, "vi")))
-                    .then(CommandManager.literal("ru").executes(c -> задать(c, "ru"))))));
+                    .then(CommandManager.literal("ru").executes(c -> задать(c, "ru")))
+                    .then(CommandManager.literal("en").executes(c -> задать(c, "en"))))));
     }
 
     private static int задать(CommandContext<ServerCommandSource> c, String язык) {

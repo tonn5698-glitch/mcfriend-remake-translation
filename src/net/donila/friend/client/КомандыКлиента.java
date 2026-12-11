@@ -27,20 +27,20 @@ public final class КомандыКлиента {
 
     public static void register() {
         ClientCommandRegistrationCallback.EVENT.register((команды, среда) -> {
-            команды.register(ClientCommandManager.literal("ии")
+            команды.register(ClientCommandManager.literal("ai")
                 .executes(с -> КомандыКлиента.показать(с.getSource()))
-                .then(ClientCommandManager.literal("адрес")
+                .then(ClientCommandManager.literal("address")
                     .then(ClientCommandManager.argument("url", StringArgumentType.greedyString())
                         .executes(с -> КомандыКлиента.адрес(с.getSource(), StringArgumentType.getString(с, "url")))))
-                .then(ClientCommandManager.literal("ключ")
-                    .then(ClientCommandManager.argument("ключ", StringArgumentType.greedyString())
-                        .executes(с -> КомандыКлиента.ключ(с.getSource(), StringArgumentType.getString(с, "ключ")))))
-                .then(ClientCommandManager.literal("модель")
-                    .then(ClientCommandManager.argument("модель", StringArgumentType.greedyString())
-                        .executes(с -> КомандыКлиента.модель(с.getSource(), StringArgumentType.getString(с, "модель")))))
-                .then(ClientCommandManager.literal("проверь")
+                .then(ClientCommandManager.literal("key")
+                    .then(ClientCommandManager.argument("api_key", StringArgumentType.greedyString())
+                        .executes(с -> КомандыКлиента.ключ(с.getSource(), StringArgumentType.getString(с, "api_key")))))
+                .then(ClientCommandManager.literal("model")
+                    .then(ClientCommandManager.argument("model_name", StringArgumentType.greedyString())
+                        .executes(с -> КомандыКлиента.модель(с.getSource(), StringArgumentType.getString(с, "model_name")))))
+                .then(ClientCommandManager.literal("check")
                     .executes(с -> КомандыКлиента.проверить(с.getSource()))));
-            команды.register(ClientCommandManager.literal("отметка")
+            команды.register(ClientCommandManager.literal("mark")
                 .executes(с -> {
                     // В README команда обещана, а была только клавиша B (issue #26).
                     MarkScreen.открыть(с.getSource().getClient());
@@ -59,7 +59,7 @@ public final class КомандыКлиента {
         сказать(куда, "адрес: " + (s.url == null || s.url.isBlank() ? "—" : s.url));
         сказать(куда, "модель: " + (s.model == null || s.model.isBlank() ? "—" : s.model));
         сказать(куда, "ключ: " + (s.apiKey == null || s.apiKey.isBlank() ? "не задан (годится для localhost)" : "задан"));
-        сказать(куда, "Сменить: /ии адрес <url> · /ии ключ <ключ> · /ии модель <имя> · /ии проверь");
+        сказать(куда, "Сменить: /ai address <url> · /ai key <api_key> · /ai model <model> · /ai check");
         return 1;
     }
 
@@ -95,7 +95,7 @@ public final class КомандыКлиента {
     private static int проверить(FabricClientCommandSource куда) {
         Settings s = Settings.get();
         if (!s.настроен()) {
-            сказать(куда, "ИИ не настроен: задай /ии адрес, /ии модель и (для чужих серверов) /ии ключ");
+            сказать(куда, "ИИ не настроен: задай /ai address, /ai model and (for remote servers) /ai key");
             return 0;
         }
         сказать(куда, "Спрашиваю модель…");

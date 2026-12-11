@@ -447,5 +447,6 @@
   "Работает": "Sử dụng",
   "Боря начинает строить фермы, дома и торговые площадки. За каждую завершённую постройку получает одно очко.": "Borya bắt đầu xây trang trại, nhà cửa và khu buôn bán. Nhận một điểm cho mỗi công trình hoàn thành.",
   "Когда материалов не хватает, Боря сам добывает блоки и ищет их в ближайших сундуках.": "Khi thiếu vật liệu, Borya tự khai thác khối và tìm chúng trong các rương gần đó.",
-  "В завершённой торговой площадке будет житель.": "Một dân làng sẽ xuất hiện trong khu buôn bán đã hoàn thành."
+  "В завершённой торговой площадке будет житель.": "Một dân làng sẽ xuất hiện trong khu buôn bán đã hoàn thành.",
+  "Язык Бори": "Ngôn ngữ của Borya"
 }

@@ -105,6 +105,19 @@ extends Screen {
     private SkillUpgrades повышения;
     private SkillOpening появление;
     private final SkillGaze взгляд = new SkillGaze();
+    private String речь;
+    private long речьДо;
+
+    /** Biểu cảm vui của Borya (0..1), dùng khi màn hình chọn ngôn ngữ đang mở. */
+    public void задатьРадость(double r) {
+        this.взгляд.радость = Math.max(0.0, Math.min(1.0, r));
+    }
+
+    /** Borya nói một câu phía trên đầu trong ms mili-giây. */
+    public void сказать(String текст, long ms) {
+        this.речь = текст;
+        this.речьДо = Util.getMeasuringTimeMs() + ms;
+    }
     private final Eyes.Кукла кукла = new Eyes.Кукла();
     private long открыт = Long.MIN_VALUE;
     private final Map<String, double[]> сдвиг = new HashMap<String, double[]>();
@@ -157,7 +170,7 @@ extends Screen {
     }
 
     public void шахтуЕслиМожно() {
-        if (!шахтуСразу || this.client == null || this.client.currentScreen != this || this.появление == null || !this.появление.встали(Util.getMeasuringTimeMs()) || this.заперто()) {
+        if (!шахтуСразу || this.client == null || (this.client.currentScreen != this && !this.встроен) || this.появление == null || !this.появление.встали(Util.getMeasuringTimeMs()) || this.заперто()) {
             return;
         }
         шахтуСразу = false;
@@ -204,6 +217,16 @@ extends Screen {
 
     private boolean заперто() {
         return this.повышения != null && this.повышения.занят();
+    }
+
+    /** Khởi tạo tài nguyên nếu màn hình này chưa từng được init (ví dụ được vẽ làm nền từ màn chọn ngôn ngữ). */
+    /** true khi đang được vẽ làm nền cho màn chọn ngôn ngữ: bỏ blur nền, tiếp tục animation. */
+    public boolean встроен;
+
+    public void подготовить() {
+        if (this.арт == null) {
+            this.init();
+        }
     }
 
     protected void init() {
@@ -324,7 +347,7 @@ extends Screen {
         int by = this.H - 44;
         if (м[0] >= bx && м[0] < bx + 32 && м[1] >= by && м[1] < by + 32) {
             this.client.getSoundManager().play((SoundInstance)PositionedSoundInstance.master((RegistryEntry)SoundEvents.UI_BUTTON_CLICK, 1.0f));
-            this.client.setScreen(new LanguageScreen());
+            this.client.setScreen(new LanguageScreen(this));
             return true;
         }
         return false;
@@ -465,7 +488,9 @@ extends Screen {
         if (this.открыт == Long.MIN_VALUE) {
             this.открыт = now;
         }
-        this.renderBackground(context, mouseX, mouseY, delta);
+        if (!this.встроен) {
+            this.renderBackground(context, mouseX, mouseY, delta);
+        }
         this.масштаб();
         Раскладка L = this.раскладка();
         double[] мышь = this.мышь();
@@ -541,6 +566,13 @@ extends Screen {
         pose.pop();
         pose.pop();
         if (!this.langOpen) this.боря(context, L, ростБори);
+        if (this.речь != null && now < this.речьДо) {
+            int sw = this.textRenderer.getWidth(this.речь) + 12;
+            int sx = L.cx() - sw / 2;
+            int sy = (int)Math.round((double)L.footY() - 62.0 * L.K());
+            context.fill(sx, sy - 4, sx + sw, sy + 10, 0xE0101010);
+            context.drawCenteredTextWithShadow(this.textRenderer, this.речь, L.cx(), sy - 1, 0xFFFFFF);
+        }
         this.рисоватьЯзык(context, mouseX, mouseY);
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableBlend();

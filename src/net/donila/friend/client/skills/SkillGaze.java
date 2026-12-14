@@ -43,6 +43,7 @@ final class SkillGaze {
     private static final double ПЛАВ_ПАУЗА = 0.5;
     private static final double ПЛАВ_СКОРОСТЬ = 40.0;
     private static final long НЕТ = Long.MIN_VALUE;
+    double радость;
     private double тело;
     private double голова;
     private double наклон;
@@ -266,6 +267,13 @@ final class SkillGaze {
         кукла.ширина = (float)ширина;
         кукла.высота = (float)высота;
         кукла.моргание = (float)this.моргание(now);
+        if (this.радость > 0.0) {
+            double r = this.радость;
+            кукла.ширина = (float)(кукла.ширина * (1.0 + 0.35 * r));
+            кукла.высота = (float)(кукла.высота * (1.0 + 0.35 * r));
+            кукла.верх = (float)(кукла.верх - 3.0 * r);
+            кукла.низ = (float)(кукла.низ - 2.0 * r);
+        }
     }
 
     private static double сглад(double x) {

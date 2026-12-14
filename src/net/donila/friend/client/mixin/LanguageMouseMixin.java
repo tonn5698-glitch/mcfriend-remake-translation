@@ -15,6 +15,5 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class LanguageMouseMixin {
     @Inject(method = "onMouseButton", at = @At("HEAD"))
     private void mcfriend$languageButton(long window, int button, int action, int modifiers, CallbackInfo ci) {
-        if (action == GLFW.GLFW_PRESS) LanguageScreen.handleHudMouse(window, button, action);
     }
 }

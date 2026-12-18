@@ -231,7 +231,7 @@ public final class Кирка {
     }
 
     static boolean рудаЛюбая(BlockState s) {
-        return s.isIn(BlockTags.COAL_ORES) || s.isIn(BlockTags.IRON_ORES) || s.isIn(BlockTags.COPPER_ORES) || s.isIn(BlockTags.GOLD_ORES) || s.isIn(BlockTags.REDSTONE_ORES) || s.isIn(BlockTags.LAPIS_ORES) || s.isIn(BlockTags.DIAMOND_ORES) || s.isIn(BlockTags.EMERALD_ORES);
+        return ПодЗемлёй.руда(s) != null;
     }
 
     void тыДобыл(ServerWorld мир, BoryaEntity who, PlayerEntity ты, BlockPos где, BlockState что) {
@@ -506,6 +506,11 @@ public final class Кирка {
         return ПодЗемлёй.руда(мир.getBlockState(б)) == какая;
     }
 
+    static boolean рудаЛи(ServerWorld мир, BlockPos б, Жила жила) {
+        return жила != null && Кирка.рудаЛи(мир, б, жила.какая)
+                && ПодЗемлёй.sameOre(жила.образец, мир.getBlockState(б));
+    }
+
     static boolean открыт(ServerWorld мир, BlockPos б) {
         for (Direction d : Direction.values()) {
             BlockPos перед = б.offset(d);
@@ -689,6 +694,11 @@ public final class Кирка {
     }
 
     BlockPos найти(ServerWorld мир, BoryaEntity who) {
+        if (!this.сам() && who.домойПоКнопке()) {
+            this.нашёл = null;
+            this.искалВ = -1073741824;
+            return null;
+        }
         if (who.age - this.искалВ < 20 && who.age >= this.искалВ) {
             return this.нашёл;
         }
@@ -812,7 +822,7 @@ public final class Кирка {
                 double д = Vec3d.ofCenter((Vec3i)б).squaredDistanceTo(глаза);
                 Integer раз = this.отложены.get(б);
                 if (раз != null && (проход == 0 || раз >= ОТЛОЖИТЬ_РАЗ)) continue;
-                if (д >= ближе || !Кирка.рудаЛи(мир, б, this.жила.какая) || !Кирка.открыт(мир, б) || this.неТрогать.containsKey(б) || Кирка.подТобой(ты, б) || Placed.of(мир).есть(б) || Кирка.лаваУ(мир, who, б) != null || Кирка.водаУ(мир, б)) continue;
+                if (д >= ближе || !Кирка.рудаЛи(мир, б, this.жила) || !Кирка.открыт(мир, б) || this.неТрогать.containsKey(б) || Кирка.подТобой(ты, б) || Placed.of(мир).есть(б) || Кирка.лаваУ(мир, who, б) != null || Кирка.водаУ(мир, б)) continue;
                 лучшая = б;
                 ближе = д;
             }
@@ -829,14 +839,21 @@ public final class Кирка {
         }
         int n = 0;
         for (BlockPos б : this.жила.блоки) {
-            if (!Кирка.рудаЛи(мир, б, this.жила.какая)) continue;
+            if (!Кирка.рудаЛи(мир, б, this.жила)) continue;
             ++n;
         }
         return n;
     }
 
     boolean докопать(ServerWorld мир, BoryaEntity who) {
-        return this.жила != null && (this.сам() || Кирка.ты(мир, who, 24.0) != null) && who.getHealth() > who.getMaxHealth() / 2.0f && !Tiredness.устал(who) && Кирка.естьЧем(who, this.жила.образец) && this.осталось(мир) > 0 && this.жила.безТебя <= 600;
+        return this.жила != null && (this.сам() || !who.домойПоКнопке() && Кирка.ты(мир, who, 24.0) != null) && who.getHealth() > who.getMaxHealth() / 2.0f && !Tiredness.устал(who) && Кирка.естьЧем(who, this.жила.образец) && this.осталось(мир) > 0 && this.жила.безТебя <= 600;
+    }
+
+    /** Явный возврат домой заканчивает жилу — не ownership уже добытого и не заказ добычи. */
+    public void cancelForHome(ServerWorld мир) {
+        this.бросить(мир, "игрок попросил идти домой");
+        this.нашёл = null;
+        this.искалВ = -1073741824;
     }
 
     void бросить(ServerWorld мир, String почему) {
@@ -855,7 +872,7 @@ public final class Кирка {
     void докопал(ServerWorld мир) {
         if (this.жила != null) {
             for (BlockPos б : this.отложены.keySet()) {
-                if (!Кирка.рудаЛи(мир, б, this.жила.какая)) continue;
+                if (!Кирка.рудаЛи(мир, б, this.жила)) continue;
                 this.недостать(мир, б);
             }
         }
@@ -1010,7 +1027,7 @@ public final class Кирка {
     static int[] осталосьОткрыто(ServerWorld мир, BoryaEntity who, Жила жила) {
         int[] счёт = new int[3];
         for (BlockPos б : жила.блоки) {
-            if (!Кирка.рудаЛи(мир, б, жила.какая)) continue;
+            if (!Кирка.рудаЛи(мир, б, жила)) continue;
             счёт[0] = счёт[0] + 1;
             if (!Кирка.открыт(мир, б)) continue;
             счёт[1] = счёт[1] + 1;

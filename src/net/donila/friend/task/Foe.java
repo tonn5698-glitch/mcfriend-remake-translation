@@ -303,6 +303,15 @@ implements Task {
      * Enabled force condition propagation
      * Lifted jumps to return sites
      */
+    /** Шаг, где Боря спрятался сам (нора, коробка, столб, укрытие) — для аварийного маяка поиска. */
+    public static boolean спрятался(BoryaEntity who) {
+        if (!(who.tasks().current() instanceof Foe дело)) return false;
+        return switch (дело.шаг) {
+            case ДОМА, ДВЕРЬ, В_КОМНАТУ, НОРА, КОРОБКА, В_КОРОБКЕ, В_НОРЕ, СТОЛБ, НА_СТОЛБЕ, УКРЫТИЕ -> true;
+            default -> false;
+        };
+    }
+
     public static PlayerEntity прячетсяЗа(BoryaEntity who) {
         Task task = who.tasks().current();
         if (!(task instanceof Foe)) return null;

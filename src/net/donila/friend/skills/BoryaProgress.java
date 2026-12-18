@@ -60,9 +60,17 @@ public final class BoryaProgress {
 
     public static int заработано() {
         long прожито = WorldSkills.get().прожито;
-        int очков = 0;
-        while (прожито >= BoryaProgress.нужно(очков + 1)) {
+        if (прожито < BoryaProgress.нужно(1)) {
+            return 0;
+        }
+        // нужно(n) = 3000·n·(n+1), значит n = floor((√(1 + прожито/750) − 1) / 2).
+        int очков = (int)Math.floor((Math.sqrt(1.0 + (double)прожито / 750.0) - 1.0) / 2.0);
+        // Подчистка погрешности double у границы — 1–2 итерации вместо цикла до n.
+        while (BoryaProgress.нужно(очков + 1) <= прожито) {
             ++очков;
+        }
+        while (очков > 0 && BoryaProgress.нужно(очков) > прожито) {
+            --очков;
         }
         return очков;
     }
@@ -121,7 +129,9 @@ public final class BoryaProgress {
 
     public static boolean доступен(String ветка, String id) {
         if (!"borya".equals(ветка)) {
-            return !OpenSkills.открыт(ветка, id);
+            // Раньше чужая ветка пропускалась как «ещё не открыт», и очки
+            // Бори тратились на узлы чужих деревьев в обход их кошельков.
+            return false;
         }
         return BoryaProgress.доступен(id);
     }

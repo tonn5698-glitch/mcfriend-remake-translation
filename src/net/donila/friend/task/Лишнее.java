@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import net.donila.friend.box.Box;
+import net.donila.friend.compat.Compat;
 import net.donila.friend.box.Сортировка;
 import net.donila.friend.box.Сундуки;
 import net.donila.friend.drop.Toss;
@@ -62,7 +63,8 @@ public final class Лишнее {
             if (!Поесть.можноСамому(s)) continue;
             еда.add(i);
         }
-        еда.sort((a, b) -> Double.compare(Food.restores(мешок.getStack(a.intValue())), Food.restores(мешок.getStack(b.intValue()))));
+        // Сначала самая ценная еда остаётся себе; слабую уносим лишним (issue #56).
+        еда.sort((a, b) -> Double.compare(Food.restores(мешок.getStack(b.intValue())), Food.restores(мешок.getStack(a.intValue()))));
         double набрано = 0.0;
         Iterator iterator = еда.iterator();
         while (iterator.hasNext()) {
@@ -78,6 +80,9 @@ public final class Лишнее {
     }
 
     static boolean твоёИлиНужное(BoryaEntity who, ItemStack s) {
+        if (Compat.защищено(s)) {
+            return true;
+        }
         if (s.isIn(ItemTags.BEDS)) {
             return true;
         }
@@ -149,6 +154,21 @@ public final class Лишнее {
         return что;
     }
 
+    /** Преобладающая категория лишнего по количеству предметов, а не по первому слоту. */
+    private static int главнаяКатегория(List<ItemStack> лишнее) {
+        int[] счёт = new int[5];
+        for (ItemStack s : лишнее) {
+            int к = Сортировка.категория(s);
+            if (к < 0) continue;
+            счёт[к] += s.getCount();
+        }
+        int лучший = 0;
+        for (int i = 1; i < счёт.length; ++i) {
+            if (счёт[i] > счёт[лучший]) лучший = i;
+        }
+        return лучший;
+    }
+
     public static BlockPos сундук(BoryaEntity who, ServerWorld мир, double даль) {
         HomeMemory.Дом дом = who.дом().дом();
         if (дом == null || Math.hypot(who.getX() - дом.x(), who.getZ() - дом.z()) > даль + 24.0) {
@@ -160,7 +180,7 @@ public final class Лишнее {
         }
         int cx = MathHelper.floor((double)дом.x());
         int cz = MathHelper.floor((double)дом.z());
-        int нужная = Сортировка.категория(лишнее.get(0));
+        int нужная = Лишнее.главнаяКатегория(лишнее);
         BlockPos лучший = null;
         double ближе = Double.MAX_VALUE;
         int лучшийСчёт = Integer.MAX_VALUE;

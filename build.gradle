@@ -3,7 +3,7 @@ plugins {
     id 'maven-publish'
 }
 
-version = '1.5.21'
+version = '1.5.33'
 group = 'net.donila'
 
 // Версию Minecraft можно переопределить: -PmcVersion=1.21.11 -PyarnVersion=... -PfabricApiVersion=...
@@ -72,4 +72,14 @@ tasks.withType(JavaCompile).configureEach {
     options.release = 21
     // Декомпилированные исходники: показывать сразу все ошибки типизации.
     options.compilerArgs += ['-Xmaxerrs', '1000']
+}
+
+// Ручные in-game сцены «Проверка*» — только для dev-запуска (клиент их и зовёт
+// лишь в dev-окружении). В релизный JAR они давали ~11% веса и ложные
+// срабатывания сканеров. В dev классы остаются: runClient берёт не JAR, а
+// скомпилированные классы; вызов в McFriendClient идёт через отражение.
+tasks.named('jar') {
+    exclude 'net/donila/friend/debug/Проверка*'
+    exclude 'net/donila/friend/debug/ЗаписьСцены*'
+    exclude 'net/donila/friend/client/ПроверкаКлиент*'
 }

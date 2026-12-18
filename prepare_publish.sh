@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VERSION=1.5.21
+VERSION=$(grep -m1 "^version" build.gradle | sed "s/.*'\(.*\)'/\1/")
 FABRIC=build/libs/mcfriend-$VERSION.jar
 NEOFORGE=neoforge/build/libs/mcfriend-neoforge-$VERSION.jar
 FORGE=forge/build/libs/mcfriend-forge-$VERSION.jar
@@ -25,7 +25,12 @@ echo "=== проверка контрольных сумм ==="
 sha256sum -c SHA256.txt
 echo "=== проверка целостности ZIP ==="
 for j in mcfriend-$VERSION-1.21.1-*.jar; do
-    unzip -t "$j" > /dev/null && echo "$j: OK ($(unzip -l "$j" | grep -c '\.class') классов)"
+    if unzip -t "$j" > /dev/null 2>&1; then
+        echo "$j: OK ($(unzip -l "$j" | grep -c '\.class') классов)"
+    else
+        echo "$j: БИТЫЙ" >&2
+        exit 1
+    fi
 done
 
 cat > ЧИТАТЬ_ПЕРЕД_ПУБЛИКАЦИЕЙ.txt <<EOF

@@ -19,6 +19,7 @@ import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.Predicate;
 import net.donila.friend.McFriend;
+import net.donila.friend.compat.Compat;
 import net.donila.friend.debug.ActionLog;
 import net.donila.friend.debug.Panel;
 import net.donila.friend.debug.WeatherPanel;
@@ -202,6 +203,7 @@ Speaks {
     private int осматриваетсяДо;
     private static final TrackedData<Float> HUNT = DataTracker.registerData(BoryaEntity.class, (TrackedDataHandler)TrackedDataHandlerRegistry.FLOAT);
     private final Bubble bubble = new Bubble((MobEntity)this, SAYS);
+    private final net.donila.friend.task.SneakGreeting sneakGreeting = new net.donila.friend.task.SneakGreeting();
     private final Said said = new Said();
     private final Met met = new Met();
     private Identifier велено;
@@ -312,6 +314,7 @@ Speaks {
     private String ответПроводить = "";
     private boolean отказалиПроводить;
     private final Снаряжение снаряжение = new Снаряжение();
+    private final Compat совместимость = new Compat();
     private final ПодЗемлёй подЗемлёй = new ПодЗемлёй();
     private final Кирка кирка = new Кирка();
     private final Постройки постройки = new Постройки();
@@ -950,6 +953,7 @@ Speaks {
         }
         this.eyes.tick();
         this.bubble.tick();
+        this.sneakGreeting.tick(this);
         if (!this.getWorld().isClient && this.злится() && this.age % 100 == 0 && !this.bubble.говорит() && !this.isSleeping()) {
             this.вена(1.2f);
         }
@@ -2586,6 +2590,11 @@ Speaks {
     }
 
     public void домой() {
+        // Явный «домой» отменяет устаревшую добычу руды: иначе Боря находил
+        // новую жилу уже на пути домой и не доходил (перенос из форка 67102ee).
+        if (this.getWorld() instanceof ServerWorld мир) {
+            this.кирка().cancelForHome(мир);
+        }
         this.домойПоКнопке = true;
         this.домойРазошлись = false;
         this.домДошёл = false;
@@ -2880,6 +2889,7 @@ Speaks {
         this.долгийБег.tick(this);
         this.tasks.tick(this);
         this.снаряжение.тик(this);
+        this.совместимость.tick(this);
         this.запасБлоков.тик(this);
         this.запасДерева.тик(this);
         this.запасЖелеза.тик(this);
@@ -3198,7 +3208,9 @@ Speaks {
             копать = копать.чужое(this.твоёРядом());
         }
         Moves.Body сам = body.digging(this.digging || вШахте || this.выбираетсяНаружу() ? копать : копать.underfootOnly()).laying(стелет);
-        Moves.Body итог = this.вплавь || this.плывуПоневоле() ? сам : сам.afraidOfWater();
+        // Отдохнувший Боря по явному «домой» реку переплывёт, а не полезет
+        // в пещеру в обход (адаптация форка 161ddc8 под наш body()).
+        Moves.Body итог = this.вплавь || this.плывуПоневоле() || this.домойПоКнопке() && !net.donila.friend.meter.Tiredness.устал(this) ? сам : сам.afraidOfWater();
         return итог.danger(this.злыеРядом());
     }
 

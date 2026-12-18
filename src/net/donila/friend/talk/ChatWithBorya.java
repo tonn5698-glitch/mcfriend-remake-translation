@@ -40,6 +40,7 @@ public final class ChatWithBorya {
     }
 
     public static void register() {
+        net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> ПОСЛЕДНИЙ.remove(handler.getPlayer().getUuid()));
         ServerMessageEvents.CHAT_MESSAGE.register((message, sender, params) -> {
             Settings s = Settings.get();
             if (!s.enabled || !s.boryaAi || !s.настроен()) {

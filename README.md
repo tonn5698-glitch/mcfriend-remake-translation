@@ -5,7 +5,7 @@
 [![NeoForge](https://img.shields.io/badge/loader-NeoForge-F16436)](https://neoforged.net)
 [![Forge](https://img.shields.io/badge/loader-Forge-DEA15E)](https://files.minecraftforge.net)
 [![Java](https://img.shields.io/badge/Java-21-E76F00?logo=openjdk&logoColor=white)](https://adoptium.net)
-[![Version](https://img.shields.io/badge/version-1.5.21-blue)](https://github.com/tonn5698-glitch/mcfriend-remake-translation/releases)
+[![Version](https://img.shields.io/badge/version-1.5.33-blue)](https://github.com/tonn5698-glitch/mcfriend-remake-translation/releases)
 [![Build](https://github.com/tonn5698-glitch/mcfriend-remake-translation/actions/workflows/multiloader-release.yml/badge.svg)](https://github.com/tonn5698-glitch/mcfriend-remake-translation/actions/workflows/multiloader-release.yml)
 [![Languages](https://img.shields.io/badge/languages-VI%20%7C%20EN%20%7C%20RU-informational)](#ngôn-ngữ)
 [![Status](https://img.shields.io/badge/translation-in%20review-orange)](#trạng-thái-bản-dịch)

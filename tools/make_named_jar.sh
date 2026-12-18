@@ -4,7 +4,7 @@
 # обычный build/libs/mcfriend-X.jar, компиляция падает на первом же
 # обращении к классу игры («cannot access class_1299»).
 #
-# Запуск: bash tools/make_named_jar.sh 1.5.21
+# Запуск: bash tools/make_named_jar.sh 1.5.33
 # Кладёт tools-копии в neoforge/tools/ и forge/tools/.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -50,6 +50,9 @@ if [[ ! -f /tmp/opencode/named/mc-intermediary.jar ]]; then
 fi
 
 # 2. Мод: intermediary -> named.
+# tiny-remapper дописывает в существующий выходной JAR вместо перезаписи:
+# без rm в нём оставались классы от прошлой сборки (ловили «Проверки»).
+rm -f "$OUT"
 echo "== мод: intermediary -> named =="
 java -cp "$CP" net.fabricmc.tinyremapper.Main \
     "$SRC" "$OUT" "$YARN" intermediary named \

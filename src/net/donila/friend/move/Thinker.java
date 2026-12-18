@@ -15,7 +15,9 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
 public final class Thinker {
-    private static final ExecutorService POOL = Executors.newFixedThreadPool(Math.max(1, Integer.getInteger("mcfriend.thinkers", 1)), job -> {
+    // Раньше был 1 поток на всех Борь: при 20 игроках поиски стояли в очереди
+    // секундами, а Боря в это время просто ждал. -Dmcfriend.thinkers переопределяет.
+    private static final ExecutorService POOL = Executors.newFixedThreadPool(Math.max(1, Integer.getInteger("mcfriend.thinkers", Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors() - 1)))), job -> {
         Thread thread = new Thread(job, "Ходок: поиск пути");
         thread.setDaemon(true);
         thread.setPriority(1);

@@ -72,6 +72,8 @@ extends PersistentState {
     volatile boolean киркаШахтыПоказана;
     volatile long вместеВШахте;
     volatile List<String> рудыУчёбы = List.of();
+    /** Счётчик изменений профиля: сеть сравнивает его, а не весь NBT. */
+    volatile long версия;
     volatile boolean первыйУголь;
     volatile boolean первоеЖелезо;
     volatile boolean первыйЛазурит;
@@ -205,6 +207,18 @@ extends PersistentState {
 
     /** Метка null в аргументах пакета. */
     static final String НЕТ = "\u0000";
+
+    /** Версия профиля для сети; -1, если профиля ещё нет. */
+    static long версияПрофиля(UUID чей) {
+        WorldSkills к = КОРЕНЬ;
+        if (к == null) {
+            return -1L;
+        }
+        synchronized (к) {
+            WorldSkills п = к.профили.get(чей);
+            return п == null ? -1L : п.версия;
+        }
+    }
 
     /** Профиль хозяина для отправки клиенту. Не создаёт новый профиль. */
     static NbtCompound снимок(UUID чей) {
@@ -351,6 +365,7 @@ extends PersistentState {
     }
 
     void изменено() {
+        ++this.версия;
         if (this.мойКорень != null) {
             this.мойКорень.markDirty();
         } else if (this == КОРЕНЬ) {

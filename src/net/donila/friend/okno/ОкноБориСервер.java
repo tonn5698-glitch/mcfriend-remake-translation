@@ -5,8 +5,11 @@ package net.donila.friend.okno;
 
 import java.util.Iterator;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import net.donila.friend.entity.BoryaEntity;
 import net.donila.friend.entity.ModEntities;
 import net.donila.friend.entity.МешокБори;
@@ -22,6 +25,7 @@ import net.donila.friend.task.Вернуть;
 import net.donila.friend.task.ДругойМир;
 import net.donila.friend.task.Получил;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.inventory.Inventory;
@@ -39,6 +43,7 @@ import net.minecraft.world.World;
 public final class ОкноБориСервер {
     static final int ЧАСТО = 10;
     static final int МИР = 5;
+    private static final Map<UUID, Long> ПОСЛЕДНЕЕ_ОТКРЫТИЕ = new HashMap<UUID, Long>();
 
     private ОкноБориСервер() {
     }
@@ -51,21 +56,31 @@ public final class ОкноБориСервер {
         PayloadTypeRegistry.playS2C().register(ОкноБориМир.TYPE, ОкноБориМир.CODEC);
         PayloadTypeRegistry.playS2C().register(ОкноБориСущества.TYPE, ОкноБориСущества.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(ОкноБориОткрыть.TYPE, (просьба, context) -> context.server().execute(() -> ОкноБориСервер.открыть(context.player())));
+        ServerPlayConnectionEvents.DISCONNECT.register((обработчик, сервер) -> ПОСЛЕДНЕЕ_ОТКРЫТИЕ.remove(обработчик.getPlayer().getUuid()));
         ServerTickEvents.END_SERVER_TICK.register(ОкноБориСервер::тик);
     }
 
     public static BoryaEntity чей(ServerPlayerEntity игрок) {
-        BoryaEntity тут = игрок.getServerWorld().getEntitiesByType(ModEntities.BORYA, б -> б.isAlive()).stream().min(Comparator.comparingDouble(arg_0 -> ((ServerPlayerEntity)игрок).squaredDistanceTo(arg_0))).orElse(null);
+        // Только свой Боря: раньше окно показывало ближайшего любого Бори —
+        // чужой игрок получал живой обзор чужой базы с любого места сервера.
+        BoryaEntity тут = игрок.getServerWorld().getEntitiesByType(ModEntities.BORYA, б -> б.isAlive() && б.мой(игрок)).stream().min(Comparator.comparingDouble(arg_0 -> ((ServerPlayerEntity)игрок).squaredDistanceTo(arg_0))).orElse(null);
         if (тут == null && !ДругойМир.верхний((World)игрок.getServerWorld())) {
             for (ServerWorld мир : игрок.server.getWorlds()) {
                 if (тут != null || !ДругойМир.верхний((World)мир)) continue;
-                тут = мир.getEntitiesByType(ModEntities.BORYA, б -> б.isAlive()).stream().findFirst().orElse(null);
+                тут = мир.getEntitiesByType(ModEntities.BORYA, б -> б.isAlive() && б.мой(игрок)).stream().findFirst().orElse(null);
             }
         }
         return тут;
     }
 
     static void открыть(ServerPlayerEntity игрок) {
+        // Открытие шлёт несколько снимков мира; спам пакетом = спам потоками.
+        long сейчас = игрок.server.getTicks();
+        Long было = ПОСЛЕДНЕЕ_ОТКРЫТИЕ.get(игрок.getUuid());
+        if (было != null && сейчас - было < 20L) {
+            return;
+        }
+        ПОСЛЕДНЕЕ_ОТКРЫТИЕ.put(игрок.getUuid(), сейчас);
         BoryaEntity боря = ОкноБориСервер.чей(игрок);
         if (боря == null) {
             игрок.sendMessage((Text)Text.literal((String)"Бори в этом мире нет"), true);

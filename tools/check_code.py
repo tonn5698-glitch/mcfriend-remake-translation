@@ -52,10 +52,20 @@ def scan_sources():
     return findings
 
 
-def compile_project(task: str):
+# Все три загрузчика: раньше проверялся только Fabric, а ремап-регрессии
+# портов ловились только ручным запуском игры.
+PROJECTS = [
+    ("fabric", ["./gradlew", "{task}", "--no-daemon", "--console=plain"], ROOT),
+    ("neoforge", ["./gradlew", "-p", "neoforge", "{task}", "--no-daemon", "--console=plain"], ROOT),
+    ("forge", ["./gradlew", "{task}", "--no-daemon", "--console=plain"], ROOT / "forge"),
+]
+
+
+def compile_project(task: str, cmd=None, cwd=None):
+    cmd = cmd or ["./gradlew", task, "--no-daemon", "--console=plain"]
     proc = subprocess.run(
-        ["./gradlew", task, "--no-daemon", "--console=plain"],
-        cwd=ROOT,
+        [c.format(task=task) if "{task}" in c else c for c in cmd],
+        cwd=cwd or ROOT,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,
@@ -95,24 +105,29 @@ def main():
     if not findings:
         out.append("не найдено")
 
-    if args.skip_compile:
-        code, errors, raw = 0, [], ""
-    else:
-        code, errors, raw = compile_project(args.task)
-        # Gradle печатает ошибки дважды (в логе задачи и в сводке failures).
-        errors = sorted({(f.strip(), int(no), msg.strip()) for f, no, msg in errors})
+    errors = []
+    code = 0
+    if not args.skip_compile:
+        out.append("\n=== Компиляция ===")
+        for label, cmd, cwd in PROJECTS:
+            pcode, perrors, _raw = compile_project(args.task, cmd, cwd)
+            # Gradle печатает ошибки дважды (в логе задачи и в сводке failures).
+            perrors = sorted({(f.strip(), int(no), msg.strip()) for f, no, msg in perrors})
+            errors.extend((label, f, no, msg) for f, no, msg in perrors)
+            if pcode != 0:
+                code = pcode
+            out.append(f"[{label}] код выхода: {pcode}, ошибок: {len(perrors)}")
         out.append("\n=== Ошибки компилятора ===")
         grouped = defaultdict(list)
-        for f, no, msg in errors:
-            grouped[f].append((no, msg))
-        for f, rows in sorted(grouped.items()):
-            out.append(f"{f}: {len(rows)}")
+        for label, f, no, msg in errors:
+            grouped[(label, f)].append((no, msg))
+        for (label, f), rows in sorted(grouped.items()):
+            out.append(f"[{label}] {f}: {len(rows)}")
             for no, msg in rows:
                 out.append(f"  {no}: {msg}")
         out.append(f"\nВсего ошибок: {len(errors)}")
-        out.append(f"Код выхода Gradle: {code}")
         if not errors:
-            out.append("компиляция прошла успешно")
+            out.append("компиляция всех загрузчиков прошла успешно")
 
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text("\n".join(out) + "\n", encoding="utf-8")

@@ -129,18 +129,16 @@ public final class ЗлыеВокругБори {
     }
 
     public static int злых(ServerWorld мир, Set<Long> куски) {
-        int x0 = Integer.MAX_VALUE;
-        int z0 = Integer.MAX_VALUE;
-        int x1 = Integer.MIN_VALUE;
-        int z1 = Integer.MIN_VALUE;
+        // Считаем по чанкам из множества, а не одним Box-ом от min до max:
+        // раньше Бори на разных концах карты делали ящик размером с мир.
+        int злых = 0;
         for (long к : куски) {
-            x0 = Math.min(x0, ChunkPos.getPackedX((long)к));
-            z0 = Math.min(z0, ChunkPos.getPackedZ((long)к));
-            x1 = Math.max(x1, ChunkPos.getPackedX((long)к));
-            z1 = Math.max(z1, ChunkPos.getPackedZ((long)к));
+            int cx = ChunkPos.getPackedX(к);
+            int cz = ChunkPos.getPackedZ(к);
+            Box рамка = new Box((double)cx * 16.0, (double)мир.getBottomY(), (double)cz * 16.0, (double)(cx + 1) * 16.0, (double)мир.getTopY(), (double)(cz + 1) * 16.0);
+            злых += мир.getEntitiesByClass(MobEntity.class, рамка, м -> м.getType().getSpawnGroup() == SpawnGroup.MONSTER && !м.isPersistent() && !м.cannotDespawn()).size();
         }
-        Box рамка = new Box((double)x0 * 16.0, (double)мир.getBottomY(), (double)z0 * 16.0, (double)(x1 + 1) * 16.0, (double)мир.getTopY(), (double)(z1 + 1) * 16.0);
-        return мир.getEntitiesByClass(MobEntity.class, рамка, м -> м.getType().getSpawnGroup() == SpawnGroup.MONSTER && !м.isPersistent() && !м.cannotDespawn() && куски.contains(ChunkPos.toLong((BlockPos)м.getBlockPos()))).size();
+        return злых;
     }
 }
 

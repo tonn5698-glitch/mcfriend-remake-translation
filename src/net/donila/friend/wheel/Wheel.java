@@ -576,6 +576,11 @@ public final class Wheel {
         }
         BlockPos кровать = выбор.кровать() == Long.MIN_VALUE ? null : Wheel.кровать(игрок, выбор.кровать());
         BlockPos цель = выбор.кровать() == Long.MIN_VALUE || кровать != null ? null : BlockPos.fromLong(выбор.кровать());
+        // Та же проверка, что в открыть(): цель из пакета без предела
+        // расстояния отправляла Борю через всю загруженную карту.
+        if (цель != null && (игрок.getEyePos().distanceTo(цель.toCenterPos()) > 32.0 || !игрок.getServerWorld().isChunkLoaded(цель.getX() >> 4, цель.getZ() >> 4))) {
+            return false;
+        }
         WheelShow.Ответ ответ = Wheel.ответы(игрок, боря, кровать, цель).stream().filter(о -> о.id().equals(выбор.id())).findFirst().orElse(null);
         if (ответ == null || !ответ.можно()) {
             McFriend.LOGGER.info("Боря: колесо — «{}» уже нельзя", выбор.id());

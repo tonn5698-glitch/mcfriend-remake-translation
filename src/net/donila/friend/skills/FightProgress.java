@@ -33,7 +33,7 @@ public final class FightProgress {
 
     public static synchronized boolean взять(String id) {
         WorldSkills н = WorldSkills.get();
-        if (н.очкиБоя <= 0 || FightProgress.взят(id)) {
+        if (н.очкиБоя <= 0 || FightProgress.взят(id) || !ЦепочкиУзлов.можноКупить("fight", id)) {
             return false;
         }
         --н.очкиБоя;

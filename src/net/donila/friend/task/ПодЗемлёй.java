@@ -40,6 +40,7 @@ import net.donila.friend.task.Теснота;
 import net.donila.friend.task.Уверенность;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.Entity;
@@ -164,7 +165,23 @@ public final class ПодЗемлёй {
         if (state.isIn(BlockTags.DIAMOND_ORES)) {
             return Руда.АЛМАЗ;
         }
+        if (state.isIn(BlockTags.COPPER_ORES)) {
+            return Руда.МЕДЬ;
+        }
+        // Прочие руды мassistantов по общим тегам — одной группой «другая».
+        if (state.isIn(ОБЫЧНЫЕ_РУДЫ) || state.isIn(ДОП_РУДЫ)) {
+            return Руда.ДРУГАЯ;
+        }
         return null;
+    }
+
+    private static final net.minecraft.registry.tag.TagKey<Block> ОБЫЧНЫЕ_РУДЫ = net.minecraft.registry.tag.TagKey.of(net.minecraft.registry.RegistryKeys.BLOCK, net.minecraft.util.Identifier.of("c", "ores"));
+    private static final net.minecraft.registry.tag.TagKey<Block> ДОП_РУДЫ = net.minecraft.registry.tag.TagKey.of(net.minecraft.registry.RegistryKeys.BLOCK, net.minecraft.util.Identifier.of("mcfriend", "additional_ores"));
+
+    static boolean sameOre(BlockState sample, BlockState candidate) {
+        Руда kind = ПодЗемлёй.руда(sample);
+        return kind != null && kind == ПодЗемлёй.руда(candidate)
+                && (kind != Руда.ДРУГАЯ || sample.isOf(candidate.getBlock()));
     }
 
     public Показ ждёт() {
@@ -1011,17 +1028,24 @@ public final class ПодЗемлёй {
         long сейчас = мир.getTime();
         this.капалоГде.removeIf(к -> к.getSquaredDistance((Vec3i)who.getBlockPos()) > 4096.0);
         for (boolean лава : new boolean[]{true, false}) {
-            BlockPos потолок;
-            String метка;
-            String string = метка = лава ? "лава сверху" : "вода сверху";
-            if (сейчас - this.приметаВ.getOrDefault(метка, -2400L) < 2400L || лава && ПодЗемлёй.лаваТебеВидна(мир, who) || (потолок = this.капли(мир, who, лава)) == null) continue;
+            String метка = лава ? "лава сверху" : "вода сверху";
+            if (сейчас - this.приметаВ.getOrDefault(метка, -2400L) < 2400L) continue;
+            // Остывание ставим до скана: раньше оно было только при находке,
+            // и в сухой пещере сканы повторялись каждые 40 тиков вечно.
+            this.приметаВ.put(метка, сейчас);
+            if (лава && ПодЗемлёй.лаваТебеВидна(мир, who)) continue;
+            BlockPos потолок = this.капли(мир, who, лава);
+            if (потолок == null) continue;
             this.капалоГде.add(потолок);
             this.сказатьПримету(who, метка, new Vec3d((double)потолок.getX() + 0.5, (double)потолок.getY() - 0.05, (double)потолок.getZ() + 0.5));
             return;
         }
-        if (сейчас - this.приметаВ.getOrDefault("лава звук", -2400L) >= 2400L && ПодЗемлёй.лаваЗаСтеной(мир, who) && !ПодЗемлёй.лаваТебеВидна(мир, who)) {
-            who.eyes().оглянуться(who.getEyePos().add(who.getRotationVector().multiply(-4.0)), 30);
-            this.сказатьПримету(who, "лава звук", null);
+        if (сейчас - this.приметаВ.getOrDefault("лава звук", -2400L) >= 2400L) {
+            this.приметаВ.put("лава звук", сейчас);
+            if (ПодЗемлёй.лаваЗаСтеной(мир, who) && !ПодЗемлёй.лаваТебеВидна(мир, who)) {
+                who.eyes().оглянуться(who.getEyePos().add(who.getRotationVector().multiply(-4.0)), 30);
+                this.сказатьПримету(who, "лава звук", null);
+            }
         }
     }
 
@@ -1195,6 +1219,8 @@ public final class ПодЗемлёй {
         ЛАЗУРИТ("лазурит", 4, "лазурит", "обычный", "спокойно"),
         ЗОЛОТО("золото", 5, "золото", "радость", "радость"),
         ИЗУМРУД("изумруд", 8, "изумруд", "удивление", "радость"),
+        МЕДЬ("медь", 2, "медь", "обычный", "спокойно"),
+        ДРУГАЯ("другая руда", 3, "руда", "обычный", "спокойно"),
         АЛМАЗ("алмаз", 9, "алмазы", "удивление", "радость");
 
         public final String метка;

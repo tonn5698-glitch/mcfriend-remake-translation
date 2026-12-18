@@ -50,7 +50,7 @@ extends ScreenHandler {
 
     public static void register() {
         AttackEntityCallback.EVENT.register((игрок, мир, рука, кто, попал) -> {
-            if (кто instanceof BoryaEntity && BoryaBag.можно(игрок) && !миромКлиент(мир)) {
+            if (кто instanceof BoryaEntity && ((BoryaEntity)кто).мой(игрок) && BoryaBag.можно(игрок) && !миромКлиент(мир)) {
                 BoryaBag.открыть(игрок, (BoryaEntity)кто);
                 return ActionResult.SUCCESS;
             }
@@ -58,7 +58,7 @@ extends ScreenHandler {
         });
         // Shift + ПКМ по Боре — окно заказа добычи (обычный ПКМ — диалог/ followers).
         UseEntityCallback.EVENT.register((игрок, мир, рука, кто, удар) -> {
-            if (!(кто instanceof BoryaEntity) || !игрок.isSneaking() || игрок.isSpectator()) {
+            if (!(кто instanceof BoryaEntity) || !((BoryaEntity)кто).мой(игрок) || !игрок.isSneaking() || игрок.isSpectator()) {
                 return ActionResult.PASS;
             }
             if (!миромКлиент(мир)) {
@@ -146,7 +146,7 @@ extends ScreenHandler {
     }
 
     public boolean canUse(PlayerEntity player) {
-        return this.чей == null || this.чей.isAlive() && player.squaredDistanceTo((Entity)this.чей) <= 64.0 && !player.isSpectator();
+        return this.чей == null || this.чей.мой(player) && this.чей.isAlive() && player.squaredDistanceTo((Entity)this.чей) <= 64.0 && !player.isSpectator();
     }
 
     public void onClosed(PlayerEntity player) {

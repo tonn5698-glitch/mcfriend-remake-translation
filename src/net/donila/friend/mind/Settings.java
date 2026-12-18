@@ -52,6 +52,12 @@ public class Settings {
     public boolean lowGraphics = false;
     // Язык интерфейса и реплик Бори: "ru", "vi" или "en". Задаёт владелец сервера.
     public String language = "ru";
+    /**
+     * Совместимость с чужими модами (TaCZ, Create, Sophisticated Backpacks,
+     * Aeronautics): Боря держит их оружие, носит рюкзак и реагирует фразами.
+     * false — он этих предметов не замечает (issue #41).
+     */
+    public boolean compatMods = true;
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static Settings current;
     public double idleStandMinSeconds = 4.0;
@@ -175,7 +181,16 @@ public class Settings {
         Path path = Settings.file();
         try {
             Files.createDirectories(path.getParent(), new FileAttribute[0]);
-            Files.writeString(path, (CharSequence)GSON.toJson(this), StandardCharsets.UTF_8, new OpenOption[0]);
+            // Пишем рядом и меняем атомарно: прямая запись при краше посередине
+            // оставляла обрезанный JSON вместо конфига.
+            Path tmp = path.resolveSibling(path.getFileName() + ".tmp");
+            Files.writeString(tmp, (CharSequence)GSON.toJson(this), StandardCharsets.UTF_8, new OpenOption[0]);
+            try {
+                Files.move(tmp, path, java.nio.file.StandardCopyOption.ATOMIC_MOVE, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
+            catch (java.nio.file.AtomicMoveNotSupportedException unsupported) {
+                Files.move(tmp, path, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
             McFriend.LOGGER.info("Настройки записаны: {}", path);
         }
         catch (IOException e) {

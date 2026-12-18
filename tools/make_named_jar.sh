@@ -5,13 +5,16 @@
 # обращении к классу игры («cannot access class_1299»).
 #
 # Запуск: bash tools/make_named_jar.sh 1.5.33
-# Кладёт tools-копии в neoforge/tools/ и forge/tools/.
+# Кладёт tools-копии в neoforge/tools/ и forge/tools/, включая named Minecraft
+# classpath для корректного remap полей, методов и mixin-аннотаций.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 VER="${1:-$(grep -m1 "^version" build.gradle | sed "s/.*'\(.*\)'/\1/")}"
 SRC="build/libs/mcfriend-$VER.jar"
 OUT="/tmp/opencode/named/mcfriend-$VER-named.jar"
+STUBS="/tmp/opencode/named/minecraft-named-stubs-1.21.1.jar"
+MC_INTERMEDIARY="/tmp/opencode/named/mc-intermediary.jar"
 LOOM="$HOME/.gradle/caches/fabric-loom/1.21.1"
 YARN="$LOOM/net.fabricmc.yarn.1_21_1.1.21.1+build.3-v2/mappings.tiny"
 
@@ -44,7 +47,7 @@ mkdir -p /tmp/opencode/named
 if [[ ! -f /tmp/opencode/named/mc-intermediary.jar ]]; then
     echo "== minecraft: official -> intermediary =="
     java -cp "$CP" net.fabricmc.tinyremapper.Main \
-        "$LOOM/minecraft-merged.jar" /tmp/opencode/named/mc-intermediary.jar \
+        "$LOOM/minecraft-merged.jar" "$MC_INTERMEDIARY" \
         "$LOOM/intermediary-v2.tiny" official intermediary \
         "$LOOM/minecraft-merged.jar"
 fi
@@ -56,11 +59,20 @@ rm -f "$OUT"
 echo "== мод: intermediary -> named =="
 java -cp "$CP" net.fabricmc.tinyremapper.Main \
     "$SRC" "$OUT" "$YARN" intermediary named \
-    /tmp/opencode/named/mc-intermediary.jar --mixin
+    "$MC_INTERMEDIARY" --mixin
 
-# 3. Раскладываем по портам.
+# 3. Named Minecraft classpath нужен Tiny Remapper для разрешения членов и
+#    переименования целей в mixin-аннотациях.
+rm -f "$STUBS"
+echo "== minecraft: intermediary -> named =="
+java -cp "$CP" net.fabricmc.tinyremapper.Main \
+    "$MC_INTERMEDIARY" "$STUBS" "$YARN" intermediary named \
+    "$MC_INTERMEDIARY"
+
+# 4. Раскладываем по портам.
 cp "$OUT" "neoforge/tools/mcfriend-$VER-named.jar"
 cp "$OUT" "forge/tools/mcfriend-$VER-named.jar"
+cp "$STUBS" "neoforge/tools/minecraft-named-stubs-1.21.1.jar"
 
 echo "== готово: $OUT =="
-echo "Дальше: (cd forge && ./gradlew build) && ./gradlew -p neoforge build"
+echo "Дальше: сгенерируй neoforge/tools/yarn-to-mojang.tiny, затем собери порты."

@@ -1,7 +1,9 @@
 package net.donila.friend.task;
 
 import java.util.List;
+import net.donila.friend.McFriend;
 import net.donila.friend.build.BuildSkills;
+import net.donila.friend.compat.Compat;
 import net.donila.friend.build.Проект;
 import net.donila.friend.build.Стройки;
 import net.donila.friend.build.Чертёж;
@@ -12,6 +14,7 @@ import net.donila.friend.talk.Lines;
 import net.donila.friend.talk.Remark;
 import net.minecraft.block.BarrelBlock;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.ChestBlock;
 import net.minecraft.inventory.Inventory;
@@ -155,6 +158,17 @@ public final class Строит implements Task {
             проект.шаг(проект.шаг() + 1);
             return;
         }
+        if (Compat.createОхраняемыйБлок(мир.getBlockState(где))) {
+            if (сейчас - this.спросилВ > 200L) {
+                this.спросилВ = сейчас;
+                Remark.сказать(who, Lines.МОД_CREATE_НЕЛЬЗЯ, null);
+                McFriend.LOGGER.info("Боря: стройка — на месте {} стоит блок Create, не затираю", где.toShortString());
+            }
+            return;
+        }
+        if (Compat.smartNpcНельзя(who, где)) {
+            return;
+        }
         Inventory ящик = this.ящикДля(мир, проект, э.ресурс());
         if (э.ресурс() != null && !this.естьРесурс(who, мир, проект, ящик, э.ресурс())) {
             return;
@@ -276,7 +290,7 @@ public final class Строит implements Task {
                         if (!мир.isChunkLoaded(где.getX() >> 4, где.getZ() >> 4)) {
                             continue;
                         }
-                        if (мир.getBlockState(где).getBlock() != блок || отметки.есть(где)) {
+                        if (мир.getBlockState(где).getBlock() != блок || отметки.есть(где) || Compat.createОхраняемыйБлок(мир.getBlockState(где)) || Compat.smartNpcОхраняемыйБлок(мир, где)) {
                             continue;
                         }
                         who.swingHand(Hand.MAIN_HAND);
@@ -321,11 +335,14 @@ public final class Строит implements Task {
                 for (BlockPos где : кусок.getBlockEntities().keySet()) {
                     if (Math.abs(где.getX() - центр.getX()) > радиус
                         || Math.abs(где.getZ() - центр.getZ()) > радиус
-                        || Math.abs(где.getY() - центр.getY()) > 6) {
+                        || Math.abs(где.getY() - центр.getY()) > 6
+                        || Compat.smartNpcОхраняемыйБлок(мир, где)) {
                         continue;
                     }
-                    Block блок = мир.getBlockState(где).getBlock();
-                    if (!(блок instanceof ChestBlock) && !(блок instanceof BarrelBlock)) {
+                    BlockState состояние = мир.getBlockState(где);
+                    Block блок = состояние.getBlock();
+                    if (!(блок instanceof ChestBlock) && !(блок instanceof BarrelBlock)
+                        && !Compat.createХранилищеБлок(состояние)) {
                         continue;
                     }
                     Inventory ящик = Строит.сундук(мир, где);

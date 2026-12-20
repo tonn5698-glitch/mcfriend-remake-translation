@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 import net.donila.friend.McFriend;
+import net.donila.friend.compat.Compat;
 import net.donila.friend.entity.BoryaEntity;
 import net.donila.friend.entity.МешокБори;
 import net.donila.friend.home.HomeGuess;
@@ -182,6 +183,7 @@ public final class Burrow {
         BlockPos лучше = null;
         double ближе = 256.0;
         for (BlockPos p : места) {
+            if (Compat.smartNpcОхраняемыйБлок(мир, p)) continue;
             double даль = p.getSquaredDistance((Position)who.getPos());
             if (!(даль < ближе)) continue;
             ближе = даль;
@@ -292,6 +294,9 @@ public final class Burrow {
     }
 
     private static boolean пусто(ServerWorld мир, BlockPos p) {
+        if (Compat.smartNpcОхраняемыйБлок(мир, p)) {
+            return false;
+        }
         BlockState s = мир.getBlockState(p);
         return s.getFluidState().isEmpty() && (s.isAir() || s.isReplaceable());
     }
@@ -319,7 +324,7 @@ public final class Burrow {
         double всего = 0.0;
         for (BlockPos p : где) {
             BlockState s = мир.getBlockState(p);
-            if (s.isAir() || мир.getBlockEntity(p) != null || !s.isFullCube((BlockView)мир, p)) {
+            if (Compat.smartNpcОхраняемыйБлок(мир, p) || s.isAir() || мир.getBlockEntity(p) != null || !s.isFullCube((BlockView)мир, p)) {
                 return -1.0;
             }
             double тиков = Breaking.ticks((BlockView)мир, p, s, Burrow.лучшийДля(who, s));
@@ -529,6 +534,15 @@ public final class Burrow {
 
     static boolean выкопать(BoryaEntity who, ServerWorld мир, BlockPos где, Object чей) {
         BlockState s = мир.getBlockState(где);
+        if (Compat.createОхраняемыйБлок(s)) {
+            // Механизм или постройку Create Боря не разбирает.
+            мир.setBlockBreakingInfo(who.getId(), где, -1);
+            return false;
+        }
+        if (Compat.smartNpcНельзя(who, где)) {
+            мир.setBlockBreakingInfo(who.getId(), где, -1);
+            return false;
+        }
         if (s.isAir() || s.getHardness((BlockView)мир, где) < 0.0f) {
             мир.setBlockBreakingInfo(who.getId(), где, -1);
             return true;
@@ -566,6 +580,9 @@ public final class Burrow {
     }
 
     static boolean поставить(BoryaEntity who, ServerWorld мир, BlockPos где) {
+        if (Compat.smartNpcНельзя(who, где)) {
+            return false;
+        }
         Inventory object;
         ItemStack чем;
         ItemStack itemStack = чем = Moves.canLayWith(who.getMainHandStack()) ? who.getMainHandStack() : ItemStack.EMPTY;

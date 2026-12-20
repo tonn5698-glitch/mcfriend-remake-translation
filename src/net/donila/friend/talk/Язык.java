@@ -7,6 +7,7 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import net.donila.friend.McFriend;
 
@@ -19,9 +20,11 @@ public final class Язык {
 
     private Язык() {}
 
-    public static void установить(String язык) {
-        if (язык == null || язык.isBlank()) return;
-        String raw = язык.trim().toLowerCase(java.util.Locale.ROOT);
+    public static synchronized void установить(String язык) {
+        if (язык == null || язык.isBlank()) {
+            return;
+        }
+        String raw = язык.trim().toLowerCase(Locale.ROOT);
         String новый = raw.startsWith("en") ? "en" : (raw.startsWith("vi") ? "vi" : "ru");
         if (!новый.equals(код)) {
             код = новый;
@@ -47,6 +50,7 @@ public final class Язык {
         Map<String, String> готовый = словарь;
         if (язык.equals(загруженныйКод)) return готовый;
         synchronized (Язык.class) {
+            язык = код;
             if (язык.equals(загруженныйКод)) return словарь;
             HashMap<String, String> новый = new HashMap<>();
             String файл = "/assets/mcfriend/lang/ui_" + язык + ".json";

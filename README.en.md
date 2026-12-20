@@ -6,7 +6,7 @@
 
 A Fabric mod for **Minecraft 1.21.1 (Java 21)**. The original mod was made by
 **DoNila**; this repository is a community reverse-engineering, cleanup and
-porting effort. `fabric.mod.json`: id `mcfriend`, version **1.5.33**, name
+porting effort. `fabric.mod.json`: id `mcfriend`, version **1.5.35**, name
 **Borya** (`Боря` in Russian). License: **All-Rights-Reserved**, but the author
 allowed the community to extend and port the mod for free — see
 `docs/AUTHOR_PERMISSION.md`.
@@ -16,10 +16,10 @@ them, talks (built-in lines or an OpenAI-compatible model), helps dig, build and
 chop trees, sleeps in a bed, fights mobs and develops skill trees for combat,
 mining and building.
 
-**Languages:** the interface and Borya's dialogue switch automatically to the
-language of the game client (Russian or English). The English dialogue is in
-`assets/mcfriend/lines_en/`; the Russian originals stay in
-`assets/mcfriend/lines/`.
+**Languages:** the interface and Borya's dialogue support Russian, English, and
+Vietnamese. The English dialogue is in `assets/mcfriend/lines_en/`, the
+Vietnamese translation is in `assets/mcfriend/lines_vi/`, and the Russian
+originals stay in `assets/mcfriend/lines/`.
 
 ## Building (new mechanic)
 

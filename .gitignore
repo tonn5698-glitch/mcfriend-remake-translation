@@ -38,9 +38,24 @@ launcher-backup/
 __pycache__/
 *.pyc
 
-# Порт 1.16.5
-mc1165/build/
-mc1165/.gradle/
+# Порт 1.16.5 живёт вне основного репозитория (копия дерева на 127k строк
+# не собирается и расходится с src). Локально папка остаётся, в git её нет.
+mc1165/
+
+# Сгенерированные маппинги/JAR портов: восстанавливаются генераторами
+# в forge/tools и neoforge/tools (build_mappings.py, make_full_tiny.py,
+# make_mappings.py). В git они давали ~93 МБ пака и дубли между портами.
+forge/tools/mappings/
+forge/tools/*.tiny
+forge/tools/member-map.json
+forge/tools/mcfriend-*-named.jar
+neoforge/tools/*.tiny
+neoforge/tools/client_mappings.txt
+neoforge/tools/minecraft-named-stubs-*.jar
+neoforge/tools/game-mojmap.jar
+neoforge/tools/neoform-*.zip
+neoforge/tools/mcfriend-*-named.jar
+publish/*.jar
 
 # Тестовые серверы Gradle (мир, конфиги, логи)
 /run/

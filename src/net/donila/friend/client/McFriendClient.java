@@ -29,7 +29,6 @@ import net.donila.friend.client.wheel.WheelScreen;
 import net.donila.friend.client.ВерстакПризрак;
 import net.donila.friend.client.КамераПовтора;
 import net.donila.friend.client.МирЗагруженКлиент;
-import net.donila.friend.client.ПроверкаКлиент;
 import net.donila.friend.debug.BoxReport;
 import net.donila.friend.debug.ChiselMode;
 import net.donila.friend.debug.HoldKeys;
@@ -127,7 +126,16 @@ implements ClientModInitializer {
         }
         SkillsScreen.клавиша = openSkills = KeyBindingHelper.registerKeyBinding((KeyBinding)new KeyBinding("key.mcfriend.skills", InputUtil.Type.KEYSYM, 75, "category.mcfriend"));
         WheelScreen.клавиша = openWheel = KeyBindingHelper.registerKeyBinding((KeyBinding)new KeyBinding("key.mcfriend.wheel", InputUtil.Type.KEYSYM, 82, "category.mcfriend"));
-        ПроверкаКлиент.register();
+        // Сцены «Проверка*» не попадают в релизный JAR (см. build.gradle),
+        // поэтому зовём их через отражение и только в dev-окружении:
+        // прямой вызов класса, которого нет в JAR, уронил бы старт игры.
+        if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
+            try {
+                Class.forName("net.donila.friend.client.ПроверкаКлиент").getMethod("register").invoke(null);
+            }
+            catch (ReflectiveOperationException | LinkageError ignored) {
+            }
+        }
         КомандыКлиента.register();
         openMark = KeyBindingHelper.registerKeyBinding((KeyBinding)new KeyBinding("key.mcfriend.mark", InputUtil.Type.KEYSYM, 66, "category.mcfriend"));
         lowGraphicsKey = KeyBindingHelper.registerKeyBinding((KeyBinding)new KeyBinding("key.mcfriend.low_graphics", InputUtil.Type.KEYSYM, 71, "category.mcfriend"));
@@ -171,6 +179,7 @@ implements ClientModInitializer {
             }
         }));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+            SkillsScreen.шахтуСразу = false;
             PathDebugRenderer.forget();
             RouteDebugRenderer.forget();
             BoxRenderer.forget();
@@ -291,6 +300,9 @@ implements ClientModInitializer {
         WorldRenderEvents.AFTER_ENTITIES.register(PlacedRenderer::render);
         WorldRenderEvents.AFTER_ENTITIES.register(BedPawRenderer::render);
         WorldRenderEvents.AFTER_ENTITIES.register(ВерстакПризрак::render);
+        // В самом конце инициализации: если что-то здесь упадёт на портах,
+        // клавиши и обработчики выше уже зарегистрированы (issue #53).
+        RescueMarkerHud.register();
         // Последним: английские копии клиентских команд (/отметка → /mark …).
         net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback.EVENT.register((команды, среда) -> net.donila.friend.talk.КомандыEn.зеркала(команды));
     }

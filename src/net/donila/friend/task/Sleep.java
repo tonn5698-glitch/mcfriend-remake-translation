@@ -179,11 +179,11 @@ implements Task {
         if (who.isSleeping()) {
             return true;
         }
-        if (who.age % 20 != 0 || !((world = who.getWorld()) instanceof ServerWorld)) {
+        if (who.ordered() || who.age % 20 != 0 || !((world = who.getWorld()) instanceof ServerWorld)) {
             return false;
         }
         ServerWorld мир = (ServerWorld)world;
-        if (who.вПутиДомой() && !Tiredness.устал(who)) {
+        if (who.вПутиДомой() && !Tiredness.устал(who) && !Sleep.тыЛёг(мир, who)) {
             return false;
         }
         if (who.hurtTime > 0) {
@@ -212,7 +212,9 @@ implements Task {
         who.кровать().проверить(who);
         who.кровать().изМешка(who, мир);
         BlockPos куда = Sleep.кудаЛечь(мир, who);
-        if (куда == null || this.плохие(мир).contains(куда) || !Sleep.пораСпать(who)) {
+        // пораПоВремени and order state were checked above. Reuse this bed
+        // instead of repeating the same potentially expensive POI search.
+        if (куда == null || this.плохие(мир).contains(куда) || who.ordered()) {
             return false;
         }
         this.найдена = куда;
@@ -246,6 +248,8 @@ implements Task {
         if (who.свояШахта().вПоходе()) {
             return Tiredness.отдыхает(who);
         }
+        // Actual nearby owner sleep is stronger evidence than cached sky darkness.
+        if (Sleep.тыЛёг(мир, who)) return true;
         if (who.шахта().заперта() || who.заМнойДалеко()) {
             return Sleep.кроватьВШахте(мир, who) != null || Sleep.можноСпать(мир) && Sleep.тыЛёг(мир, who);
         }
@@ -265,6 +269,7 @@ implements Task {
     }
 
     static boolean пораЛечь(ServerWorld мир, BoryaEntity who) {
+        if (Sleep.тыЛёг(мир, who)) return true;
         if (who.шахта().заперта() || who.заМнойДалеко()) {
             return Sleep.кроватьВШахте(мир, who) != null || Sleep.можноСпать(мир) && Sleep.тыЛёг(мир, who);
         }
@@ -484,6 +489,9 @@ implements Task {
                 this.лёгСТобой = false;
             }
             this.тыПоставил = false;
+            this.лёгСухим = this.кровать != null && who.getWorld() instanceof ServerWorld мир
+                    && !BoryaBed.подДождём(мир, this.кровать);
+            this.промок = false;
             who.bubble().спит(true);
             McFriend.LOGGER.info("Боря: сплю дальше");
             return;
@@ -578,7 +586,7 @@ implements Task {
             if (!this.промок && this.лёгСухим && who.age % 20 == 0 && BoryaBed.подДождём(мир, this.кровать)) {
                 this.промок = true;
             }
-            if (мир.isDay()) {
+            if (мир.isDay() && !Sleep.тыЛёг(мир, who)) {
                 if (this.лёгДнём && (Tiredness.отдыхает(who) || this.лёгВПути && who.meters().value("энергия") < 5.0)) {
                     return;
                 }
@@ -866,8 +874,41 @@ implements Task {
         return true;
     }
 
+    /** Sleep is blocked by exposed threats, not by an enemy's distance through a wall.
+     * Use collision shapes (including glass, doors and ceilings), not visual transparency.
+     * The ordinary combat and hearing tasks still handle danger outside the bedroom. */
+    private static boolean validBed(ServerWorld world, BlockPos head) {
+        BlockState h = world.getBlockState(head);
+        if (!(h.getBlock() instanceof BedBlock) || h.get(BedBlock.PART) != net.minecraft.block.enums.BedPart.HEAD) return false;
+        BlockState f = world.getBlockState(head.offset(h.get(BedBlock.FACING).getOpposite()));
+        return f.isOf(h.getBlock()) && f.get(BedBlock.PART) == net.minecraft.block.enums.BedPart.FOOT && f.get(BedBlock.FACING) == h.get(BedBlock.FACING);
+    }
+
+    static MobEntity bedThreat(BoryaEntity who, BlockPos head) {
+        if (!(who.getWorld() instanceof ServerWorld world) || !validBed(world,head)) return null;
+        BlockPos foot=head.offset(world.getBlockState(head).get(BedBlock.FACING).getOpposite());
+        return world.getEntitiesByClass(MobEntity.class, new Box(head).union(new Box(foot))
+                .expand(МОНСТРЫ_ВБОК,МОНСТРЫ_ВЫСОТА,МОНСТРЫ_ВБОК),
+                mob -> Enemies.злой(mob) && exposedToBed(world,who,head,foot,mob))
+                .stream().min(Comparator.comparingDouble(who::squaredDistanceTo)).orElse(null);
+    }
+
+    private static boolean exposedToBed(ServerWorld world, BoryaEntity who, BlockPos head, BlockPos foot, MobEntity mob) {
+        Vec3d center=mob.getBoundingBox().getCenter();
+        for (BlockPos half : java.util.List.of(head,foot)) {
+            Vec3d from=Vec3d.ofBottomCenter(half).add(0,0.85,0);
+            for (Vec3d to : java.util.List.of(center,mob.getEyePos())) {
+                var hit=world.raycast(new net.minecraft.world.RaycastContext(from,to,
+                        net.minecraft.world.RaycastContext.ShapeType.COLLIDER,
+                        net.minecraft.world.RaycastContext.FluidHandling.NONE,who));
+                if (hit.getType()==net.minecraft.util.hit.HitResult.Type.MISS) return true;
+            }
+        }
+        return false;
+    }
+
     private MobEntity монстрУКровати(BoryaEntity who) {
-        return who.getWorld().getEntitiesByClass(MobEntity.class, new Box(this.кровать).expand(8.0, 5.0, 8.0), Enemies::злой).stream().min(Comparator.comparingDouble(arg_0 -> ((BoryaEntity)who).squaredDistanceTo(arg_0))).orElse(null);
+        return bedThreat(who,this.кровать);
     }
 
     private void лечь(BoryaEntity who) {
@@ -1298,14 +1339,24 @@ implements Task {
     }
 
     static boolean рядом(BoryaEntity who, BlockPos кровать) {
-        if (Sleep.близко(who, кровать)) {
+        if (Sleep.близко(who, кровать) && Sleep.виднаКровать(who, кровать)) {
             return true;
         }
         BlockState s = who.getWorld().getBlockState(кровать);
         if (s.getBlock() instanceof BedBlock && s.contains((Property)BedBlock.FACING)) {
-            return Sleep.близко(who, кровать.offset(((Direction)s.get((Property)BedBlock.FACING)).getOpposite()));
+            BlockPos нога = кровать.offset(((Direction)s.get((Property)BedBlock.FACING)).getOpposite());
+            return Sleep.близко(who, нога) && Sleep.виднаКровать(who, нога);
         }
         return false;
+    }
+
+    // Кровать за стеной: одной дистанции мало, между глазами и кроватью
+    // не должно быть блока на пути луча (ядро форка e29c716 без его
+    // BedTransfer: у нас нет WorldAccess, на котором тот построен).
+    private static boolean виднаКровать(BoryaEntity who, BlockPos клетка) {
+        Vec3d глаза = who.getEyePos();
+        Vec3d цель = Vec3d.ofCenter(клетка).add(0.0, -0.2, 0.0);
+        return who.getWorld().raycast(new net.minecraft.world.RaycastContext(глаза, цель, net.minecraft.world.RaycastContext.ShapeType.COLLIDER, net.minecraft.world.RaycastContext.FluidHandling.NONE, who)).getType() == net.minecraft.util.hit.HitResult.Type.MISS;
     }
 
     private static boolean близко(BoryaEntity who, BlockPos клетка) {

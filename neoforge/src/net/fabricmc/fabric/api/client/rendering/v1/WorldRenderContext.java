@@ -4,25 +4,19 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import com.mojang.blaze3d.vertex.PoseStack;
+import org.joml.Matrix4f;
 
-public final class WorldRenderContext {
-    private final PoseStack poseStack;
-    private final Camera camera;
-    private final ClientLevel level;
-    private final MultiBufferSource consumers;
-    private final float tickDelta;
-
-    public WorldRenderContext(PoseStack poseStack, Camera camera, ClientLevel level, MultiBufferSource consumers, float tickDelta) {
-        this.poseStack = poseStack;
-        this.camera = camera;
-        this.level = level;
-        this.consumers = consumers;
-        this.tickDelta = tickDelta;
-    }
-
-    public PoseStack matrixStack() { return poseStack; }
-    public Camera camera() { return camera; }
-    public ClientLevel world() { return level; }
-    public MultiBufferSource consumers() { return consumers; }
-    public float tickDelta() { return tickDelta; }
+/**
+ * В настоящей Fabric API это интерфейс. Класс здесь ронял все рендереры
+ * AFTER_ENTITIES на портах IncompatibleClassChangeError (issue #57);
+ * реализацию даёт мост порта (как Context в ServerPlayNetworking, issue #25).
+ */
+public interface WorldRenderContext {
+    PoseStack matrixStack();
+    MultiBufferSource consumers();
+    ClientLevel world();
+    Camera camera();
+    float tickDelta();
+    Matrix4f projectionMatrix();
+    Matrix4f positionMatrix();
 }

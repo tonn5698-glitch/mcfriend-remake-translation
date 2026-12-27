@@ -87,16 +87,23 @@ public final class Bubbles {
         }
         // Раньше перебирались ВСЕ загруженные сущности мира каждый клиентский
         // тик. Достаточно тех, кто в радиусе слышимости вокруг игрока.
+        // Карту пересобираем из сейчас видимых: раньше в неё только клали,
+        // она росла всю жизнь JVM, а после смены мира старый id мог совпасть
+        // с новым говорящим и глушил его звук.
+        java.util.Map<Integer, Integer> сейчас = new java.util.HashMap<Integer, Integer>();
         for (Entity рядом : игра.world.getOtherEntities(игра.player, игра.player.getBoundingBox().expand(32.0))) {
             if (!(рядом instanceof Speaks)) continue;
             Speaks говорит = (Speaks)рядом;
             if (рядом.squaredDistanceTo((Entity)игра.player) > 1024.0) continue;
             Bubble облако = говорит.bubble();
             int номер = облако.номер();
-            Integer было = СКАЗАННОЕ.put(рядом.getId(), номер);
+            Integer было = СКАЗАННОЕ.get(рядом.getId());
+            сейчас.put(рядом.getId(), номер);
             if (было == null || было == номер || облако.текст().isEmpty() && !"мурчит".equals(облако.настроение())) continue;
             Sounds.мяу(рядом, облако.настроение());
         }
+        СКАЗАННОЕ.clear();
+        СКАЗАННОЕ.putAll(сейчас);
     }
 }
 

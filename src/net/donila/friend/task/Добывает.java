@@ -119,7 +119,7 @@ implements Task {
         return switch (какая) {
             default -> throw new MatchException(null, null);
             case ПодЗемлёй.Руда.УГОЛЬ, ПодЗемлёй.Руда.КРАСНАЯ -> 1;
-            case ПодЗемлёй.Руда.ЖЕЛЕЗО -> 2;
+            case ПодЗемлёй.Руда.ЖЕЛЕЗО, ПодЗемлёй.Руда.МЕДЬ, ПодЗемлёй.Руда.ДРУГАЯ -> 2;
             case ПодЗемлёй.Руда.ЛАЗУРИТ, ПодЗемлёй.Руда.ЗОЛОТО -> 3;
             case ПодЗемлёй.Руда.АЛМАЗ, ПодЗемлёй.Руда.ИЗУМРУД -> 6;
         };
@@ -188,6 +188,9 @@ implements Task {
         }
         // Явный заказ игрока важнее самостоятельной добычи руды.
         if (who.заказДобычи().активен()) {
+            return false;
+        }
+        if (!who.кирка().сам() && who.домойПоКнопке()) {
             return false;
         }
         if (!MineProgress.первоеКопаниеМожно()) {
@@ -291,7 +294,7 @@ implements Task {
             this.кончил = true;
             return;
         }
-        if (this.цель == null || !Кирка.рудаЛи(мир, this.цель, жила.какая)) {
+        if (this.цель == null || !Кирка.рудаЛи(мир, this.цель, жила)) {
             this.цель = к.следующий(мир, who, this.цель);
             this.место = null;
             this.строя = false;
@@ -712,7 +715,7 @@ implements Task {
 
     @Override
     public boolean done(BoryaEntity who) {
-        return this.кончил || who.заказДобычи().активен();
+        return this.кончил || who.заказДобычи().активен() || !who.кирка().сам() && who.домойПоКнопке();
     }
 
     @Override

@@ -28,6 +28,10 @@ extends PersistentState {
     private static final String ИМЯ = "mcfriend_placed";
     public static final PersistentState.Type<Placed> FACTORY = new PersistentState.Type<>(Placed::new, Placed::load, null);
     private static final int ПРЕДЕЛ = 16384;
+    // Потолок самого хранилища: раньше метки копились вечно, и NBT сейва
+    // рос годами вместе с сервером. Дальше потолка новые метки не копим.
+    private static final int ХРАНЕНИЕ_ПРЕДЕЛ = 262144;
+    private int всего;
     private final Long2ObjectOpenHashMap<LongOpenHashSet> куски = new Long2ObjectOpenHashMap();
     private static int ставит;
     private final LongOpenHashSet выросло = new LongOpenHashSet();
@@ -141,7 +145,16 @@ extends PersistentState {
 
     public void отметить(BlockPos pos) {
         long кусок = ChunkPos.toLong((int)(pos.getX() >> 4), (int)(pos.getZ() >> 4));
-        if (((LongOpenHashSet)this.куски.computeIfAbsent(кусок, к -> new LongOpenHashSet())).add(pos.asLong())) {
+        long клетка = pos.asLong();
+        LongOpenHashSet клетки = (LongOpenHashSet)this.куски.get(кусок);
+        if (клетки != null && клетки.contains(клетка)) {
+            return;
+        }
+        if (this.всего >= ХРАНЕНИЕ_ПРЕДЕЛ) {
+            return;
+        }
+        if (((LongOpenHashSet)this.куски.computeIfAbsent(кусок, к -> new LongOpenHashSet())).add(клетка)) {
+            ++this.всего;
             this.markDirty();
         }
     }
@@ -150,6 +163,7 @@ extends PersistentState {
         long кусок = ChunkPos.toLong((int)(pos.getX() >> 4), (int)(pos.getZ() >> 4));
         LongOpenHashSet клетки = (LongOpenHashSet)this.куски.get(кусок);
         if (клетки != null && клетки.remove(pos.asLong())) {
+            --this.всего;
             if (клетки.isEmpty()) {
                 this.куски.remove(кусок);
             }

@@ -4,6 +4,8 @@
 package net.donila.friend;
 
 import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Map;
 import net.donila.friend.debug.BoryaCommand;
 import net.donila.friend.debug.BugReport;
 import net.donila.friend.debug.BoxReport;
@@ -99,6 +101,20 @@ implements ModInitializer {
     public static final String MOD_ID = "mcfriend";
     public static final Logger LOGGER = LoggerFactory.getLogger((String)"mcfriend");
     private static long lastTickFault = 0L;
+    private static final Map<String, Long> ПОСЛЕДНИЙ_ЗАПРОС = new HashMap<String, Long>();
+
+    // Дорогие C2S-запросы без предела частоты: один игрок спамом кладёт
+    // серверный поток. true = запрос слишком частый, его надо отбросить.
+    private static boolean рано(ServerPlayerEntity игрок, String ключ, long минимумТиков) {
+        String к = игрок.getUuid() + ":" + ключ;
+        long сейчас = игрок.server.getTicks();
+        Long было = ПОСЛЕДНИЙ_ЗАПРОС.get(к);
+        if (было != null && сейчас - было < минимумТиков) {
+            return true;
+        }
+        ПОСЛЕДНИЙ_ЗАПРОС.put(к, сейчас);
+        return false;
+    }
 
     public void onInitialize() {
         ModEntities.register();
@@ -140,6 +156,7 @@ implements ModInitializer {
         PayloadTypeRegistry.playS2C().register(HomeZones.TYPE, HomeZones.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(PlacedAsk.TYPE, (ask, context) -> context.server().execute(() -> {
             ServerPlayerEntity игрок = context.player();
+            if (McFriend.рано(игрок, "placed", 10L)) return;
             int радиус = Math.max(8, Math.min(64, ask.radius()));
             long[] клетки = Placed.of(игрок.getServerWorld()).рядом(игрок.getBlockPos(), радиус);
             ServerPlayNetworking.send((ServerPlayerEntity)игрок, (CustomPayload)new PlacedMarks(клетки));
@@ -160,6 +177,7 @@ implements ModInitializer {
         PayloadTypeRegistry.playC2S().register(WheelPick.TYPE, WheelPick.CODEC);
         PayloadTypeRegistry.playS2C().register(WheelShow.TYPE, WheelShow.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(WheelAsk.TYPE, (просьба, context) -> context.server().execute(() -> {
+            if (McFriend.рано(context.player(), "wheel", 10L)) return;
             // Колесо смотрит навыки хозяина, который его крутит.
             WorldSkills.под(context.player().getUuid());
             try {
@@ -170,6 +188,7 @@ implements ModInitializer {
             }
         }));
         ServerPlayNetworking.registerGlobalReceiver(WheelPick.TYPE, (выбор, context) -> context.server().execute(() -> {
+            if (McFriend.рано(context.player(), "wheelpick", 10L)) return;
             WorldSkills.под(context.player().getUuid());
             try {
                 Wheel.выбрал(context.player(), выбор);
@@ -180,11 +199,20 @@ implements ModInitializer {
         }));
         PayloadTypeRegistry.playC2S().register(net.donila.friend.net.ЗаказДобычиПакет.TYPE, net.donila.friend.net.ЗаказДобычиПакет.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(net.donila.friend.net.ЗаказДобычиПакет.TYPE, (пакет, context) ->
-            context.server().execute(() -> net.donila.friend.net.ЗаказДобычиПакет.принять(пакет, context.player())));
+            context.server().execute(() -> {
+                if (!McFriend.рано(context.player(), "mineorder", 10L)) {
+                    net.donila.friend.net.ЗаказДобычиПакет.принять(пакет, context.player());
+                }
+            }));
         ОкноБориСервер.register();
+        net.donila.friend.net.RescueMarkers.register();
         PayloadTypeRegistry.playS2C().register(BoryaBeds.TYPE, BoryaBeds.CODEC);
         ServerTickEvents.END_SERVER_TICK.register(server -> safeTick("кровати", () -> BoryaBedSync.тик(server)));
         ServerPlayConnectionEvents.DISCONNECT.register((обработчик, сервер) -> BoryaBedSync.забыть(обработчик.getPlayer()));
+        ServerPlayConnectionEvents.DISCONNECT.register((обработчик, сервер) -> {
+            String префикс = обработчик.getPlayer().getUuid() + ":";
+            ПОСЛЕДНИЙ_ЗАПРОС.keySet().removeIf(к -> к.startsWith(префикс));
+        });
         UseBlockCallback.EVENT.register((игрок, мир, рука, куда) -> {
             if (мир.isClient || !(мир instanceof ServerWorld)) {
                 return ActionResult.PASS;

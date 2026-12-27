@@ -34,7 +34,7 @@ import net.minecraft.server.network.ServerPlayerEntity;
  */
 public final class НавыкиСеть {
     private static final int КАЖДЫЕ_ТИКОВ = 5;
-    private static final Map<UUID, NbtCompound> ПОСЛАНО = new HashMap<UUID, NbtCompound>();
+    private static final Map<UUID, Long> ПОСЛАНО = new HashMap<UUID, Long>();
     private static final String РАЗДЕЛ = "\u0001";
 
     private НавыкиСеть() {
@@ -63,12 +63,17 @@ public final class НавыкиСеть {
         if (!ServerPlayNetworking.canSend(игрок, Зеркало.TYPE)) {
             return;
         }
-        NbtCompound тег = WorldSkills.снимок(игрок.getUuid());
-        NbtCompound было = ПОСЛАНО.get(игрок.getUuid());
-        if (!всегда && тег.equals(было)) {
+        // Раньше снимок NBT строился и глубоко сравнивался каждые 5 тиков
+        // на каждого игрока, даже без изменений. Теперь сравниваем счётчик
+        // версии профиля; сам снимок строим только когда он вырос.
+        long версия = WorldSkills.версияПрофиля(игрок.getUuid());
+        // Раз в ~5 с шлём полный снимок в любом случае: вдруг какое-то поле
+        // профиля поправили мимо изменено() — зеркало не должно залипать.
+        if (!всегда && версия >= 0 && версия == ПОСЛАНО.getOrDefault(игрок.getUuid(), -2L) && игрок.server.getTicks() % 100 != 0) {
             return;
         }
-        ПОСЛАНО.put(игрок.getUuid(), тег);
+        NbtCompound тег = WorldSkills.снимок(игрок.getUuid());
+        ПОСЛАНО.put(игрок.getUuid(), версия);
         ServerPlayNetworking.send(игрок, new Зеркало(тег));
     }
 

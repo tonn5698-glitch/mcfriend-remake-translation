@@ -166,9 +166,16 @@ public final class Tasks {
             this.drop(who, "кончилось само", false);
             who.освободился();
         }
+        int индекс = -1;
         for (Task task : this.all) {
+            ++индекс;
             if (this.current != null && task.rank() <= this.current.rank()) break;
-            if (task == ended || !task.claims(who)) continue;
+            if (task == ended) continue;
+            // В простое этот цикл опрашивал claims() всех ~70 задач каждый тик.
+            // Низкие ранги теперь опрашиваются по очереди раз в 10 тиков
+            // (задержка реакции ≤0.5 с), срочные ранги — каждый тик как раньше.
+            if (task.rank() < 30 && (who.age + индекс) % 10 != 0) continue;
+            if (!task.claims(who)) continue;
             if (this.current != null && this.current.держит(who) && task.rank() < 60) break;
             this.вытесняет = task;
             try {

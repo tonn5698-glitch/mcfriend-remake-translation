@@ -311,12 +311,25 @@ extends PersistentState {
         if (!ДругойМир.верхний((World)мир)) {
             return null;
         }
-        // Флаг ухода общий на мир: снимаем, иначе появление откажется.
-        Уход.вернуть(мир);
         BoryaEntity живой = Появление.найтиПоХозяину(игрок.getServer(), игрок.getUuid());
         if (живой != null) {
             Появление.закрепить(живой, игрок);
             return живой;
+        }
+        // Флаг ухода общий на мир. Раньше его сбрасывал и нового Борю получал
+        // любой игрок: чужой уход отменялся, Бори плодились бесплатно.
+        // Теперь: свой прежний Боря в учёте, оператор — или своё яйцо Бори
+        // (тратится, как обычный призыв).
+        boolean свойБыл = Появление.память(игрок.getServer()).владельцы.containsKey(игрок.getUuid().toString());
+        boolean оператор = игрок.getServer().getPlayerManager().isOperator(игрок.getGameProfile());
+        ItemStack яйцо = new ItemStack((ItemConvertible)net.donila.friend.item.ModItems.BORYA_EGG);
+        boolean естьЯйцо = игрок.getInventory().contains(яйцо);
+        if (!свойБыл && !оператор && !естьЯйцо) {
+            return null;
+        }
+        Уход.вернуть(мир);
+        if (!свойБыл && !оператор) {
+            Появление.забратьЯйцо(игрок);
         }
         BoryaEntity боря = Появление.появиться(игрок);
         if (боря == null) {
@@ -325,6 +338,15 @@ extends PersistentState {
         Появление.закрепить(боря, игрок);
         боря.поздороваться(true);
         return боря;
+    }
+
+    private static void забратьЯйцо(ServerPlayerEntity игрок) {
+        for (int i = 0; i < игрок.getInventory().size(); ++i) {
+            ItemStack стек = игрок.getInventory().getStack(i);
+            if (!стек.isOf(net.donila.friend.item.ModItems.BORYA_EGG)) continue;
+            стек.decrement(1);
+            return;
+        }
     }
 
     /**

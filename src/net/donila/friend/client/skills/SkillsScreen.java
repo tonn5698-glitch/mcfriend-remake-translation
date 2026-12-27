@@ -155,6 +155,9 @@ extends Screen {
     private BoryaEntity боря;
     private SimpleFramebuffer слой;
     private boolean позади;
+    private Раскладка кэшРаскладки;
+    private int кэшW = -1;
+    private int кэшH = -1;
 
     public SkillsScreen() {
         super((Text)Text.translatable((String)"screen.mcfriend.skills"));
@@ -389,6 +392,11 @@ extends Screen {
     }
 
     private Раскладка раскладка() {
+        // Чистая функция от W/H: раньше пересчитывалась с новыми местами
+        // каждый кадр. Кэш по размеру окна, сброс — при ресайзе.
+        if (this.кэшРаскладки != null && this.W == this.кэшW && this.H == this.кэшH) {
+            return this.кэшРаскладки;
+        }
         double ry;
         double yT = 46.0;
         double yB = this.H - 63;
@@ -404,7 +412,10 @@ extends Screen {
             double a = Math.toRadians(в.угол());
             места.add(new Место(в, (int)Math.round(cx + rx * Math.sin(a)), (int)Math.round(cy - ry * Math.cos(a))));
         }
-        return new Раскладка(K, (int)cx, footY, места);
+        this.кэшРаскладки = new Раскладка(K, (int)cx, footY, места);
+        this.кэшW = this.W;
+        this.кэшH = this.H;
+        return this.кэшРаскладки;
     }
 
     private boolean надВеткой(Место м, SkillHover h, double мx, double мy) {
@@ -616,6 +627,9 @@ extends Screen {
                 }
                 if (окно != null) {
                     this.client.getSoundManager().play((SoundInstance)PositionedSoundInstance.master((RegistryEntry)SoundEvents.UI_BUTTON_CLICK, (float)1.0f));
+                    // Как у Fight/Mine выше: без этого removed() сносил все
+                    // framebuffer-ы и текстуры родителя при каждом заходе в ветку.
+                    this.позади = true;
                     this.client.setScreen((Screen)new BranchScreen(this, окно));
                     return true;
                 }

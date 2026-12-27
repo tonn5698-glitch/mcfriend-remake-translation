@@ -166,6 +166,7 @@ implements ScreenHandlerProvider<ОкноБори> {
         this.menu = menu;
         МирКопия.ОН.очистить();
         СуществаВОкне.очистить();
+        МирКопия.применитьОтложенный();
     }
 
     @Override
@@ -792,6 +793,7 @@ implements ScreenHandlerProvider<ОкноБори> {
             this.menu.onClosed((PlayerEntity)this.client.player);
         }
         кукла = null;
+        состояние = null;
         МирКопия.ОН.очистить();
         СуществаВОкне.очистить();
         КамераБори.закрыть();

@@ -620,6 +620,10 @@ public final class КамераБори {
         стопка.pushMatrix();
         стопка.set((Matrix4fc)вид);
         RenderSystem.applyModelViewMatrix();
+        // GL-состояние восстанавливаем в finally: один упавший рендерер в
+        // скопированной зоне иначе оставлял сломанную проекцию и освещение.
+        EntityRenderDispatcher рисуетСуществ = игра.getEntityRenderDispatcher();
+        try {
         DiffuseLighting.disableForLevel();
         VertexConsumerProvider.Immediate буфер = игра.getBufferBuilders().getEntityVertexConsumers();
         MatrixStack поза = new MatrixStack();
@@ -646,7 +650,6 @@ public final class КамераБори {
                 поза.pop();
             }
         }
-        EntityRenderDispatcher рисуетСуществ = игра.getEntityRenderDispatcher();
         рисуетСуществ.setRotation(new Quaternionf().rotationYXZ((float)Math.PI - поворот * ((float)Math.PI / 180), -наклон * ((float)Math.PI / 180), 0.0f));
         рисуетСуществ.setRenderShadows(false);
         for (Entity кто : СуществаВОкне.кого()) {
@@ -668,12 +671,14 @@ public final class КамераБори {
         int свет = КамераБори.свет(мир, BlockPos.ofFloored((double)он.x, (double)(он.y + (double)кого.getStandingEyeHeight()), (double)он.z), 11);
         RenderSystem.runAsFancy(() -> рисуетСуществ.render((Entity)кого, он.x - камера.x, он.y - камера.y, он.z - камера.z, MathHelper.lerp((float)доля, (float)кого.prevYaw, (float)кого.getYaw()), доля, поза, (VertexConsumerProvider)буфер, свет));
         буфер.draw();
-        рисуетСуществ.setRenderShadows(true);
         КамераБори.осадки(игра, мир, камера, доля);
-        DiffuseLighting.enableGuiDepthLighting();
-        стопка.popMatrix();
-        RenderSystem.applyModelViewMatrix();
-        RenderSystem.setProjectionMatrix((Matrix4f)былаПроекция, (VertexSorter)былаСортировка);
+        } finally {
+            рисуетСуществ.setRenderShadows(true);
+            DiffuseLighting.enableGuiDepthLighting();
+            стопка.popMatrix();
+            RenderSystem.applyModelViewMatrix();
+            RenderSystem.setProjectionMatrix((Matrix4f)былаПроекция, (VertexSorter)былаСортировка);
+        }
     }
 
     private static void осадки(MinecraftClient игра, МирКопия мир, Vec3d камера, float доля) {

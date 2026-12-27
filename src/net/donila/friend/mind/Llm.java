@@ -10,7 +10,10 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import net.donila.friend.McFriend;
 
@@ -25,7 +28,9 @@ public final class Llm {
     private static final HttpClient CLIENT = HttpClient.newBuilder()
         .connectTimeout(Duration.ofSeconds(10))
         .build();
-    private static final ExecutorService POOL = Executors.newSingleThreadExecutor(r -> {
+    // Очередь ограничена: без предела ошибочный/флудящий endpoint копил
+    // запросы бесконечно, и все ответы вставали за ними в очередь.
+    private static final ExecutorService POOL = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue<Runnable>(32), r -> {
         Thread t = new Thread(r, "mcfriend-llm");
         t.setDaemon(true);
         return t;
@@ -77,7 +82,8 @@ public final class Llm {
         }
         HttpRequest запрос = сборка.build();
 
-        POOL.execute(() -> {
+        try {
+            POOL.execute(() -> {
             try {
                 HttpResponse<String> ответ = CLIENT.send(запрос, HttpResponse.BodyHandlers.ofString());
                 if (ответ.statusCode() / 100 != 2) {
@@ -105,7 +111,10 @@ public final class Llm {
                 McFriend.LOGGER.warn("Боря: AI-запрос не удался: {}", e.toString());
                 наОшибку.accept(e);
             }
-        });
+            });
+        } catch (RejectedExecutionException e) {
+            наОшибку.accept(new IllegalStateException("AI: очередь запросов переполнена"));
+        }
     }
 
     private static String обрезать(String s, int n) {

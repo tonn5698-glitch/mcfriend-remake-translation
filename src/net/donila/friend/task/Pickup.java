@@ -11,6 +11,8 @@ import net.donila.friend.task.Gaze;
 import net.donila.friend.task.Task;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.ItemEntity;
+import net.minecraft.inventory.Inventory;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3i;
 
@@ -39,7 +41,7 @@ implements Task {
     @Override
     public boolean claims(BoryaEntity who) {
         ItemEntity e = who.брошеноМне();
-        return e != null && Pickup.лежит(e) && !Pickup.достаёт(who, e) && (double)e.distanceTo((Entity)who) <= 8.0 && !who.isSleeping() && !who.задумался() && !who.цветокМусор(e);
+        return e != null && Pickup.лежит(e) && !Pickup.достаёт(who, e) && (double)e.distanceTo((Entity)who) <= 8.0 && !who.isSleeping() && !who.задумался() && !who.цветокМусор(e) && Pickup.местоЕсть(who, e);
     }
 
     @Override
@@ -92,6 +94,22 @@ implements Task {
     @Override
     public String doing() {
         return "идёт за вещью";
+    }
+
+    // Полный мешок: не идём за вещью, которую некуда положить (issue #41).
+    static boolean местоЕсть(BoryaEntity who, ItemEntity e) {
+        Inventory мешок = who.bag();
+        ItemStack стопка = e.getStack();
+        for (int i = 0; i < мешок.size(); ++i) {
+            if (!мешок.isValid(i, стопка)) {
+                continue;
+            }
+            ItemStack там = мешок.getStack(i);
+            if (там.isEmpty() || там.isOf(стопка.getItem()) && там.getCount() < там.getMaxCount()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     static boolean лежит(ItemEntity e) {

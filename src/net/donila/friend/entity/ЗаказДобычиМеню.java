@@ -65,7 +65,7 @@ public final class ЗаказДобычиМеню extends ScreenHandler {
 
     @Override
     public boolean canUse(PlayerEntity игрок) {
-        return this.боря == null || (игрок.isAlive() && !игрок.isSpectator() && игрок.squaredDistanceTo(this.боря) <= 64.0);
+        return this.боря == null || (this.боря.мой(игрок) && игрок.isAlive() && !игрок.isSpectator() && игрок.squaredDistanceTo(this.боря) <= 64.0);
     }
 
     @Override

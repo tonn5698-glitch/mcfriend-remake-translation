@@ -37,6 +37,7 @@ import net.donila.friend.task.Теснота;
 import net.donila.friend.wood.Request;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.vehicle.BoatEntity;
 import net.minecraft.predicate.entity.EntityPredicates;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.text.Text;
@@ -92,6 +93,8 @@ implements Task {
     private int rest;
     private int неДошёл;
     private int nextCheck;
+    private BlockPos лодкаКуда;
+    private int лодкаВ = -1073741824;
     private final Survey осмотр = new Survey();
     private int поглядеть;
     private int глядитДо;
@@ -437,6 +440,8 @@ implements Task {
         this.глядитДо = 0;
         this.отсталС = -1L;
         this.глянулКуда = null;
+        this.лодкаКуда = null;
+        this.лодкаВ = -1073741824;
         if (this.догнать) {
             McFriend.LOGGER.info("Боря: догоняю тебя — ты в {} бл", String.format("%.0f", Float.valueOf(who.distanceTo((Entity)this.player))));
         } else {
@@ -520,6 +525,9 @@ implements Task {
         }
         this.look(who);
         if (this.player == null) {
+            return;
+        }
+        if (this.сЛодкой(who)) {
             return;
         }
         if (this.догнать && this.заТобой(who)) {
@@ -746,6 +754,30 @@ implements Task {
         if (this.aimedFrom != null && this.player.getPos().squaredDistanceTo(this.aimedFrom) > 9.0) {
             this.aimAt(who);
         }
+    }
+
+    // Хозяин в лодке: Боря садится в ту же лодку, а не плывёт следом (issue #45).
+    private boolean сЛодкой(BoryaEntity who) {
+        Entity транспорт = this.player.getVehicle();
+        if (транспорт instanceof BoatEntity лодка) {
+            if (who.hasVehicle()) {
+                return true;
+            }
+            if (who.squaredDistanceTo(лодка) <= 6.25) {
+                who.startRiding(лодка, true);
+                return true;
+            }
+            if (who.age - this.лодкаВ >= 20 || this.лодкаКуда == null || лодка.getBlockPos().getSquaredDistance((Vec3i)this.лодкаКуда) > 2.25) {
+                this.лодкаКуда = лодка.getBlockPos();
+                who.WalkTo(this.лодкаКуда);
+                this.лодкаВ = who.age;
+            }
+            return true;
+        }
+        if (who.getVehicle() instanceof BoatEntity) {
+            who.stopRiding();
+        }
+        return false;
     }
 
     private BlockPos тыСтоишь(BoryaEntity who) {

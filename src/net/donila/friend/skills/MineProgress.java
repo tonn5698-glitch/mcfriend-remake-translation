@@ -58,7 +58,7 @@ public final class MineProgress {
 
     public static synchronized boolean взять(String id) {
         WorldSkills н = WorldSkills.get();
-        if (КИРКА.equals(id) || MineProgress.скоро(id) || н.очкиШахты <= 0 || MineProgress.взят(id)) {
+        if (КИРКА.equals(id) || MineProgress.скоро(id) || н.очкиШахты <= 0 || MineProgress.взят(id) || !ЦепочкиУзлов.можноКупить("mine", id)) {
             return false;
         }
         --н.очкиШахты;

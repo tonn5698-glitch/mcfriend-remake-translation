@@ -121,7 +121,9 @@ public final class BoryaProgress {
 
     public static boolean доступен(String ветка, String id) {
         if (!"borya".equals(ветка)) {
-            return !OpenSkills.открыт(ветка, id);
+            // Раньше чужая ветка пропускалась как «ещё не открыт», и очки
+            // Бори тратились на узлы чужих деревьев в обход их кошельков.
+            return false;
         }
         return BoryaProgress.доступен(id);
     }

@@ -37,6 +37,22 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
       - name: Build Fabric
         run: ./gradlew build --no-daemon
+      - name: Prepare port build inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION=$(grep -m1 "^version =" build.gradle | cut -d"'" -f2)
+          test -n "$VERSION"
+          bash tools/make_named_jar.sh "$VERSION"
+
+          YARN="$HOME/.gradle/caches/fabric-loom/1.21.1/net.fabricmc.yarn.1_21_1.1.21.1+build.3-v2/mappings.tiny"
+          MOJANG=/tmp/minecraft-1.21.1-client-mappings.txt
+          test -f "$YARN"
+          curl -fsSL --retry 3 \
+            https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt \
+            -o "$MOJANG"
+          python3 neoforge/tools/make_mappings.py \
+            "$YARN" "$MOJANG" neoforge/tools/yarn-to-mojang.tiny
       - name: Prepare Fabric artifact
         shell: bash
         run: |
@@ -51,9 +67,21 @@ jobs:
           path: dist/*.jar
           if-no-files-found: error
           retention-days: 7
+      - name: Upload port build inputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: port-build-inputs
+          path: |
+            forge/tools/mcfriend-*-named.jar
+            neoforge/tools/mcfriend-*-named.jar
+            neoforge/tools/minecraft-named-stubs-1.21.1.jar
+            neoforge/tools/yarn-to-mojang.tiny
+          if-no-files-found: error
+          retention-days: 7
 
   forge:
     name: Build Forge
+    needs: fabric
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -65,6 +93,11 @@ jobs:
           java-version: "21"
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+      - name: Download port build inputs
+        uses: actions/download-artifact@v4
+        with:
+          name: port-build-inputs
+          path: .
       - name: Build Forge
         working-directory: forge
         run: ./gradlew build --no-daemon
@@ -85,6 +118,7 @@ jobs:
 
   neoforge:
     name: Build NeoForge
+    needs: fabric
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -96,6 +130,11 @@ jobs:
           java-version: "21"
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+      - name: Download port build inputs
+        uses: actions/download-artifact@v4
+        with:
+          name: port-build-inputs
+          path: .
       - name: Build NeoForge
         run: ./gradlew -p neoforge build --no-daemon
       - name: Prepare NeoForge artifact

@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import net.donila.friend.box.Box;
+import net.donila.friend.compat.Compat;
 import net.donila.friend.box.Сортировка;
 import net.donila.friend.box.Сундуки;
 import net.donila.friend.drop.Toss;
@@ -79,6 +80,9 @@ public final class Лишнее {
     }
 
     static boolean твоёИлиНужное(BoryaEntity who, ItemStack s) {
+        if (Compat.защищено(s)) {
+            return true;
+        }
         if (s.isIn(ItemTags.BEDS)) {
             return true;
         }
@@ -264,7 +268,14 @@ public final class Лишнее {
     }
 
     static boolean цел(ServerWorld мир, BlockPos p) {
-        return p != null && мир.canSetBlock(p) && мир.getBlockState(p).getBlock() instanceof ChestBlock;
+        if (p == null || !мир.canSetBlock(p)) {
+            return false;
+        }
+        if (Compat.smartNpcОхраняемыйБлок(мир, p)) {
+            return false;
+        }
+        net.minecraft.block.BlockState s = мир.getBlockState(p);
+        return s.getBlock() instanceof ChestBlock || Compat.createХранилищеБлок(s);
     }
 
     static boolean нужнаДелу(BoryaEntity who, ItemEntity e) {

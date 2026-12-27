@@ -2,6 +2,7 @@ package net.donila.friend.build;
 
 import java.util.Map;
 import java.util.UUID;
+import net.donila.friend.compat.Compat;
 import net.donila.friend.box.Box;
 import net.donila.friend.entity.BoryaEntity;
 import net.donila.friend.entity.ModEntities;
@@ -127,6 +128,9 @@ public final class СтройкаКоманда {
         }
         for (Чертёж.Элемент э : чертёж.элементы()) {
             BlockPos где = центр.add(э.смещение());
+            if (Compat.smartNpcОхраняемыйБлок(мир, где)) {
+                return false;
+            }
             BlockState состояние = мир.getBlockState(где);
             if (состояние.isAir() || состояние.isReplaceable()) {
                 continue;
@@ -173,8 +177,13 @@ public final class СтройкаКоманда {
             if (!мир.isChunkLoaded(где.getX() >> 4, где.getZ() >> 4)) {
                 continue;
             }
-            net.minecraft.block.Block блок = мир.getBlockState(где).getBlock();
-            if (!(блок instanceof ChestBlock) && !(блок instanceof BarrelBlock)) {
+            if (Compat.smartNpcОхраняемыйБлок(мир, где)) {
+                continue;
+            }
+            BlockState состояние = мир.getBlockState(где);
+            net.minecraft.block.Block блок = состояние.getBlock();
+            if (!(блок instanceof ChestBlock) && !(блок instanceof BarrelBlock)
+                && !Compat.createХранилищеБлок(состояние)) {
                 continue;
             }
             Inventory ящик = Box.at(мир, где);

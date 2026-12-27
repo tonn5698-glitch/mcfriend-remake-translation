@@ -52,6 +52,12 @@ public class Settings {
     public boolean lowGraphics = false;
     // Язык интерфейса и реплик Бори: "ru", "vi" или "en". Задаёт владелец сервера.
     public String language = "ru";
+    /**
+     * Совместимость с чужими модами (TaCZ, Create, Sophisticated Backpacks,
+     * Aeronautics): Боря держит их оружие, носит рюкзак и реагирует фразами.
+     * false — он этих предметов не замечает (issue #41).
+     */
+    public boolean compatMods = true;
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static Settings current;
     public double idleStandMinSeconds = 4.0;

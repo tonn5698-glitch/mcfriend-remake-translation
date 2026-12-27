@@ -8,6 +8,7 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 import net.donila.friend.McFriend;
+import net.donila.friend.compat.Compat;
 import net.donila.friend.entity.BoryaEntity;
 import net.donila.friend.home.BoryaBed;
 import net.donila.friend.home.HomeMemory;
@@ -254,7 +255,7 @@ implements Task {
             return Sleep.кроватьВШахте(мир, who) != null || Sleep.можноСпать(мир) && Sleep.тыЛёг(мир, who);
         }
         boolean заМной = who.switched("ходить за мной");
-        if (Tiredness.отдыхает(who) || Tiredness.устал(who) && !заМной) {
+        if (Tiredness.отдыхает(who) || Tiredness.устал(who)) {
             return true;
         }
         if (!Sleep.можноСпать(мир)) {
@@ -1335,7 +1336,15 @@ implements Task {
 
     static boolean свободна(ServerWorld мир, BlockPos где) {
         BlockState s = мир.getBlockState(где);
-        return s.getBlock() instanceof BedBlock && s.get((Property)BedBlock.PART) == BedPart.HEAD && (Boolean)s.get((Property)BedBlock.OCCUPIED) == false;
+        if (!(s.getBlock() instanceof BedBlock) || s.get((Property)BedBlock.PART) != BedPart.HEAD || (Boolean)s.get((Property)BedBlock.OCCUPIED) != false) {
+            return false;
+        }
+        if (Compat.smartNpcОхраняемыйБлок(мир, где)) {
+            return false;
+        }
+        Direction смотрит = (Direction)s.get((Property)BedBlock.FACING);
+        BlockPos ноги = где.offset(смотрит.getOpposite());
+        return !Compat.smartNpcОхраняемыйБлок(мир, ноги);
     }
 
     static boolean рядом(BoryaEntity who, BlockPos кровать) {
@@ -1356,7 +1365,23 @@ implements Task {
     private static boolean виднаКровать(BoryaEntity who, BlockPos клетка) {
         Vec3d глаза = who.getEyePos();
         Vec3d цель = Vec3d.ofCenter(клетка).add(0.0, -0.2, 0.0);
-        return who.getWorld().raycast(new net.minecraft.world.RaycastContext(глаза, цель, net.minecraft.world.RaycastContext.ShapeType.COLLIDER, net.minecraft.world.RaycastContext.FluidHandling.NONE, who)).getType() == net.minecraft.util.hit.HitResult.Type.MISS;
+        var хит = who.getWorld().raycast(new net.minecraft.world.RaycastContext(глаза, цель, net.minecraft.world.RaycastContext.ShapeType.COLLIDER, net.minecraft.world.RaycastContext.FluidHandling.NONE, who));
+        if (хит.getType() == net.minecraft.util.hit.HitResult.Type.MISS) {
+            return true;
+        }
+        // Цель внутри коллизии кровати: луч упирается в саму кровать — это и есть «видно»,
+        // а не стена. Попадание в чужой блок между нами — не видно (issue #67).
+        BlockPos попал = хит.getBlockPos();
+        if (клетка.equals(попал)) {
+            return true;
+        }
+        BlockState s = who.getWorld().getBlockState(клетка);
+        if (s.getBlock() instanceof BedBlock && s.contains((Property)BedBlock.FACING)) {
+            Direction смотрит = (Direction)s.get((Property)BedBlock.FACING);
+            BlockPos пара = s.get((Property)BedBlock.PART) == BedPart.HEAD ? клетка.offset(смотрит.getOpposite()) : клетка.offset(смотрит);
+            return пара.equals(попал);
+        }
+        return false;
     }
 
     private static boolean близко(BoryaEntity who, BlockPos клетка) {

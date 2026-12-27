@@ -1,7 +1,6 @@
 package net.donila.friend.forge;
 
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,8 +22,12 @@ public final class McFriendForge {
         LOGGER.info("Боря: инициализация Forge-порта");
         Bridge.init();
         initGame();
-        FMLJavaModLoadingContext.get().getModEventBus().addListener(
-                (net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent e) -> initClient());
+        // Клиентские события Forge (RegisterRenderers, RegisterKeyMappings,
+        // RegisterMenuScreens) срабатывают в конструкторе Minecraft ещё до
+        // FMLCommonSetupEvent. Раньше initClient() ждал common setup, поэтому
+        // рендеры/клавиши/экраны не успевали зарегистрироваться: Боря был без
+        // рендерера (NPE EntityRenderDispatcher.shouldRender) — issue #80.
+        initClient();
     }
 
     public static void initGame() {
@@ -48,6 +51,8 @@ public final class McFriendForge {
         try {
             ClientBridge.init();
             new net.donila.friend.client.McFriendClient().onInitializeClient();
+            LOGGER.info("Боря: клиентский мост инициализирован, renderers={}, keys={}",
+                    ClientBridge.RENDERERS.size(), ClientBridge.KEY_MAPPINGS.size());
         } catch (Throwable t) {
             LOGGER.error("Боря: ошибка инициализации клиентской части", t);
         }

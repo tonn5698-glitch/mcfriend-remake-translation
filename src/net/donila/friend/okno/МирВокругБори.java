@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import net.donila.friend.entity.BoryaEntity;
 import net.donila.friend.okno.ОкноБориМир;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.network.PacketByteBuf;
@@ -189,11 +190,20 @@ public final class МирВокругБори {
         return стало;
     }
 
-    // Копия PalettedContainer. Раньше клонировали через сериализацию
-    // (writePacket → slice → readPacket) — на каждый затронутый скрытием
-    // чанк-секшн. copy() делает то же самое нативно и без буфера.
+    // Копия PalettedContainer для скрытия блоков. copy() использовать нельзя:
+    // у SingularPalette copy() возвращает тот же объект, а ArrayPalette/
+    // BiMapPalette сохраняют ссылку на listener исходного контейнера. Если
+    // затем setBlockState вводит новый блок (камень/сланец), resize уходит в
+    // оригинальную секцию мира, а копия остаётся с чужим storage (issue #82:
+    // секция из одного типа блоков роняла сервер). Сериализация пакета
+    // создаёт свежий контейнер со своим listener.
     private static PalettedContainer<BlockState> своя(PalettedContainer<BlockState> было) {
-        return было.copy();
+        PalettedContainer<BlockState> копия = new PalettedContainer<BlockState>(
+                Block.STATE_IDS, Blocks.AIR.getDefaultState(), PalettedContainer.PaletteProvider.BLOCK_STATE);
+        PacketByteBuf buf = new PacketByteBuf(Unpooled.buffer(было.getPacketSize()));
+        было.writePacket(buf);
+        копия.readPacket(buf);
+        return копия;
     }
 
     public static ОкноБориМир что(Послано было, BoryaEntity боря) {

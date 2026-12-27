@@ -6,7 +6,7 @@
 
 A Fabric mod for **Minecraft 1.21.1 (Java 21)**. The original mod was made by
 **DoNila**; this repository is a community reverse-engineering, cleanup and
-porting effort. `fabric.mod.json`: id `mcfriend`, version **1.5.35**, name
+porting effort. `fabric.mod.json`: id `mcfriend`, version **1.5.36**, name
 **Borya** (`Боря` in Russian). License: **All-Rights-Reserved**, but the author
 allowed the community to extend and port the mod for free — see
 `docs/AUTHOR_PERMISSION.md`.
@@ -366,10 +366,56 @@ Dialogue files: `assets/mcfriend/lines/*.md` (Russian) and
 
 ## Ports and versions
 
-The working build is **Fabric, Minecraft 1.21.1**. Forge and NeoForge are built
-from renamed bytecode in `forge/` and `neoforge/`; their runtime is still in
-development (attributes). The port plan for NeoForge/Forge and 1.21.11 is in
-`PORT_PLAN.md`.
+The working build is **Fabric, Minecraft 1.21.1**
+(`build/libs/mcfriend-1.5.36.jar`). **NeoForge 1.21.1** and **Forge 1.21.1**
+ports are built from renamed bytecode in `neoforge/` and `forge/`; see their
+`PORT_REPORT.md` files for current build results and gaps. The port plan for
+1.21.11 is in `PORT_PLAN.md`.
+
+## Create compatibility
+
+The mod does not depend on the Create API: items and blocks are recognised by
+the `create` namespace and reflection, so nothing changes without Create, and
+`"compatMods": false` in `config/mcfriend.json` disables the whole layer.
+
+- **Items:** the potato cannon (`create:potato_cannon`) counts as a weapon:
+  Borya keeps it in the sword slot, holds it and fights with it. Create gear
+  (wrench, goggles, backtanks, diving suit, blueprints, controllers, etc.) is
+  not thrown away as junk. Rare `refined_radiance`, `shadow_steel` and
+  `chromatic_compound` get their own valuable-gift lines.
+- **Blocks:** Borya never breaks or overwrites Create blocks while building,
+  dismantling, placing a furnace or digging a burrow; `create:item_vault`
+  works as a regular chest for unloading, building and material search.
+- **Safety:** dangerous Create machinery (`crushing_wheel`, `mechanical_saw`,
+  `mechanical_drill`, etc.) is treated as hazardous — Borya routes around it
+  and does not stand on it.
+- **Lines:** nearby machines, a belt underfoot, the owner riding a Create
+  train/contraption, dangerous machines, Create gear and the refusal to break
+  Create blocks; RU/EN files in `assets/mcfriend/lines*/mod_create_*.md`.
+
+## SmartNpc compatibility
+
+As with Create, the mod does not depend on the SmartNpc API: classes, mods
+and blocks are recognised via reflection and the `smart_npc` namespace; without
+SmartNpc nothing changes, and `"compatMods": false` disables the whole layer.
+
+- **Neutral NPCs:** a `PlayerNpcEntity` (namespace `smart_npc`) is a neighbour,
+  not a monster. Borya does not treat it as an enemy, attack it, hit back or
+  fear it as a threat.
+- **Home, chest and bed:** an NPC's home area
+  (`PlayerNpcHomeUtil.getHome`: `origin`..`+width-1`/`+depth-1`, height
+  `origin.y..origin.y+6`), its owned chest (`getOwnedChestPos`, including the
+  other half of a double chest) and the bed a sleeping NPC occupies are treated
+  as someone else's. Borya never breaks them, places blocks in them, takes from
+  them, opens or uses them (building, dismantling, furnace, chests, beds, mines,
+  farm, wood, burrow, etc.).
+- **Lines:** neighbour greeting, refusal to touch an NPC's chest and home/bed;
+  RU/EN files in `assets/mcfriend/lines*/mod_smart_npc_*.md`.
+- **Verification:** the reflection was checked against the SmartNpc 2.0.8 JARs
+  for NeoForge and Fabric; a NeoForge 1.21.1 dedicated server starts with the
+  real SmartNpc 2.0.8 (+ Architectury 13.0.12) without errors and `Compat`
+  detects `smart_npc`. In-game scenarios with an NPC (home/chest/bed) have not
+  been played through on a live SmartNpc yet.
 
 ## Authors and license
 

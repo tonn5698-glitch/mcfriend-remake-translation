@@ -1,17 +1,17 @@
 # Отчёт: NeoForge-порт «Бори»
 
-## Состояние сборки (1.5.35)
+## Состояние сборки (1.5.36)
 
 ```
 ./gradlew -p neoforge build   -> BUILD SUCCESSFUL
-neoforge/build/libs/mcfriend-neoforge-1.5.35.jar — ~5,0 МБ, 849 классов
+neoforge/build/libs/mcfriend-neoforge-1.5.36.jar — ~5,0 МБ, 849 классов
 ```
 
 Проверка JAR:
 
 ```
-unzip -l neoforge/build/libs/mcfriend-neoforge-1.5.35.jar | grep -c '\.class' -> 849
-unzip -t  neoforge/build/libs/mcfriend-neoforge-1.5.35.jar                     -> OK
+unzip -l neoforge/build/libs/mcfriend-neoforge-1.5.36.jar | grep -c '\.class' -> 849
+unzip -t  neoforge/build/libs/mcfriend-neoforge-1.5.36.jar                     -> OK
 ```
 
 В JAR входит вся игровая логика Fabric-версии (remap Yarn → Mojang через
@@ -29,7 +29,7 @@ JDK 21.0.5+11; сборка 21.0.13.1 падала в picocli reflection
 ```bash
 # 1. Fabric JAR + named-JAR для портов
 ./gradlew build
-bash tools/make_named_jar.sh 1.5.35
+bash tools/make_named_jar.sh 1.5.36
 
 # 2. Восстановить сгенерированные карты/стабы (они в .gitignore)
 #    YARN  = ~/.gradle/caches/fabric-loom/1.21.1/net.fabricmc.yarn.1_21_1.1.21.1+build.3-v2/mappings.tiny
@@ -58,6 +58,15 @@ cp ~/.gradle/caches/fabric-loom/minecraftMaven/net/minecraft/minecraft-merged/1.
   `@Inject` в `ServerLevelToWindow`.
 - `getStill` маппится в `getSource` (а не в `getFlowing`), иначе tiny-remapper
   падал с `Unfixable conflicts`.
+
+## Исправления 1.5.36
+
+- Окна навыков «Шахта» и «Бой» при установленных Sodium/Iris (и форках
+  Embeddium/Oculus) откатываются на ванильный фон вместо собственного
+  framebuffer+blur: без этого окно открывалось пустым, хотя клики работали
+  (issue #83).
+- `assets/pack.mcmeta` добавлен в JAR — ресурспак мода больше не «без
+  метаданных».
 
 ## Проверка на выделенном сервере NeoForge 1.21.1
 

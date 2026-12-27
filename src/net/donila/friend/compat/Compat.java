@@ -108,6 +108,16 @@ public final class Compat {
         return включён() && установлен("create");
     }
 
+    /**
+     * Sodium/Iris и их форки (Embeddium/Oculus) ломают собственный
+     * framebuffer+blur окон навыков: «Шахта» и «Бой» открываются пустыми,
+     * хотя клики работают (issue #83). При них используем ванильный фон.
+     */
+    public static boolean нуженПростойФон() {
+        return установлен("sodium") || установлен("iris")
+            || установлен("embeddium") || установлен("oculus");
+    }
+
     // ---- SmartNpc ----
 
     private static volatile Class<?> КЛАСС_НПС;

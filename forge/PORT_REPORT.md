@@ -1,17 +1,17 @@
 # Отчёт: Forge-порт «Бори» через bytecode-remap + шимы
 
-## Результат сборки (1.5.35)
+## Результат сборки (1.5.36)
 
 ```
 cd forge && ./gradlew build
--> forge/build/libs/mcfriend-forge-1.5.35.jar  (~5,0 МБ, 847 классов)
+-> forge/build/libs/mcfriend-forge-1.5.36.jar  (~5,0 МБ, 847 классов)
 ```
 
 Проверка JAR:
 
 ```
-unzip -l forge/build/libs/mcfriend-forge-1.5.35.jar | grep -c '\.class'  -> 847
-unzip -t  forge/build/libs/mcfriend-forge-1.5.35.jar                     -> OK
+unzip -l forge/build/libs/mcfriend-forge-1.5.36.jar | grep -c '\.class'  -> 847
+unzip -t  forge/build/libs/mcfriend-forge-1.5.36.jar                     -> OK
 ```
 
 В JAR входит вся игровая логика из корневого `src/` (Yarn → Mojang remap),
@@ -21,9 +21,9 @@ unzip -t  forge/build/libs/mcfriend-forge-1.5.35.jar                     -> OK
 ## Механизм
 
 1. `./gradlew build` собирает Fabric-JAR.
-2. `bash tools/make_named_jar.sh 1.5.35` переводит его intermediary → Yarn named
-   и кладёт `forge/tools/mcfriend-1.5.35-named.jar` и
-   `neoforge/tools/mcfriend-1.5.35-named.jar` (файлы в `.gitignore`).
+2. `bash tools/make_named_jar.sh 1.5.36` переводит его intermediary → Yarn named
+   и кладёт `forge/tools/mcfriend-1.5.36-named.jar` и
+   `neoforge/tools/mcfriend-1.5.36-named.jar` (файлы в `.gitignore`).
 3. `mappings`/`stubs` восстанавливаются генераторами:
    - `neoforge/tools/make_mappings.py` — Yarn named → Mojang (полная карта
      классов, методов и полей; исходники — Loom `mappings.tiny` + `client.txt`);
@@ -58,6 +58,16 @@ unzip -t  forge/build/libs/mcfriend-forge-1.5.35.jar                     -> OK
   методы не находились в карте.
 - `getStill` → `getSource` (раньше ошибочно → `getFlowing` и конфликт
   `Unfixable conflicts` в tiny-remapper).
+
+## Исправления 1.5.36 (клиент Forge)
+
+- `McFriendForge`: `ClientBridge.init()` и `McFriendClient.onInitializeClient()`
+  вызываются в конструкторе мода, а не в `FMLCommonSetupEvent` — иначе
+  `RegisterRenderers`/`RegisterKeyMappings` уже прошли, рендеры не
+  регистрировались и клиент падал в `EntityRenderDispatcher.shouldRender`
+  (issue #80, также #77).
+- `assets/pack.mcmeta` добавлен в JAR: без него Forge отбрасывал ресурсы мода
+  (`brokenresources`, пропавшие модели предметов и звуки).
 
 ## Проверка на выделенном сервере Forge 1.21.1-52.1.21
 

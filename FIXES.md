@@ -3,6 +3,41 @@
 Правки внесены в декомпилированные исходники в `src/` (пакет `net.donila.friend`).
 Ниже — по каждой жалобе.
 
+## 1.5.36 — Forge-клиент, пустые окна навыков и краш окна Бори (#80, #82, #83, #77)
+
+- **#80, #77 — Forge-клиент: Боря без рендерера и сломанные ресурсы**:
+  - `forge/.../McFriendForge.java`: клиентская часть (`ClientBridge.init()` +
+    `McFriendClient.onInitializeClient()`) перенесена из `FMLCommonSetupEvent`
+    в конструктор мода. События `EntityRenderersEvent.RegisterRenderers`,
+    `RegisterKeyMappingsEvent` и `RegisterClientCommandsEvent` срабатывают
+    раньше common setup, поэтому рендеры Бори/Walker/друзей/Пипера,
+    клавиши и экраны не регистрировались, а `EntityRenderDispatcher` падал с
+    NPE `shouldRender` при первом рендере; лог писал `renderers=0, keys=0`.
+    Теперь счётчики логируются после регистрации.
+  - `assets/pack.mcmeta`: без него Forge считал ресурспак мода битым
+    (`Missing metadata in pack mod:mcfriend`, `brokenresources`), из-за чего
+    не грузились модели предметов и звуки; файл добавляется в JAR всех трёх
+    загрузчиков (общий `../assets`).
+- **#82 — краш сервера при скрытии блоков в окне Бори**:
+  - `okno/МирВокругБори.java`: `PalettedContainer.copy()` нельзя использовать
+    для последующего изменения — `SingularPalette.copy()` возвращает тот же
+    объект, а `ArrayPalette`/`BiMapPalette` сохраняют listener исходного
+    контейнера. В однородной секции (камень/сланец в шахте) `setBlockState`
+    нового блока вызывал resize у живой секции мира, а копия оставалась с
+    `EmptyPaletteStorage` → `IllegalArgumentException: value 1 is not in range
+    0..0`. Теперь копия строится через `writePacket`/`readPacket` в свежий
+    `PalettedContainer` со своим listener.
+- **#83 — NeoForge + Sodium/Iris: окна «Шахта» и «Бой» пустые**:
+  - `compat/Compat.java`: `нуженПростойФон()` определяет Sodium/Iris
+    (и Embeddium/Oculus) через существующий рефлексивный поиск модов;
+  - `client/skills/{SkillsScreen,FightScreen,MineScreen}.java`: при этих модах
+    (как и при `lowGraphics`) используется ванильный `renderBackground` без
+    собственного framebuffer+blur. Клики/звуки работали, но фон и сцена
+    оставались невидимыми.
+- Сборки Fabric/Forge/NeoForge 1.5.36 собираются, JAR с `pack.mcmeta`;
+  живой прогон на Forge-клиенте и NeoForge-клиенте с Sodium/Iris не
+  выполнялся (нужен графический клиент).
+
 ## 1.5.35 — краш NeoForge после призыва Бори (#78)
 
 - `neoforge/tools/make_mappings.py`: fallback `NAME_MAP` применялся не только

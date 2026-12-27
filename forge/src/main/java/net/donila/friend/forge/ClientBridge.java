@@ -85,8 +85,6 @@ public final class ClientBridge {
                 catch (Throwable t) { McFriendForge.LOGGER.error("mcfriend renderer registration failed", t); }
             }
         });
-        McFriendForge.LOGGER.info("Боря: клиентский мост инициализирован, renderers={}, keys={}",
-                RENDERERS.size(), KEY_MAPPINGS.size());
     }
 
     public static <T extends Entity> void addRenderer(EntityType<? extends T> type, EntityRendererProvider<T> provider) {

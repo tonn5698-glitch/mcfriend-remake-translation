@@ -15,6 +15,7 @@ import java.util.Map;
 import java.util.Set;
 import net.donila.friend.McFriend;
 import net.donila.friend.client.lang.LanguageScreen;
+import net.donila.friend.compat.Compat;
 import net.donila.friend.mind.Settings;
 import net.donila.friend.client.skills.BoryaFace;
 import net.donila.friend.client.skills.BranchScreen;
@@ -445,7 +446,7 @@ extends Screen {
     }
 
     public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
-        if (Settings.get().lowGraphics) {
+        if (Settings.get().lowGraphics || Compat.нуженПростойФон()) {
             super.renderBackground(context, mouseX, mouseY, delta);
             return;
         }
